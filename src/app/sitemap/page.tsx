@@ -25,7 +25,7 @@ const CORE_PAGES = [
   { label: "Request a Tutor", href: "/request-tutor", description: "Submit a home tuition requirement (no login needed)" },
   { label: "For Schools", href: "/for-schools", description: "Teacher recruitment partnerships for schools" },
   { label: "Home Tuition Rate List", href: "/price", description: "Estimated monthly tuition rates across Nepal (NPR)" },
-  { label: "Courses", href: "/courses", description: "Structured courses roadmap" },
+  { label: "Courses", href: "/courses", description: "Academic levels, school boards, and core subjects covered" },
   { label: "About Us", href: "/about", description: "How Tuition Serve verifies tutors and matches requests" },
   { label: "Contact Us", href: "/contact", description: "Questions, support, and WhatsApp contact" },
   { label: "Privacy Policy", href: "/privacy-policy", description: "Data privacy, Firebase security, and advertising cookies" },
