@@ -1,6 +1,15 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { FieldValue } from "firebase-admin/firestore";
+
+function revalidateApplicationRoutes(tuitionId: string) {
+  revalidatePath("/tutor/applications");
+  revalidatePath("/tutor/opportunities");
+  revalidatePath(`/tutor/opportunities/${tuitionId}`);
+  revalidatePath("/admin/applications");
+  revalidatePath(`/admin/tuition-requests/${tuitionId}`);
+}
 import { adminFirestore } from "@/lib/firebase/admin";
 import { assertBranchScope, isTutorInBranchScope, requireActiveTutor, requireRole } from "@/server/auth/guards";
 import {
@@ -126,6 +135,8 @@ export async function applyToOpportunity(tuitionId: string): Promise<ActionResul
     relatedEntityId: applicationRef.id,
   });
 
+  revalidateApplicationRoutes(tuitionId);
+
   return { ok: true };
 }
 
@@ -148,7 +159,7 @@ export async function withdrawApplication(applicationId: string): Promise<Action
       withdrawnAt: FieldValue.serverTimestamp(),
       updatedAt: FieldValue.serverTimestamp(),
     });
-    return { ok: true as const };
+    return { ok: true as const, tuitionId: application.tuitionId };
   });
 
   if (!result.ok) return result;
@@ -161,6 +172,8 @@ export async function withdrawApplication(applicationId: string): Promise<Action
     targetId: applicationId,
     metadata: {},
   });
+
+  revalidateApplicationRoutes(result.tuitionId);
 
   return { ok: true };
 }

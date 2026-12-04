@@ -71,7 +71,9 @@ export default async function AdminTuitionRequestDetailPage({
     request.status === "NEW"
       ? Promise.resolve(emptyApplicantsPage)
       : getApplicantsForTuition(id, currentCursor(cursorStack)),
-    request.status === "ASSIGNED" ? getLatestAssignmentForTuition(id) : Promise.resolve(null),
+    request.status === "ASSIGNED" || request.status === "CANCELLED"
+      ? getLatestAssignmentForTuition(id)
+      : Promise.resolve(null),
   ]);
   const parent = parentSnap.data() ?? null;
   const students = studentSnaps.map((s) => s.data()).filter((s): s is NonNullable<typeof s> => Boolean(s));
@@ -175,11 +177,26 @@ export default async function AdminTuitionRequestDetailPage({
         <TuitionRequestReviewActions requestId={id} />
       ) : request.status === "ASSIGNED" && assignment ? (
         <AssignmentReviewPanel assignment={assignment} tuitionId={id} />
+      ) : request.status === "REJECTED" ? (
+        <div className="bg-error-container/20 border border-error rounded-xl p-lg">
+          <h2 className="font-headline-sm text-headline-sm text-on-error-container mb-2">Rejected</h2>
+          <p className="font-body-sm text-body-sm text-on-error-container">
+            This request was rejected during review and was not published to tutors. Rejected requests remain on
+            record for 30 days before cleanup.
+          </p>
+          {request.rejectionReason && (
+            <p className="font-body-sm text-body-sm text-on-error-container mt-2">
+              Reason: {request.rejectionReason}
+            </p>
+          )}
+        </div>
       ) : request.status === "CANCELLED" ? (
         <div className="bg-error-container/20 border border-error rounded-xl p-lg">
           <h2 className="font-headline-sm text-headline-sm text-on-error-container mb-2">Cancelled</h2>
           <p className="font-body-sm text-body-sm text-on-error-container">
-            This tuition was closed out after a tutor withdrew and the admin chose not to reopen it.
+            {assignment?.status === "RELEASED"
+              ? "This tuition was closed out after a tutor withdrew and the admin chose not to reopen it."
+              : "This tuition was cancelled before a tutor was assigned."}
           </p>
           {request.rejectionReason && (
             <p className="font-body-sm text-body-sm text-on-error-container mt-2">

@@ -2,7 +2,7 @@
   {
     "id": "lg-10101",
     "name": "फक्ताङ्लुङ्ग गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Phaktanglung",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-koshi-taplejung",
     "wardCount": 7,
@@ -20,7 +20,7 @@
   {
     "id": "lg-10103",
     "name": "मेरिङ्गदेन गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Meringden",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-koshi-taplejung",
     "wardCount": 6,
@@ -29,7 +29,7 @@
   {
     "id": "lg-10104",
     "name": "मैवाखोला गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Maiwakhola",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-koshi-taplejung",
     "wardCount": 6,
@@ -47,7 +47,7 @@
   {
     "id": "lg-10106",
     "name": "फुङलिङ्ग नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Phungling",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-koshi-taplejung",
     "wardCount": 11,
@@ -56,7 +56,7 @@
   {
     "id": "lg-10107",
     "name": "पाथिभरा याङ्वराक गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Pathivara Yangwarak",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-koshi-taplejung",
     "wardCount": 6,
@@ -65,7 +65,7 @@
   {
     "id": "lg-10108",
     "name": "सिरीजङ्गा गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Sirijangha",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-koshi-taplejung",
     "wardCount": 8,
@@ -74,7 +74,7 @@
   {
     "id": "lg-10109",
     "name": "सिदिङ्गवा गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Sidingba",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-koshi-taplejung",
     "wardCount": 7,
@@ -101,7 +101,7 @@
   {
     "id": "lg-10203",
     "name": "सिलीचोङ गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Silichong",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-koshi-sankhuwasabha",
     "wardCount": 5,
@@ -137,7 +137,7 @@
   {
     "id": "lg-10207",
     "name": "पाँचखपन नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Panchakhapan",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-koshi-sankhuwasabha",
     "wardCount": 9,
@@ -155,7 +155,7 @@
   {
     "id": "lg-10209",
     "name": "मादी नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Madi",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-koshi-sankhuwasabha",
     "wardCount": 9,
@@ -173,7 +173,7 @@
   {
     "id": "lg-10301",
     "name": "खुम्बु पासाङल्हामु गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Khumbupasanglahmu",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-koshi-solukhumbu",
     "wardCount": 5,
@@ -182,7 +182,7 @@
   {
     "id": "lg-10302",
     "name": "माहाकुलुङ गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Mahakulung",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-koshi-solukhumbu",
     "wardCount": 5,
@@ -191,7 +191,7 @@
   {
     "id": "lg-10303",
     "name": "सोताङ गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Sotang",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-koshi-solukhumbu",
     "wardCount": 5,
@@ -200,7 +200,7 @@
   {
     "id": "lg-10304",
     "name": "माप्य दुधकोशी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Maapya Dudhkoshi",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-koshi-solukhumbu",
     "wardCount": 7,
@@ -227,7 +227,7 @@
   {
     "id": "lg-10307",
     "name": "सोलुदुधकुण्ड नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Solududhakunda",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-koshi-solukhumbu",
     "wardCount": 11,
@@ -236,7 +236,7 @@
   {
     "id": "lg-10308",
     "name": "लिखु पिके गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Likhupike",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-koshi-solukhumbu",
     "wardCount": 5,
@@ -245,7 +245,7 @@
   {
     "id": "lg-10401",
     "name": "चिशंखुगढी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Chisankhugadhi",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-koshi-okhaldhunga",
     "wardCount": 8,
@@ -263,7 +263,7 @@
   {
     "id": "lg-10403",
     "name": "मोलुङ्ग गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Molung",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-koshi-okhaldhunga",
     "wardCount": 8,
@@ -272,7 +272,7 @@
   {
     "id": "lg-10404",
     "name": "खिजीदेम्बा गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Khijidemba",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-koshi-okhaldhunga",
     "wardCount": 9,
@@ -308,7 +308,7 @@
   {
     "id": "lg-10408",
     "name": "मानेभन्ज्याङ्ग गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Manebhanjyang",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-koshi-okhaldhunga",
     "wardCount": 9,
@@ -335,7 +335,7 @@
   {
     "id": "lg-10503",
     "name": "रावा बेसी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Rawa Besi",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-koshi-khotang",
     "wardCount": 6,
@@ -371,7 +371,7 @@
   {
     "id": "lg-10507",
     "name": "दिप्रुङ चुइचुम्मा गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Diprung",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-koshi-khotang",
     "wardCount": 7,
@@ -389,7 +389,7 @@
   {
     "id": "lg-10509",
     "name": "जन्तेढुङ्गा गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Jantedhunga",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-koshi-khotang",
     "wardCount": 6,
@@ -398,7 +398,7 @@
   {
     "id": "lg-10510",
     "name": "बराहपोखरी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Barahapokhari",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-koshi-khotang",
     "wardCount": 6,
@@ -416,7 +416,7 @@
   {
     "id": "lg-10602",
     "name": "साल्पासिलिछो गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Salpasilichho",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-koshi-bhojpur",
     "wardCount": 6,
@@ -425,7 +425,7 @@
   {
     "id": "lg-10603",
     "name": "टेम्केमैयुङ गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Temkemaiyung",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-koshi-bhojpur",
     "wardCount": 9,
@@ -452,7 +452,7 @@
   {
     "id": "lg-10606",
     "name": "पौवा दुङ्मा गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Pauwadungma",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-koshi-bhojpur",
     "wardCount": 6,
@@ -461,7 +461,7 @@
   {
     "id": "lg-10607",
     "name": "रामप्रसाद राई गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Ramprasad",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-koshi-bhojpur",
     "wardCount": 8,
@@ -497,7 +497,7 @@
   {
     "id": "lg-10702",
     "name": "पाख्रिबास नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Pakhribas",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-koshi-dhankuta",
     "wardCount": 10,
@@ -524,7 +524,7 @@
   {
     "id": "lg-10705",
     "name": "सहिदभुमी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Shahidbhumi",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-koshi-dhankuta",
     "wardCount": 7,
@@ -542,7 +542,7 @@
   {
     "id": "lg-10707",
     "name": "चौविसे गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Chaubise",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-koshi-dhankuta",
     "wardCount": 8,
@@ -560,7 +560,7 @@
   {
     "id": "lg-10802",
     "name": "फेदाप गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Phedap",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-koshi-terhathum",
     "wardCount": 5,
@@ -569,7 +569,7 @@
   {
     "id": "lg-10803",
     "name": "मेन्छयायेम गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Menchayam",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-koshi-terhathum",
     "wardCount": 6,
@@ -578,7 +578,7 @@
   {
     "id": "lg-10804",
     "name": "म्याङ्गलुङ्ग नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Myanglung",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-koshi-terhathum",
     "wardCount": 10,
@@ -605,7 +605,7 @@
   {
     "id": "lg-10901",
     "name": "याङवरक गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Yangwarak",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-koshi-pachthar",
     "wardCount": 6,
@@ -614,7 +614,7 @@
   {
     "id": "lg-10902",
     "name": "हिलिहाङ्ग गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Hilihang",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-koshi-pachthar",
     "wardCount": 7,
@@ -623,7 +623,7 @@
   {
     "id": "lg-10903",
     "name": "फालेलुङ्ग गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Falelung",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-koshi-pachthar",
     "wardCount": 8,
@@ -650,7 +650,7 @@
   {
     "id": "lg-10906",
     "name": "कुम्मायक गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Kummayak",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-koshi-pachthar",
     "wardCount": 5,
@@ -677,7 +677,7 @@
   {
     "id": "lg-11001",
     "name": "माई जोगमाई गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Maijogmai",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-koshi-ilam",
     "wardCount": 6,
@@ -695,7 +695,7 @@
   {
     "id": "lg-11003",
     "name": "ईलाम नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Illam",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-koshi-ilam",
     "wardCount": 12,
@@ -713,7 +713,7 @@
   {
     "id": "lg-11005",
     "name": "फाकफोकथुम गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Fakphokthum",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-koshi-ilam",
     "wardCount": 7,
@@ -722,8 +722,8 @@
   {
     "id": "lg-11006",
     "name": "माङसेबुङ गाउापालिका",
-    "nameEnglish": null,
-    "localGovernmentType": null,
+    "nameEnglish": "Mangsebung",
+    "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-koshi-ilam",
     "wardCount": 6,
     "sourceCode": "11006"
@@ -794,7 +794,7 @@
   {
     "id": "lg-11104",
     "name": "कन्काई नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Kankai",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-koshi-jhapa",
     "wardCount": 9,
@@ -803,7 +803,7 @@
   {
     "id": "lg-11105",
     "name": "शिवसताक्षी नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Shivasataxi",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-koshi-jhapa",
     "wardCount": 11,
@@ -830,7 +830,7 @@
   {
     "id": "lg-11108",
     "name": "गौरादह नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Gauradhaha",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-koshi-jhapa",
     "wardCount": 9,
@@ -839,7 +839,7 @@
   {
     "id": "lg-11109",
     "name": "गौरिगञ्ज गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Gauriganj",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-koshi-jhapa",
     "wardCount": 6,
@@ -875,7 +875,7 @@
   {
     "id": "lg-11113",
     "name": "हल्दीबारी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Haldibari",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-koshi-jhapa",
     "wardCount": 5,
@@ -902,7 +902,7 @@
   {
     "id": "lg-11201",
     "name": "मिक्लाजुङ्ग गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Miklajung",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-koshi-morang",
     "wardCount": 9,
@@ -929,7 +929,7 @@
   {
     "id": "lg-11204",
     "name": "सुन्दरहरैंचा नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Sundarharaicha",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-koshi-morang",
     "wardCount": 12,
@@ -965,7 +965,7 @@
   {
     "id": "lg-11208",
     "name": "उर्लाबारी नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Uralabari",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-koshi-morang",
     "wardCount": 9,
@@ -983,7 +983,7 @@
   {
     "id": "lg-11210",
     "name": "सुनवर्षी नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Sunwarshi",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-koshi-morang",
     "wardCount": 9,
@@ -1046,7 +1046,7 @@
   {
     "id": "lg-11217",
     "name": "जहदा गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Jahada",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-koshi-morang",
     "wardCount": 7,
@@ -1082,7 +1082,7 @@
   {
     "id": "lg-11304",
     "name": "भोक्राहा नरसिंह गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Bhokraha Narsing",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-koshi-sunsari",
     "wardCount": 8,
@@ -1100,7 +1100,7 @@
   {
     "id": "lg-11306",
     "name": "ईटहरी उपमहानगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Itahari",
     "localGovernmentType": "SUB_METROPOLITAN_CITY",
     "parentLocationId": "district-koshi-sunsari",
     "wardCount": 20,
@@ -1181,7 +1181,7 @@
   {
     "id": "lg-11403",
     "name": "त्रियुगा नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Triyuga",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-koshi-udayapur",
     "wardCount": 16,
@@ -1199,7 +1199,7 @@
   {
     "id": "lg-11405",
     "name": "लिम्चुङ्बुङ गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Limchungbung",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-koshi-udayapur",
     "wardCount": 5,
@@ -1208,7 +1208,7 @@
   {
     "id": "lg-11406",
     "name": "ताप्ली गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Tapli",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-koshi-udayapur",
     "wardCount": 5,
@@ -1244,7 +1244,7 @@
   {
     "id": "lg-20102",
     "name": "कन्चनरुप नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Kanchanrup",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-madhesh-saptari",
     "wardCount": 12,
@@ -1253,7 +1253,7 @@
   {
     "id": "lg-20103",
     "name": "अग्मीसयर कृष्ण सवरन गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Agnisair Krishna Savaran",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-madhesh-saptari",
     "wardCount": 6,
@@ -1262,7 +1262,7 @@
   {
     "id": "lg-20104",
     "name": "रुपनी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Rupani",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-madhesh-saptari",
     "wardCount": 6,
@@ -1298,7 +1298,7 @@
   {
     "id": "lg-20108",
     "name": "बलान बिहुल गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Balan Bihul",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-madhesh-saptari",
     "wardCount": 6,
@@ -1307,7 +1307,7 @@
   {
     "id": "lg-20109",
     "name": "बोदेबरसाईन नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Bode Barsain",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-madhesh-saptari",
     "wardCount": 10,
@@ -1334,7 +1334,7 @@
   {
     "id": "lg-20112",
     "name": "बिष्णुपुर गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Bishnupur",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-madhesh-saptari",
     "wardCount": 7,
@@ -1352,7 +1352,7 @@
   {
     "id": "lg-20114",
     "name": "महादेवा गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Mahadeva",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-madhesh-saptari",
     "wardCount": 6,
@@ -1361,7 +1361,7 @@
   {
     "id": "lg-20115",
     "name": "तिरहुत गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Tirahut",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-madhesh-saptari",
     "wardCount": 5,
@@ -1370,7 +1370,7 @@
   {
     "id": "lg-20116",
     "name": "हनुमाननगर कङ्कालिनी नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Hanumannagar Kankalini",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-madhesh-saptari",
     "wardCount": 14,
@@ -1379,7 +1379,7 @@
   {
     "id": "lg-20117",
     "name": "तिलाठी कोईलाडी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Tilathi Koiladi",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-madhesh-saptari",
     "wardCount": 8,
@@ -1424,7 +1424,7 @@
   {
     "id": "lg-20204",
     "name": "मिर्चेया नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Mirchaiya",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-madhesh-siraha",
     "wardCount": 12,
@@ -1469,7 +1469,7 @@
   {
     "id": "lg-20209",
     "name": "अर्नमा गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Arnama",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-madhesh-siraha",
     "wardCount": 5,
@@ -1487,7 +1487,7 @@
   {
     "id": "lg-20211",
     "name": "लक्ष्मीपुर पतारी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Laxmipur Patari",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-madhesh-siraha",
     "wardCount": 6,
@@ -1496,7 +1496,7 @@
   {
     "id": "lg-20212",
     "name": "सखुवानान्कारकट्टी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Sakhuwanankarkatti",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-madhesh-siraha",
     "wardCount": 5,
@@ -1541,7 +1541,7 @@
   {
     "id": "lg-20217",
     "name": "सिराहा नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Siraha",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-madhesh-siraha",
     "wardCount": 22,
@@ -1622,7 +1622,7 @@
   {
     "id": "lg-20309",
     "name": "सबैला नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Sabaila",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-madhesh-dhanusha",
     "wardCount": 13,
@@ -1631,7 +1631,7 @@
   {
     "id": "lg-20310",
     "name": "शहीदनगर नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Sahidnagar",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-madhesh-dhanusha",
     "wardCount": 9,
@@ -1649,7 +1649,7 @@
   {
     "id": "lg-20312",
     "name": "जनक नन्दिनी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Janaknandani",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-madhesh-dhanusha",
     "wardCount": 6,
@@ -1658,7 +1658,7 @@
   {
     "id": "lg-20313",
     "name": "बिदेह नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Bideha",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-madhesh-dhanusha",
     "wardCount": 9,
@@ -1667,7 +1667,7 @@
   {
     "id": "lg-20314",
     "name": "औरही गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Aaurahi",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-madhesh-dhanusha",
     "wardCount": 6,
@@ -1694,7 +1694,7 @@
   {
     "id": "lg-20317",
     "name": "नगराइन नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Nagarain",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-madhesh-dhanusha",
     "wardCount": 9,
@@ -1703,7 +1703,7 @@
   {
     "id": "lg-20318",
     "name": "मुखियापट्टी मुसहरमिया गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Mukhiyapatti Musarmiya",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-madhesh-dhanusha",
     "wardCount": 6,
@@ -1712,7 +1712,7 @@
   {
     "id": "lg-20401",
     "name": "बर्दिबास नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Bardibas",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-madhesh-mahottari",
     "wardCount": 14,
@@ -1730,7 +1730,7 @@
   {
     "id": "lg-20403",
     "name": "सोनमा गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Sonama",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-madhesh-mahottari",
     "wardCount": 8,
@@ -1748,7 +1748,7 @@
   {
     "id": "lg-20405",
     "name": "भँगाहा नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Bhangaha",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-madhesh-mahottari",
     "wardCount": 9,
@@ -1757,7 +1757,7 @@
   {
     "id": "lg-20406",
     "name": "लोहरपट्टी नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Loharpatti",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-madhesh-mahottari",
     "wardCount": 9,
@@ -1775,7 +1775,7 @@
   {
     "id": "lg-20408",
     "name": "राम गोपालपुर नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Ramgopalpur",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-madhesh-mahottari",
     "wardCount": 9,
@@ -1784,7 +1784,7 @@
   {
     "id": "lg-20409",
     "name": "साम्सी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Samsi",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-madhesh-mahottari",
     "wardCount": 7,
@@ -1793,7 +1793,7 @@
   {
     "id": "lg-20410",
     "name": "मनरा शिसवा नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Manra Siswa",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-madhesh-mahottari",
     "wardCount": 10,
@@ -1802,7 +1802,7 @@
   {
     "id": "lg-20411",
     "name": "एकडारा गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Ekdanra",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-madhesh-mahottari",
     "wardCount": 6,
@@ -1856,7 +1856,7 @@
   {
     "id": "lg-20502",
     "name": "हरिवन नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Hariwan",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-madhesh-sarlahi",
     "wardCount": 11,
@@ -1874,7 +1874,7 @@
   {
     "id": "lg-20504",
     "name": "बरहथवा नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Barahathawa",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-madhesh-sarlahi",
     "wardCount": 18,
@@ -1901,7 +1901,7 @@
   {
     "id": "lg-20507",
     "name": "हरिपुर्वा नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Haripurwa",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-madhesh-sarlahi",
     "wardCount": 9,
@@ -1919,7 +1919,7 @@
   {
     "id": "lg-20509",
     "name": "ब्रह्मपुरी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Bramhapuri",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-madhesh-sarlahi",
     "wardCount": 7,
@@ -1937,7 +1937,7 @@
   {
     "id": "lg-20511",
     "name": "कविलासी नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Kabilasi",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-madhesh-sarlahi",
     "wardCount": 10,
@@ -1955,7 +1955,7 @@
   {
     "id": "lg-20513",
     "name": "बसबरिया गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Basbariya",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-madhesh-sarlahi",
     "wardCount": 6,
@@ -1991,7 +1991,7 @@
   {
     "id": "lg-20517",
     "name": "गोडैटा नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Godaita",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-madhesh-sarlahi",
     "wardCount": 12,
@@ -2018,7 +2018,7 @@
   {
     "id": "lg-20520",
     "name": "मलंगवा नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Malangawa",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-madhesh-sarlahi",
     "wardCount": 12,
@@ -2045,7 +2045,7 @@
   {
     "id": "lg-20603",
     "name": "फतुवा बिजयपुर नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Phatuwa Bijayapur",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-madhesh-rautahat",
     "wardCount": 11,
@@ -2063,7 +2063,7 @@
   {
     "id": "lg-20605",
     "name": "बृन्दावन नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Brindaban",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-madhesh-rautahat",
     "wardCount": 9,
@@ -2090,7 +2090,7 @@
   {
     "id": "lg-20608",
     "name": "गरुडा नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Garuda",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-madhesh-rautahat",
     "wardCount": 9,
@@ -2117,7 +2117,7 @@
   {
     "id": "lg-20611",
     "name": "बौधीमाई नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Baudhimai",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-madhesh-rautahat",
     "wardCount": 9,
@@ -2126,7 +2126,7 @@
   {
     "id": "lg-20612",
     "name": "परोहा नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Paroha",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-madhesh-rautahat",
     "wardCount": 9,
@@ -2180,7 +2180,7 @@
   {
     "id": "lg-20618",
     "name": "ईशनाथ नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Ishanath",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-madhesh-rautahat",
     "wardCount": 9,
@@ -2198,7 +2198,7 @@
   {
     "id": "lg-20702",
     "name": "कोल्हवी नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Kolhabi",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-madhesh-bara",
     "wardCount": 11,
@@ -2207,7 +2207,7 @@
   {
     "id": "lg-20703",
     "name": "जीतपुर सिमरा उपमहानगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Jitpursimara",
     "localGovernmentType": "SUB_METROPOLITAN_CITY",
     "parentLocationId": "district-madhesh-bara",
     "wardCount": 24,
@@ -2234,7 +2234,7 @@
   {
     "id": "lg-20706",
     "name": "विश्रामपुर गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Bishrampur",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-madhesh-bara",
     "wardCount": 5,
@@ -2279,7 +2279,7 @@
   {
     "id": "lg-20711",
     "name": "आदर्श कोटवाल गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Adarsh Kotwal",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-madhesh-bara",
     "wardCount": 8,
@@ -2333,7 +2333,7 @@
   {
     "id": "lg-20801",
     "name": "ठोरी (सुवर्णपुर) गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Thori",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-madhesh-parsa",
     "wardCount": 5,
@@ -2342,7 +2342,7 @@
   {
     "id": "lg-20802",
     "name": "जिराभवानी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Jirabhawani",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-madhesh-parsa",
     "wardCount": 5,
@@ -2360,7 +2360,7 @@
   {
     "id": "lg-20804",
     "name": "पटेर्वा सुगौली गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Paterwa Sugauli",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-madhesh-parsa",
     "wardCount": 5,
@@ -2387,7 +2387,7 @@
   {
     "id": "lg-20807",
     "name": "बिरगन्ज महानगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Birgunj",
     "localGovernmentType": "METROPOLITAN_CITY",
     "parentLocationId": "district-madhesh-parsa",
     "wardCount": 32,
@@ -2423,7 +2423,7 @@
   {
     "id": "lg-20811",
     "name": "धोबीनी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Dhobini",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-madhesh-parsa",
     "wardCount": 5,
@@ -2441,7 +2441,7 @@
   {
     "id": "lg-20813",
     "name": "पकाहा मैनपुर गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Pakaha Mainpur",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-madhesh-parsa",
     "wardCount": 5,
@@ -2450,7 +2450,7 @@
   {
     "id": "lg-20814",
     "name": "बिन्दबासिनी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Bindabasini",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-madhesh-parsa",
     "wardCount": 5,
@@ -2459,7 +2459,7 @@
   {
     "id": "lg-30101",
     "name": "गौरिशंकर गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Gaurishankar",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-bagmati-dolakha",
     "wardCount": 9,
@@ -2477,7 +2477,7 @@
   {
     "id": "lg-30103",
     "name": "कालिन्चोक गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Kalinchok",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-bagmati-dolakha",
     "wardCount": 9,
@@ -2486,7 +2486,7 @@
   {
     "id": "lg-30104",
     "name": "बैतेस्वर गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Baiteshwor",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-bagmati-dolakha",
     "wardCount": 8,
@@ -2513,7 +2513,7 @@
   {
     "id": "lg-30107",
     "name": "मेलुङ्ग गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Melung",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-bagmati-dolakha",
     "wardCount": 7,
@@ -2522,7 +2522,7 @@
   {
     "id": "lg-30108",
     "name": "शैलुङ गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Sailung",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-bagmati-dolakha",
     "wardCount": 8,
@@ -2531,7 +2531,7 @@
   {
     "id": "lg-30109",
     "name": "भिमेश्वर नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Bhimeshwor",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-bagmati-dolakha",
     "wardCount": 9,
@@ -2558,7 +2558,7 @@
   {
     "id": "lg-30203",
     "name": "पाँचपोखरी थाङपाल गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Panchpokhari Thangpal",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-bagmati-sindhupalchok",
     "wardCount": 8,
@@ -2585,7 +2585,7 @@
   {
     "id": "lg-30206",
     "name": "ईन्द्रावती गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Indrawati",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-bagmati-sindhupalchok",
     "wardCount": 12,
@@ -2630,7 +2630,7 @@
   {
     "id": "lg-30211",
     "name": "लिसंखु पाखर गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Lisangkhu",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-bagmati-sindhupalchok",
     "wardCount": 7,
@@ -2648,7 +2648,7 @@
   {
     "id": "lg-30301",
     "name": "गोसाईकुण्ड गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Gosaikunda",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-bagmati-rasuwa",
     "wardCount": 6,
@@ -2657,7 +2657,7 @@
   {
     "id": "lg-30302",
     "name": "आमाछोदिङमो गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Amachodingmo",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-bagmati-rasuwa",
     "wardCount": 5,
@@ -2693,7 +2693,7 @@
   {
     "id": "lg-30401",
     "name": "रुबी भ्याली गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Rubi Valley",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-bagmati-dhading",
     "wardCount": 6,
@@ -2711,7 +2711,7 @@
   {
     "id": "lg-30403",
     "name": "गंङ्गा जमुना गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Gangajamuna",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-bagmati-dhading",
     "wardCount": 7,
@@ -2720,7 +2720,7 @@
   {
     "id": "lg-30404",
     "name": "त्रिपुरासुन्दरी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Tripura Sundari",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-bagmati-dhading",
     "wardCount": 7,
@@ -2729,7 +2729,7 @@
   {
     "id": "lg-30405",
     "name": "नेत्रावती डबजोङ गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Netrawati Dabjong",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-bagmati-dhading",
     "wardCount": 5,
@@ -2765,7 +2765,7 @@
   {
     "id": "lg-30409",
     "name": "बेनीघाट रोराङ्ग गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Benighat Rorang",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-bagmati-dhading",
     "wardCount": 10,
@@ -2783,7 +2783,7 @@
   {
     "id": "lg-30411",
     "name": "गल्छी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Galchi",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-bagmati-dhading",
     "wardCount": 8,
@@ -2792,7 +2792,7 @@
   {
     "id": "lg-30412",
     "name": "थाक्रे गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Thakre",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-bagmati-dhading",
     "wardCount": 11,
@@ -2801,7 +2801,7 @@
   {
     "id": "lg-30413",
     "name": "धुनीबेंशी नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Dhunibesi",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-bagmati-dhading",
     "wardCount": 9,
@@ -2819,7 +2819,7 @@
   {
     "id": "lg-30502",
     "name": "तादी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Tadi",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-bagmati-nuwakot",
     "wardCount": 6,
@@ -2846,7 +2846,7 @@
   {
     "id": "lg-30505",
     "name": "किस्पाङ्ग गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Kispang",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-bagmati-nuwakot",
     "wardCount": 5,
@@ -2855,7 +2855,7 @@
   {
     "id": "lg-30506",
     "name": "म्यगङ गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Myagang",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-bagmati-nuwakot",
     "wardCount": 6,
@@ -2891,7 +2891,7 @@
   {
     "id": "lg-30510",
     "name": "पन्चकन्या गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Panchakanya",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-bagmati-nuwakot",
     "wardCount": 5,
@@ -2918,7 +2918,7 @@
   {
     "id": "lg-30601",
     "name": "शंङ्खरापुर नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Shankharapur",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-bagmati-kathmandu",
     "wardCount": 9,
@@ -2927,7 +2927,7 @@
   {
     "id": "lg-30602",
     "name": "कागेश्वरी मनहरा नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Kageshwori Manahora",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-bagmati-kathmandu",
     "wardCount": 9,
@@ -2981,7 +2981,7 @@
   {
     "id": "lg-30608",
     "name": "काठमाण्डौ महानगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Kathmandu",
     "localGovernmentType": "METROPOLITAN_CITY",
     "parentLocationId": "district-bagmati-kathmandu",
     "wardCount": 32,
@@ -2990,7 +2990,7 @@
   {
     "id": "lg-30609",
     "name": "किर्तिपुर नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Kirtipur",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-bagmati-kathmandu",
     "wardCount": 10,
@@ -2999,7 +2999,7 @@
   {
     "id": "lg-30610",
     "name": "चन्द्रागिरी नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Chandragiri",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-bagmati-kathmandu",
     "wardCount": 15,
@@ -3035,7 +3035,7 @@
   {
     "id": "lg-30703",
     "name": "मध्यपुर थिमी नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Madhyapur Thimi",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-bagmati-bhaktapur",
     "wardCount": 9,
@@ -3089,7 +3089,7 @@
   {
     "id": "lg-30805",
     "name": "महाङ्काल गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Mahankal",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-bagmati-lalitpur",
     "wardCount": 6,
@@ -3098,7 +3098,7 @@
   {
     "id": "lg-30806",
     "name": "बाग्मती गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Bagmati",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-bagmati-lalitpur",
     "wardCount": 7,
@@ -3125,7 +3125,7 @@
   {
     "id": "lg-30903",
     "name": "मण्डन देउपुर नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Mandandeupur",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-bagmati-kavrepalanchok",
     "wardCount": 12,
@@ -3161,7 +3161,7 @@
   {
     "id": "lg-30907",
     "name": "तेमाल गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Temal",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-bagmati-kavrepalanchok",
     "wardCount": 9,
@@ -3233,7 +3233,7 @@
   {
     "id": "lg-31002",
     "name": "गोकुलगङ्गा गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Gokulganga",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-bagmati-ramechhap",
     "wardCount": 6,
@@ -3242,7 +3242,7 @@
   {
     "id": "lg-31003",
     "name": "लिखु तामाकोसी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Likhu Tamakoshi",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-bagmati-ramechhap",
     "wardCount": 7,
@@ -3269,7 +3269,7 @@
   {
     "id": "lg-31006",
     "name": "खाँडादेवी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Khadadevi",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-bagmati-ramechhap",
     "wardCount": 9,
@@ -3287,7 +3287,7 @@
   {
     "id": "lg-31008",
     "name": "सुनापती गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Sunapati",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-bagmati-ramechhap",
     "wardCount": 5,
@@ -3314,7 +3314,7 @@
   {
     "id": "lg-31103",
     "name": "तीनपाटन गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Tinpatan",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-bagmati-sindhuli",
     "wardCount": 11,
@@ -3350,7 +3350,7 @@
   {
     "id": "lg-31107",
     "name": "ध्याङलेख गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Ghanglekh",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-bagmati-sindhuli",
     "wardCount": 5,
@@ -3359,7 +3359,7 @@
   {
     "id": "lg-31108",
     "name": "मरिण गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Marin",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-bagmati-sindhuli",
     "wardCount": 7,
@@ -3377,7 +3377,7 @@
   {
     "id": "lg-31201",
     "name": "ईन्द्रसरोवर गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Indrasarowar",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-bagmati-makwanpur",
     "wardCount": 5,
@@ -3404,7 +3404,7 @@
   {
     "id": "lg-31204",
     "name": "राक्सिराङ्ग गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Raksirang",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-bagmati-makwanpur",
     "wardCount": 9,
@@ -3422,7 +3422,7 @@
   {
     "id": "lg-31206",
     "name": "हेटौडा उपमहानगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Hetauda",
     "localGovernmentType": "SUB_METROPOLITAN_CITY",
     "parentLocationId": "district-bagmati-makwanpur",
     "wardCount": 19,
@@ -3431,7 +3431,7 @@
   {
     "id": "lg-31207",
     "name": "भिमफेदी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Bhimphedi",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-bagmati-makwanpur",
     "wardCount": 9,
@@ -3458,7 +3458,7 @@
   {
     "id": "lg-31210",
     "name": "बाग्मती गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Bagmati",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-bagmati-makwanpur",
     "wardCount": 9,
@@ -3530,7 +3530,7 @@
   {
     "id": "lg-40101",
     "name": "चुमनुब्री गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Chum Nubri",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-gandaki-gorkha",
     "wardCount": 7,
@@ -3575,7 +3575,7 @@
   {
     "id": "lg-40106",
     "name": "भिमसेनथापा गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Bhimsenthapa",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-gandaki-gorkha",
     "wardCount": 8,
@@ -3584,7 +3584,7 @@
   {
     "id": "lg-40107",
     "name": "सिरानचोक गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Siranchok",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-gandaki-gorkha",
     "wardCount": 8,
@@ -3593,7 +3593,7 @@
   {
     "id": "lg-40108",
     "name": "पालुङ्गटार नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Palungtar",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-gandaki-gorkha",
     "wardCount": 10,
@@ -3611,7 +3611,7 @@
   {
     "id": "lg-40110",
     "name": "शहीद लखन गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Sahid Lakhan",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-gandaki-gorkha",
     "wardCount": 9,
@@ -3629,7 +3629,7 @@
   {
     "id": "lg-40201",
     "name": "नार्पा भूमि गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Narpa Bhumi",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-gandaki-manang",
     "wardCount": 5,
@@ -3638,7 +3638,7 @@
   {
     "id": "lg-40202",
     "name": "मनाङ ङिस्याङ गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Manang Ingshyang",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-gandaki-manang",
     "wardCount": 9,
@@ -3656,7 +3656,7 @@
   {
     "id": "lg-40204",
     "name": "नासों गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Narshon",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-gandaki-manang",
     "wardCount": 9,
@@ -3674,7 +3674,7 @@
   {
     "id": "lg-40302",
     "name": "घरपझोङ गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Gharapjhong",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-gandaki-mustang",
     "wardCount": 5,
@@ -3692,7 +3692,7 @@
   {
     "id": "lg-40304",
     "name": "लोमन्थाङ गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Lomanthang",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-gandaki-mustang",
     "wardCount": 5,
@@ -3728,7 +3728,7 @@
   {
     "id": "lg-40403",
     "name": "धवलागिरी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Dhaulagiri",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-gandaki-myagdi",
     "wardCount": 7,
@@ -3737,7 +3737,7 @@
   {
     "id": "lg-40404",
     "name": "मालिका गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Malika",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-gandaki-myagdi",
     "wardCount": 7,
@@ -3764,7 +3764,7 @@
   {
     "id": "lg-40501",
     "name": "मादी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Madi",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-gandaki-kaski",
     "wardCount": 12,
@@ -3800,7 +3800,7 @@
   {
     "id": "lg-40505",
     "name": "रूपा गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Rupa",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-gandaki-kaski",
     "wardCount": 7,
@@ -3818,7 +3818,7 @@
   {
     "id": "lg-40602",
     "name": "मस्र्याङ्गदी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Marsyangdi",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-gandaki-lamjung",
     "wardCount": 9,
@@ -3827,7 +3827,7 @@
   {
     "id": "lg-40603",
     "name": "क्ब्होलासोथार गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Kwholasothar",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-gandaki-lamjung",
     "wardCount": 9,
@@ -3845,8 +3845,8 @@
   {
     "id": "lg-40605",
     "name": "बेंसीशहर नगरापालिका",
-    "nameEnglish": null,
-    "localGovernmentType": null,
+    "nameEnglish": "Besishahar",
+    "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-gandaki-lamjung",
     "wardCount": 11,
     "sourceCode": "40605"
@@ -3863,7 +3863,7 @@
   {
     "id": "lg-40607",
     "name": "राईनास नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Rainas",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-gandaki-lamjung",
     "wardCount": 10,
@@ -3872,7 +3872,7 @@
   {
     "id": "lg-40608",
     "name": "दुधपोखरी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Dudhpokhari",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-gandaki-lamjung",
     "wardCount": 6,
@@ -3917,7 +3917,7 @@
   {
     "id": "lg-40705",
     "name": "भिमाद नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Bhimad",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-gandaki-tanahu",
     "wardCount": 9,
@@ -3926,7 +3926,7 @@
   {
     "id": "lg-40706",
     "name": "घिरिङ्ग गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Ghiring",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-gandaki-tanahu",
     "wardCount": 5,
@@ -3935,7 +3935,7 @@
   {
     "id": "lg-40707",
     "name": "ऋषिङ्ग गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Rhishing",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-gandaki-tanahu",
     "wardCount": 8,
@@ -3953,7 +3953,7 @@
   {
     "id": "lg-40709",
     "name": "बन्दिपुर गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Bandipur",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-gandaki-tanahu",
     "wardCount": 6,
@@ -3962,7 +3962,7 @@
   {
     "id": "lg-40710",
     "name": "आँबुखैरेनी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Anbukhaireni",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-gandaki-tanahu",
     "wardCount": 6,
@@ -3980,7 +3980,7 @@
   {
     "id": "lg-40802",
     "name": "बुलिङ्गटार गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Bulingtar",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-gandaki-nawalparari-east",
     "wardCount": 6,
@@ -3989,7 +3989,7 @@
   {
     "id": "lg-40803",
     "name": "बौदीकाली गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Baudeekali",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-gandaki-nawalparari-east",
     "wardCount": 6,
@@ -4025,7 +4025,7 @@
   {
     "id": "lg-40807",
     "name": "मध्यबिन्दु नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Madhyabindu",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-gandaki-nawalparari-east",
     "wardCount": 15,
@@ -4034,7 +4034,7 @@
   {
     "id": "lg-40808",
     "name": "बिनयी त्रिवेणी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Binayee",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-gandaki-nawalparari-east",
     "wardCount": 7,
@@ -4061,7 +4061,7 @@
   {
     "id": "lg-40903",
     "name": "आँधिखोला गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Aandhikhola",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-gandaki-syangja",
     "wardCount": 6,
@@ -4070,7 +4070,7 @@
   {
     "id": "lg-40904",
     "name": "अर्जुनचौपारी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Arjunchaupari",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-gandaki-syangja",
     "wardCount": 6,
@@ -4079,7 +4079,7 @@
   {
     "id": "lg-40905",
     "name": "भीरकोट नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Bhirkot",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-gandaki-syangja",
     "wardCount": 9,
@@ -4115,7 +4115,7 @@
   {
     "id": "lg-40909",
     "name": "वालिङ्ग नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Waling",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-gandaki-syangja",
     "wardCount": 14,
@@ -4133,7 +4133,7 @@
   {
     "id": "lg-40911",
     "name": "कालीगण्डकी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Kaligandagi",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-gandaki-syangja",
     "wardCount": 7,
@@ -4196,7 +4196,7 @@
   {
     "id": "lg-41007",
     "name": "पैयुं गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Painyu",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-gandaki-parbat",
     "wardCount": 7,
@@ -4205,7 +4205,7 @@
   {
     "id": "lg-41101",
     "name": "बाग्लुङ्ग नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Baglung",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-gandaki-baglung",
     "wardCount": 14,
@@ -4214,7 +4214,7 @@
   {
     "id": "lg-41102",
     "name": "काठेखोला गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Kanthekhola",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-gandaki-baglung",
     "wardCount": 8,
@@ -4223,7 +4223,7 @@
   {
     "id": "lg-41103",
     "name": "ताराखोला गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Tara Khola",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-gandaki-baglung",
     "wardCount": 5,
@@ -4232,7 +4232,7 @@
   {
     "id": "lg-41104",
     "name": "तमानखोला गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Taman Khola",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-gandaki-baglung",
     "wardCount": 6,
@@ -4250,7 +4250,7 @@
   {
     "id": "lg-41106",
     "name": "निसीखोला गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Nisikhola",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-gandaki-baglung",
     "wardCount": 7,
@@ -4268,7 +4268,7 @@
   {
     "id": "lg-41108",
     "name": "गल्कोट नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Galkot",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-gandaki-baglung",
     "wardCount": 11,
@@ -4286,7 +4286,7 @@
   {
     "id": "lg-41110",
     "name": "जैमिनी नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Jaimuni",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-gandaki-baglung",
     "wardCount": 10,
@@ -4313,7 +4313,7 @@
   {
     "id": "lg-50103",
     "name": "भूमे गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Bhume",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-lumbini-rukum-east",
     "wardCount": 9,
@@ -4331,7 +4331,7 @@
   {
     "id": "lg-50202",
     "name": "थबाङ्ग गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Thawang",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-lumbini-rolpa",
     "wardCount": 5,
@@ -4348,8 +4348,8 @@
   },
   {
     "id": "lg-50204",
-    "name": "ग&zwnj;गादेव गाउँपालिका",
-    "nameEnglish": null,
+    "name": "गगादेव गाउँपालिका",
+    "nameEnglish": "Gangadev",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-lumbini-rolpa",
     "wardCount": 7,
@@ -4403,7 +4403,7 @@
   {
     "id": "lg-50210",
     "name": "लुङ्ग्री गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Lungri",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-lumbini-rolpa",
     "wardCount": 7,
@@ -4439,7 +4439,7 @@
   {
     "id": "lg-50304",
     "name": "प्यूठान नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Pyuthan",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-lumbini-pyuthan",
     "wardCount": 10,
@@ -4448,7 +4448,7 @@
   {
     "id": "lg-50305",
     "name": "स्वर्गद्धारी नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Sworgadwary",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-lumbini-pyuthan",
     "wardCount": 9,
@@ -4457,7 +4457,7 @@
   {
     "id": "lg-50306",
     "name": "माण्डवी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Mandavi",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-lumbini-pyuthan",
     "wardCount": 5,
@@ -4475,7 +4475,7 @@
   {
     "id": "lg-50308",
     "name": "ऐरावती गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Ayirabat",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-lumbini-pyuthan",
     "wardCount": 6,
@@ -4484,7 +4484,7 @@
   {
     "id": "lg-50309",
     "name": "सरुमारानी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Sarumarani",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-lumbini-pyuthan",
     "wardCount": 6,
@@ -4493,7 +4493,7 @@
   {
     "id": "lg-50401",
     "name": "कालिगण्डकी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Kaligandaki",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-lumbini-gulmi",
     "wardCount": 7,
@@ -4529,7 +4529,7 @@
   {
     "id": "lg-50405",
     "name": "ईस्मा गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Isma",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-lumbini-gulmi",
     "wardCount": 6,
@@ -4538,7 +4538,7 @@
   {
     "id": "lg-50406",
     "name": "मालिका गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Malika",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-lumbini-gulmi",
     "wardCount": 8,
@@ -4547,7 +4547,7 @@
   {
     "id": "lg-50407",
     "name": "मदाने गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Madane",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-lumbini-gulmi",
     "wardCount": 7,
@@ -4556,7 +4556,7 @@
   {
     "id": "lg-50408",
     "name": "धुर्कोट गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Dhurkot",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-lumbini-gulmi",
     "wardCount": 7,
@@ -4565,7 +4565,7 @@
   {
     "id": "lg-50409",
     "name": "रेसुङ्गा नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Resunga",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-lumbini-gulmi",
     "wardCount": 14,
@@ -4574,7 +4574,7 @@
   {
     "id": "lg-50410",
     "name": "गुल्मी दरबार गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Gulmidarbar",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-lumbini-gulmi",
     "wardCount": 7,
@@ -4583,7 +4583,7 @@
   {
     "id": "lg-50411",
     "name": "छत्रकोट गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Chatrakot",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-lumbini-gulmi",
     "wardCount": 6,
@@ -4592,7 +4592,7 @@
   {
     "id": "lg-50412",
     "name": "रूरू क्षेत्र गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Ruru",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-lumbini-gulmi",
     "wardCount": 6,
@@ -4610,7 +4610,7 @@
   {
     "id": "lg-50502",
     "name": "मालारानी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Malarani",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-lumbini-arghakhanchi",
     "wardCount": 9,
@@ -4619,7 +4619,7 @@
   {
     "id": "lg-50503",
     "name": "भुमिकास्थान नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Bhumekasthan",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-lumbini-arghakhanchi",
     "wardCount": 10,
@@ -4646,7 +4646,7 @@
   {
     "id": "lg-50506",
     "name": "शितगंगा नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Sitganga",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-lumbini-arghakhanchi",
     "wardCount": 14,
@@ -4664,7 +4664,7 @@
   {
     "id": "lg-50602",
     "name": "पुर्वखोला गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Purbakhola",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-lumbini-palpa",
     "wardCount": 6,
@@ -4682,7 +4682,7 @@
   {
     "id": "lg-50604",
     "name": "बगनासकाली गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Bagnaskali",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-lumbini-palpa",
     "wardCount": 9,
@@ -4709,7 +4709,7 @@
   {
     "id": "lg-50607",
     "name": "रैनादेवी छहरा गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Rainadevi",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-lumbini-palpa",
     "wardCount": 8,
@@ -4727,7 +4727,7 @@
   {
     "id": "lg-50609",
     "name": "माथागढी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Mathagadhi",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-lumbini-palpa",
     "wardCount": 8,
@@ -4772,7 +4772,7 @@
   {
     "id": "lg-50704",
     "name": "पाल्हीनन्दन गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Palhi Nandan",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-lumbini-nawalparasi-west",
     "wardCount": 6,
@@ -4781,7 +4781,7 @@
   {
     "id": "lg-50705",
     "name": "सरावल गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Sarawal",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-lumbini-nawalparasi-west",
     "wardCount": 7,
@@ -4808,7 +4808,7 @@
   {
     "id": "lg-50801",
     "name": "देबदह नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Devdaha",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-lumbini-rupandehi",
     "wardCount": 12,
@@ -4835,7 +4835,7 @@
   {
     "id": "lg-50804",
     "name": "कन्चन गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Kanchan",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-lumbini-rupandehi",
     "wardCount": 5,
@@ -4853,7 +4853,7 @@
   {
     "id": "lg-50806",
     "name": "सुद्धोधन गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Sudhdhodhan",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-lumbini-rupandehi",
     "wardCount": 7,
@@ -4871,8 +4871,8 @@
   {
     "id": "lg-50808",
     "name": "तिलोत्तमा नगरापालिका",
-    "nameEnglish": null,
-    "localGovernmentType": null,
+    "nameEnglish": "Tillotama",
+    "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-lumbini-rupandehi",
     "wardCount": 17,
     "sourceCode": "50808"
@@ -4916,7 +4916,7 @@
   {
     "id": "lg-50813",
     "name": "लुम्बिनी साँस्कृतिक नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Lumbini Sanskritik",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-lumbini-rupandehi",
     "wardCount": 13,
@@ -4925,7 +4925,7 @@
   {
     "id": "lg-50814",
     "name": "कोटहीमाई गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Kotahimai",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-lumbini-rupandehi",
     "wardCount": 7,
@@ -4934,7 +4934,7 @@
   {
     "id": "lg-50815",
     "name": "सम्मरीमाई गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Sammarimai",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-lumbini-rupandehi",
     "wardCount": 7,
@@ -4943,7 +4943,7 @@
   {
     "id": "lg-50816",
     "name": "मर्चवारी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Marchawari",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-lumbini-rupandehi",
     "wardCount": 7,
@@ -4961,7 +4961,7 @@
   {
     "id": "lg-50902",
     "name": "बुद्धभूमी नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Buddhabhumi",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-lumbini-kapilbastu",
     "wardCount": 10,
@@ -4979,7 +4979,7 @@
   {
     "id": "lg-50904",
     "name": "बिजयनगर गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Bijayanagar",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-lumbini-kapilbastu",
     "wardCount": 7,
@@ -5006,7 +5006,7 @@
   {
     "id": "lg-50907",
     "name": "कपिलबस्तु नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Kapilbastu",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-lumbini-kapilbastu",
     "wardCount": 12,
@@ -5015,7 +5015,7 @@
   {
     "id": "lg-50908",
     "name": "यसोधरा गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Yashodhara",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-lumbini-kapilbastu",
     "wardCount": 8,
@@ -5060,7 +5060,7 @@
   {
     "id": "lg-51003",
     "name": "तुल्सीपुर उपमहानगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Tulsipur",
     "localGovernmentType": "SUB_METROPOLITAN_CITY",
     "parentLocationId": "district-lumbini-dang",
     "wardCount": 19,
@@ -5087,7 +5087,7 @@
   {
     "id": "lg-51006",
     "name": "दंगीशरण गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Dangisharan",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-lumbini-dang",
     "wardCount": 7,
@@ -5177,7 +5177,7 @@
   {
     "id": "lg-51106",
     "name": "नेपालगञ्ज उपमहानगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Nepalgunj",
     "localGovernmentType": "SUB_METROPOLITAN_CITY",
     "parentLocationId": "district-lumbini-banke",
     "wardCount": 23,
@@ -5258,7 +5258,7 @@
   {
     "id": "lg-51207",
     "name": "गुलरीया नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Gulariya",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-lumbini-bardiya",
     "wardCount": 12,
@@ -5321,7 +5321,7 @@
   {
     "id": "lg-60106",
     "name": "ठुलीभेरी नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Thuli Bheri",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-karnali-dolpa",
     "wardCount": 11,
@@ -5339,7 +5339,7 @@
   {
     "id": "lg-60108",
     "name": "छार्का ताङसोङ गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Chharka Tangsong",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-karnali-dolpa",
     "wardCount": 6,
@@ -5348,7 +5348,7 @@
   {
     "id": "lg-60201",
     "name": "मुगुमकार्मारोग गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Mugum Karmarong",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-karnali-mugu",
     "wardCount": 9,
@@ -5357,7 +5357,7 @@
   {
     "id": "lg-60202",
     "name": "छायाँनाथ रारा नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Chhayanath Rara",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-karnali-mugu",
     "wardCount": 14,
@@ -5384,7 +5384,7 @@
   {
     "id": "lg-60301",
     "name": "चंखेली गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Chankheli",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-karnali-humla",
     "wardCount": 6,
@@ -5411,7 +5411,7 @@
   {
     "id": "lg-60304",
     "name": "नाम्खा गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Namkha",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-karnali-humla",
     "wardCount": 6,
@@ -5420,7 +5420,7 @@
   {
     "id": "lg-60305",
     "name": "सर्केगाड गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Sarkegad",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-karnali-humla",
     "wardCount": 8,
@@ -5429,7 +5429,7 @@
   {
     "id": "lg-60306",
     "name": "अदानचुली गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Adanchuli",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-karnali-humla",
     "wardCount": 6,
@@ -5438,7 +5438,7 @@
   {
     "id": "lg-60307",
     "name": "ताँजाकोट गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Tanjakot",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-karnali-humla",
     "wardCount": 5,
@@ -5447,7 +5447,7 @@
   {
     "id": "lg-60401",
     "name": "पातारासी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Patrasi",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-karnali-jumla",
     "wardCount": 7,
@@ -5456,7 +5456,7 @@
   {
     "id": "lg-60402",
     "name": "कनका सुन्दरी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Kanakasundari",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-karnali-jumla",
     "wardCount": 8,
@@ -5465,7 +5465,7 @@
   {
     "id": "lg-60403",
     "name": "सिंजा गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Sinja",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-karnali-jumla",
     "wardCount": 6,
@@ -5483,7 +5483,7 @@
   {
     "id": "lg-60405",
     "name": "गुठिचौर गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Guthichaur",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-karnali-jumla",
     "wardCount": 5,
@@ -5528,7 +5528,7 @@
   {
     "id": "lg-60502",
     "name": "पचाल झरना गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Pachaljharana",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-karnali-kalikot",
     "wardCount": 9,
@@ -5546,7 +5546,7 @@
   {
     "id": "lg-60504",
     "name": "सान्नी त्रिवेणी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Sanni Tribeni",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-karnali-kalikot",
     "wardCount": 9,
@@ -5564,7 +5564,7 @@
   {
     "id": "lg-60506",
     "name": "खाँडाचक्र नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Khandachakra",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-karnali-kalikot",
     "wardCount": 11,
@@ -5582,7 +5582,7 @@
   {
     "id": "lg-60508",
     "name": "महावै गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Mahawai",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-karnali-kalikot",
     "wardCount": 7,
@@ -5591,7 +5591,7 @@
   {
     "id": "lg-60509",
     "name": "शुभ कालीका गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Subha Kalika",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-karnali-kalikot",
     "wardCount": 8,
@@ -5627,7 +5627,7 @@
   {
     "id": "lg-60604",
     "name": "ठाँटीकाँध गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Thantikandh",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-karnali-dailekh",
     "wardCount": 6,
@@ -5636,7 +5636,7 @@
   {
     "id": "lg-60605",
     "name": "आठबीस नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Aathabis",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-karnali-dailekh",
     "wardCount": 9,
@@ -5645,7 +5645,7 @@
   {
     "id": "lg-60606",
     "name": "चामुण्डा बिन्द्रासैनी नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Chamunda Bindrasaini",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-karnali-dailekh",
     "wardCount": 9,
@@ -5717,7 +5717,7 @@
   {
     "id": "lg-60703",
     "name": "जुनीचाँदे गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Junichande",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-karnali-jajarkot",
     "wardCount": 11,
@@ -5726,7 +5726,7 @@
   {
     "id": "lg-60704",
     "name": "छेडागाड नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Chhedagad",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-karnali-jajarkot",
     "wardCount": 13,
@@ -5744,7 +5744,7 @@
   {
     "id": "lg-60706",
     "name": "भेरीमालिका नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Bheri",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-karnali-jajarkot",
     "wardCount": 13,
@@ -5753,7 +5753,7 @@
   {
     "id": "lg-60707",
     "name": "नलगाड नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Nalagad",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-karnali-jajarkot",
     "wardCount": 13,
@@ -5762,7 +5762,7 @@
   {
     "id": "lg-60801",
     "name": "आठबिसकोट नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Aathbiskot",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-karnali-rukum-west",
     "wardCount": 14,
@@ -5771,7 +5771,7 @@
   {
     "id": "lg-60802",
     "name": "सानीभेरी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Sani Bheri",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-karnali-rukum-west",
     "wardCount": 11,
@@ -5780,7 +5780,7 @@
   {
     "id": "lg-60803",
     "name": "बाँफिकोट गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Banfikot",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-karnali-rukum-west",
     "wardCount": 10,
@@ -5816,7 +5816,7 @@
   {
     "id": "lg-60901",
     "name": "दार्मा गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Darma",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-karnali-salyan",
     "wardCount": 6,
@@ -5834,7 +5834,7 @@
   {
     "id": "lg-60903",
     "name": "बनगाड कुपिण्डे नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Bangad",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-karnali-salyan",
     "wardCount": 12,
@@ -5843,7 +5843,7 @@
   {
     "id": "lg-60904",
     "name": "सिद्धकुमाख गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Siddha Kumakh",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-karnali-salyan",
     "wardCount": 5,
@@ -5879,7 +5879,7 @@
   {
     "id": "lg-60908",
     "name": "कालिमाटी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Kalimati",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-karnali-salyan",
     "wardCount": 7,
@@ -5915,7 +5915,7 @@
   {
     "id": "lg-61002",
     "name": "चिङ्गगाड गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Chingad",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-karnali-surkhet",
     "wardCount": 6,
@@ -5951,7 +5951,7 @@
   {
     "id": "lg-61006",
     "name": "बीरेन्द्रनगर नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Birendranagar",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-karnali-surkhet",
     "wardCount": 16,
@@ -6005,7 +6005,7 @@
   {
     "id": "lg-70103",
     "name": "बुढीनन्दा नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Budhinanda",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-sudurpashchim-bajura",
     "wardCount": 10,
@@ -6014,7 +6014,7 @@
   {
     "id": "lg-70104",
     "name": "स्वामीकार्तिक खापर गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Swami Kartik Khaapar",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-sudurpashchim-bajura",
     "wardCount": 5,
@@ -6086,7 +6086,7 @@
   {
     "id": "lg-70203",
     "name": "सूर्मा गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Surma",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-sudurpashchim-bajhang",
     "wardCount": 5,
@@ -6104,7 +6104,7 @@
   {
     "id": "lg-70205",
     "name": "मष्टा गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Masta",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-sudurpashchim-bajhang",
     "wardCount": 7,
@@ -6113,7 +6113,7 @@
   {
     "id": "lg-70206",
     "name": "जयपृथ्वी नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "JayaPrithivi",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-sudurpashchim-bajhang",
     "wardCount": 11,
@@ -6122,7 +6122,7 @@
   {
     "id": "lg-70207",
     "name": "छबिस पाथिभरा गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Chabispathivera",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-sudurpashchim-bajhang",
     "wardCount": 7,
@@ -6140,7 +6140,7 @@
   {
     "id": "lg-70209",
     "name": "केदारस्युँ गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Kedarseu",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-sudurpashchim-bajhang",
     "wardCount": 9,
@@ -6149,7 +6149,7 @@
   {
     "id": "lg-70210",
     "name": "बित्थडचिर गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Bithadchir",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-sudurpashchim-bajhang",
     "wardCount": 9,
@@ -6158,7 +6158,7 @@
   {
     "id": "lg-70211",
     "name": "थलारा गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Thalara",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-sudurpashchim-bajhang",
     "wardCount": 9,
@@ -6167,7 +6167,7 @@
   {
     "id": "lg-70212",
     "name": "खप्तडछान्ना गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Khaptadchhanna",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-sudurpashchim-bajhang",
     "wardCount": 7,
@@ -6176,7 +6176,7 @@
   {
     "id": "lg-70301",
     "name": "ब्याँस गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Byas",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-sudurpashchim-darchula",
     "wardCount": 6,
@@ -6185,7 +6185,7 @@
   {
     "id": "lg-70302",
     "name": "दुहुँ गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Dunhu",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-sudurpashchim-darchula",
     "wardCount": 5,
@@ -6212,7 +6212,7 @@
   {
     "id": "lg-70305",
     "name": "अपिहिमाल गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Apihimal",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-sudurpashchim-darchula",
     "wardCount": 6,
@@ -6221,7 +6221,7 @@
   {
     "id": "lg-70306",
     "name": "मार्मा गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Marma",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-sudurpashchim-darchula",
     "wardCount": 6,
@@ -6257,7 +6257,7 @@
   {
     "id": "lg-70401",
     "name": "डीलासैनी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Dilasaini",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-sudurpashchim-baitadi",
     "wardCount": 7,
@@ -6275,7 +6275,7 @@
   {
     "id": "lg-70403",
     "name": "पुचौंडी नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Purchaudi",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-sudurpashchim-baitadi",
     "wardCount": 10,
@@ -6284,7 +6284,7 @@
   {
     "id": "lg-70404",
     "name": "सुर्नया गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Surnaya",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-sudurpashchim-baitadi",
     "wardCount": 8,
@@ -6302,7 +6302,7 @@
   {
     "id": "lg-70406",
     "name": "पन्चेश्वर गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Pancheshwar",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-sudurpashchim-baitadi",
     "wardCount": 6,
@@ -6392,7 +6392,7 @@
   {
     "id": "lg-70506",
     "name": "आलिताल गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Alital",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-sudurpashchim-dadeldhura",
     "wardCount": 8,
@@ -6401,7 +6401,7 @@
   {
     "id": "lg-70507",
     "name": "गन्यापधुरा गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Ganayapdhura",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-sudurpashchim-dadeldhura",
     "wardCount": 5,
@@ -6410,7 +6410,7 @@
   {
     "id": "lg-70601",
     "name": "पुर्विचौकी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Purbichauki",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-sudurpashchim-doti",
     "wardCount": 7,
@@ -6455,7 +6455,7 @@
   {
     "id": "lg-70606",
     "name": "के.आई.सिं. गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "K I Singh",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-sudurpashchim-doti",
     "wardCount": 7,
@@ -6464,7 +6464,7 @@
   {
     "id": "lg-70607",
     "name": "बोगटान फुड्सिल गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Bogtan Foodsil",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-sudurpashchim-doti",
     "wardCount": 7,
@@ -6482,7 +6482,7 @@
   {
     "id": "lg-70609",
     "name": "जोरायल गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Jorayal",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-sudurpashchim-doti",
     "wardCount": 6,
@@ -6491,7 +6491,7 @@
   {
     "id": "lg-70701",
     "name": "पंचदेवल बिनायक नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Panchadewal Binayak",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-sudurpashchim-achham",
     "wardCount": 9,
@@ -6500,7 +6500,7 @@
   {
     "id": "lg-70702",
     "name": "रामारोशन गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Ramaroshan",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-sudurpashchim-achham",
     "wardCount": 7,
@@ -6545,7 +6545,7 @@
   {
     "id": "lg-70707",
     "name": "बान्नीगढी जयगढ गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Bannigadhi",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-sudurpashchim-achham",
     "wardCount": 6,
@@ -6572,7 +6572,7 @@
   {
     "id": "lg-70710",
     "name": "तुर्माखाँद गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Turmakhad",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-sudurpashchim-achham",
     "wardCount": 8,
@@ -6635,7 +6635,7 @@
   {
     "id": "lg-70807",
     "name": "लम्कि चुहा नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Lamkichuha",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-sudurpashchim-kailali",
     "wardCount": 10,
@@ -6662,7 +6662,7 @@
   {
     "id": "lg-70810",
     "name": "टिकापुर नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Tikapur",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-sudurpashchim-kailali",
     "wardCount": 9,
@@ -6725,7 +6725,7 @@
   {
     "id": "lg-70904",
     "name": "भिमदत्त नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Bhimdatta",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-sudurpashchim-kanchanpur",
     "wardCount": 19,
@@ -6734,7 +6734,7 @@
   {
     "id": "lg-70905",
     "name": "चाँदनी-दोधारा नगरपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Mahakali",
     "localGovernmentType": "MUNICIPALITY",
     "parentLocationId": "district-sudurpashchim-kanchanpur",
     "wardCount": 10,
@@ -6743,7 +6743,7 @@
   {
     "id": "lg-70906",
     "name": "लालझाडी गाउँपालिका",
-    "nameEnglish": null,
+    "nameEnglish": "Laljhandi",
     "localGovernmentType": "RURAL_MUNICIPALITY",
     "parentLocationId": "district-sudurpashchim-kanchanpur",
     "wardCount": 6,

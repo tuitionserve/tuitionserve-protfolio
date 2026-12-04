@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { FieldValue } from "firebase-admin/firestore";
 import { adminFirestore } from "@/lib/firebase/admin";
 import { assertBranchScope, requireRole } from "@/server/auth/guards";
@@ -130,6 +131,7 @@ export async function assignTutor(tuitionId: string, applicationId: string): Pro
       ok: true as const,
       tutorId: application.tutorId,
       tuitionUid: tuition.tuitionUid,
+      slug: tuition.slug ?? null,
       nonSelectedTutorIds,
     };
   });
@@ -168,6 +170,16 @@ export async function assignTutor(tuitionId: string, applicationId: string): Pro
       }),
     ),
   );
+
+  revalidatePath("/vacancies");
+  if (result.slug) revalidatePath(`/vacancies/${result.slug}`);
+  revalidatePath("/tutor/opportunities");
+  revalidatePath(`/tutor/opportunities/${tuitionId}`);
+  revalidatePath("/tutor/applications");
+  revalidatePath("/admin/tuition-requests/open");
+  revalidatePath("/admin/tuition-requests/assigned");
+  revalidatePath(`/admin/tuition-requests/${tuitionId}`);
+  revalidatePath("/admin/applications");
 
   return { ok: true };
 }

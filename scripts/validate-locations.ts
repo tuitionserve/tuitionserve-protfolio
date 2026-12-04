@@ -72,13 +72,17 @@ async function main() {
   check(new Set(postalCodes).size === postalCodes.length, `all postal codes unique (${postalCodes.length} total)`);
   check(wards.every((w) => w.postalCode !== null), "no ward is missing a postal code");
 
-  console.log("\nEnglish name coverage (informational, not a failure — see SOURCES.md):");
+  console.log("\nEnglish name coverage:");
   const provincesWithEn = provinces.filter((p) => p.nameEnglish).length;
   const districtsWithEn = districts.filter((d) => d.nameEnglish).length;
   const lgWithEn = localGovernments.filter((l) => l.nameEnglish).length;
-  console.log(`  provinces: ${provincesWithEn}/${provinces.length}`);
-  console.log(`  districts: ${districtsWithEn}/${districts.length}`);
-  console.log(`  local governments: ${lgWithEn}/${localGovernments.length}`);
+  check(provincesWithEn === provinces.length, `all provinces have English names (${provincesWithEn}/${provinces.length})`);
+  check(districtsWithEn === districts.length, `all districts have English names (${districtsWithEn}/${districts.length})`);
+  check(lgWithEn === localGovernments.length, `all local governments have English names (${lgWithEn}/${localGovernments.length})`);
+  check(
+    localGovernments.every((l) => l.localGovernmentType !== null),
+    "every local government has a non-null localGovernmentType",
+  );
 
   console.log("\nDevichowk/Janakpur use case:");
   const janakpurdham = localGovernments.find((l) => l.nameEnglish === "Janakpurdham");

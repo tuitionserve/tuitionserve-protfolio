@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PublicHeader } from "@/components/public/PublicHeader";
 import { PublicFooter } from "@/components/public/PublicFooter";
+import { WhatsAppButton } from "@/components/public/WhatsAppButton";
 import { getProvinces } from "@/server/queries/location-hierarchy";
 import { TuitionRequestForm } from "@/components/public/tuition-request/TuitionRequestForm";
 
@@ -36,10 +38,21 @@ export default async function RequestTutorPage({
       <main className="flex-1 px-margin-mobile md:px-margin-desktop py-xxl max-w-max-width mx-auto w-full">
         <div className="max-w-2xl mx-auto">
           <h1 className="font-headline-lg text-headline-lg text-on-surface mb-2">Request a Tutor</h1>
-          <p className="font-body-sm text-body-sm text-on-surface-variant mb-8">
+          <p className="font-body-sm text-body-sm text-on-surface-variant mb-6">
             Tell us about your requirement — no account needed. Our team will review it and match
             you with a verified tutor.
           </p>
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-surface-variant bg-surface-container-lowest px-4 py-3">
+            <p className="font-body-sm text-body-sm text-on-surface-variant">
+              Want to check estimated monthly tuition rates first?
+            </p>
+            <Link
+              href="/rates"
+              className="font-label-md text-label-md text-primary-container hover:underline underline-offset-2 shrink-0"
+            >
+              See rate list →
+            </Link>
+          </div>
           <TuitionRequestForm
             provinces={provinces}
             initialGradeId={gradeParam ?? ""}
@@ -47,6 +60,10 @@ export default async function RequestTutorPage({
             initialLocality={cityParam ?? ""}
             initialSchedule={scheduleParam ?? ""}
           />
+          <div className="mt-8 flex flex-col items-center gap-3 border-t border-surface-variant pt-lg text-center">
+            <p className="font-body-sm text-body-sm text-on-surface-variant">Prefer to chat instead?</p>
+            <WhatsAppButton message="Hi Tuition Serve, I'd like help requesting a home tutor." />
+          </div>
         </div>
       </main>
       <PublicFooter />

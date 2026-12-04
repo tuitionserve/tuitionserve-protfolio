@@ -27,8 +27,8 @@ export default async function AdminCancelledRequestsPage({
       <div>
         <h1 className="font-headline-lg text-headline-lg text-on-surface">Cancelled Tuitions</h1>
         <p className="font-body-sm text-body-sm text-on-surface-variant mt-1">
-          Closed out after a tutor&rsquo;s withdrawal was approved and the family no longer needed a tutor — kept
-          on file, not auto-deleted like rejected requests.
+          Tuitions closed out before tutor assignment or after an approved withdrawal — kept on file rather than
+          auto-deleted like rejected requests.
         </p>
       </div>
 

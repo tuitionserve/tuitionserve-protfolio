@@ -161,7 +161,7 @@ export default function CoursesPage() {
             <li>
               <strong>Transparent rate ranges:</strong> Review estimated monthly tuition rates by grade and
               curriculum on our{" "}
-              <Link href="/price" className="text-primary underline underline-offset-2">
+              <Link href="/rates" className="text-primary underline underline-offset-2">
                 Home Tuition Rate List
               </Link>
               .

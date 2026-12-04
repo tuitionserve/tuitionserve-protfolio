@@ -59,7 +59,7 @@ Consistency creates momentum. Agree on realistic weekly days, session duration (
 
 When working with an admin-reviewed matching service like [Tuition Serve](/about), credential screening and initial fit checks happen before any home visit is arranged. Parents should still designate a quiet, well-lit study space at home, avoid frequent last-minute schedule changes, and review progress briefly with the tutor every two to three weeks.
 
-Ready to find a vetted teacher for your child? You can review typical rates on our [Home Tuition Rate List](/price) or [submit a tutor request](/request-tutor) anytime with no account required.`,
+Ready to find a vetted teacher for your child? You can review typical rates on our [Home Tuition Rate List](/rates) or [submit a tutor request](/request-tutor) anytime with no account required.`,
   },
   {
     docId: "seed-adsense-blog-02",
@@ -126,7 +126,7 @@ Pulling late-night cram sessions harms recall speed and concentration during thr
 
 Many Grade 11 and 12 students wait until pre-board results before asking for extra help. In reality, clearing a stumbling block in October or November—such as organic reaction mechanisms, vector calculus, or partnership adjustments—prevents weeks of frustration later. Keep a short running list of unresolved classroom questions every Friday so each home tuition session targets genuine weak points instead of re-explaining topics you already know.
 
-When one or two subjects start slowing down overall confidence, early one-on-one coaching makes a big difference. Compare expected fee brackets on the [Tuition Serve Rate List](/price) or reach out via [Request a Tutor](/request-tutor).`,
+When one or two subjects start slowing down overall confidence, early one-on-one coaching makes a big difference. Compare expected fee brackets on the [Tuition Serve Rate List](/rates) or reach out via [Request a Tutor](/request-tutor).`,
   },
   {
     docId: "seed-adsense-blog-04",
@@ -305,5 +305,115 @@ export const SEED_VACANCY_TEMPLATES: readonly SeedVacancySpec[] = [
     notes:
       "Grade 11 Science tuition focused on mechanics derivations, numericals, and organic chemistry fundamentals.",
     daysAgo: 1,
+  },
+  {
+    docId: "seed-adsense-vac-05",
+    studentDocId: "seed-adsense-student-05",
+    cityKeywords: ["kathmandu", "काठमाडौँ", "काठमाण्डौ"],
+    defaultLocality: "Chabahil / Boudha",
+    defaultExactAddress: "[Sample - Remove Later] Chabahil Coordination Reference",
+    gradeId: "grade-8",
+    subjectIds: ["mathematics", "science", "english"],
+    tutorGenderPreference: "FEMALE",
+    slots: [
+      { dayOfWeek: "SUN", startTime: "16:30", endTime: "18:00" },
+      { dayOfWeek: "TUE", startTime: "16:30", endTime: "18:00" },
+      { dayOfWeek: "THU", startTime: "16:30", endTime: "18:00" },
+    ],
+    notes:
+      "BLE (Grade 8) preparation covering Mathematics practice, Science concept building, and English grammar & essay writing.",
+    daysAgo: 5,
+  },
+  {
+    docId: "seed-adsense-vac-06",
+    studentDocId: "seed-adsense-student-06",
+    cityKeywords: ["lalitpur", "ललितपुर"],
+    defaultLocality: "Satdobato / Imadol",
+    defaultExactAddress: "[Sample - Remove Later] Satdobato Coordination Reference",
+    gradeId: "grade-5",
+    subjectIds: ["all-subjects"],
+    tutorGenderPreference: "ANY",
+    slots: [
+      { dayOfWeek: "SUN", startTime: "16:00", endTime: "17:30" },
+      { dayOfWeek: "MON", startTime: "16:00", endTime: "17:30" },
+      { dayOfWeek: "TUE", startTime: "16:00", endTime: "17:30" },
+      { dayOfWeek: "WED", startTime: "16:00", endTime: "17:30" },
+      { dayOfWeek: "THU", startTime: "16:00", endTime: "17:30" },
+    ],
+    notes:
+      "Daily weekday homework support and reading habit coaching for a Grade 5 CBSE student.",
+    daysAgo: 6,
+  },
+  {
+    docId: "seed-adsense-vac-07",
+    studentDocId: "seed-adsense-student-07",
+    cityKeywords: ["biratnagar", "बिराटनगर", "विराटनगर"],
+    defaultLocality: "Traffic Chowk / Biratnagar",
+    defaultExactAddress: "[Sample - Remove Later] Biratnagar Coordination Reference",
+    gradeId: "grade-9",
+    subjectIds: ["mathematics", "computer-science"],
+    tutorGenderPreference: "ANY",
+    slots: [
+      { dayOfWeek: "MON", startTime: "17:00", endTime: "18:30" },
+      { dayOfWeek: "WED", startTime: "17:00", endTime: "18:30" },
+      { dayOfWeek: "FRI", startTime: "17:00", endTime: "18:30" },
+    ],
+    notes:
+      "Looking for a tutor confident in Grade 9 Compulsory & Optional Mathematics along with QBASIC/programming basics.",
+    daysAgo: 7,
+  },
+  {
+    docId: "seed-adsense-vac-08",
+    studentDocId: "seed-adsense-student-08",
+    cityKeywords: ["bharatpur", "भरतपुर"],
+    defaultLocality: "Narayangarh / Bharatpur",
+    defaultExactAddress: "[Sample - Remove Later] Bharatpur Coordination Reference",
+    gradeId: "grade-10",
+    subjectIds: ["english", "science"],
+    tutorGenderPreference: "FEMALE",
+    slots: [
+      { dayOfWeek: "SUN", startTime: "06:30", endTime: "08:00" },
+      { dayOfWeek: "TUE", startTime: "06:30", endTime: "08:00" },
+      { dayOfWeek: "THU", startTime: "06:30", endTime: "08:00" },
+    ],
+    notes:
+      "Morning SEE preparation session focused on Science numericals, balanced equations, and structured English comprehension.",
+    daysAgo: 8,
+  },
+  {
+    docId: "seed-adsense-vac-09",
+    studentDocId: "seed-adsense-student-09",
+    cityKeywords: ["butwal", "बुटवल"],
+    defaultLocality: "Milanchowk / Butwal",
+    defaultExactAddress: "[Sample - Remove Later] Butwal Coordination Reference",
+    gradeId: "grade-12",
+    subjectIds: ["biology", "chemistry"],
+    tutorGenderPreference: "ANY",
+    slots: [
+      { dayOfWeek: "SUN", startTime: "17:30", endTime: "19:00" },
+      { dayOfWeek: "WED", startTime: "17:30", endTime: "19:00" },
+      { dayOfWeek: "FRI", startTime: "17:30", endTime: "19:00" },
+    ],
+    notes:
+      "NEB Grade 12 Biology & Chemistry tutoring ahead of board exams with weekly past-paper review.",
+    daysAgo: 9,
+  },
+  {
+    docId: "seed-adsense-vac-10",
+    studentDocId: "seed-adsense-student-10",
+    cityKeywords: ["kathmandu", "काठमाडौँ", "काठमाण्डौ"],
+    defaultLocality: "Kalanki / Sanepa Edge",
+    defaultExactAddress: "[Sample - Remove Later] Kalanki Coordination Reference",
+    gradeId: "bachelor-level",
+    subjectIds: ["accountancy", "mathematics"],
+    tutorGenderPreference: "MALE",
+    slots: [
+      { dayOfWeek: "MON", startTime: "18:00", endTime: "19:30" },
+      { dayOfWeek: "THU", startTime: "18:00", endTime: "19:30" },
+      { dayOfWeek: "SAT", startTime: "09:00", endTime: "10:30" },
+    ],
+    notes:
+      "Undergraduate BBS/BBA financial accounting and business statistics coaching with exam problem sets.",
+    daysAgo: 10,
   },
 ];

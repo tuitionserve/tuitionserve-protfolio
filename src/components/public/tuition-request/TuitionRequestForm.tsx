@@ -5,7 +5,15 @@ import Link from "next/link";
 import { GRADES } from "@/lib/catalog";
 import { submitTuitionRequest, type ActionResult } from "@/server/actions/parent-request";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
-import { errorTextClass, fieldWrapClass, inputClass, labelClass, sectionClass } from "./formStyles";
+import {
+  errorTextClass,
+  extractSlotFieldError,
+  fieldWrapClass,
+  hasInvalidSlotTimes,
+  inputClass,
+  labelClass,
+  sectionClass,
+} from "./formStyles";
 import { LocationCascadeSelect, type LocationNodeLite } from "@/components/shared/LocationCascadeSelect";
 import { DayRangeAvailabilityPicker, type AvailabilitySlotState } from "@/components/shared/DayRangeAvailabilityPicker";
 import { SubjectMultiSelect } from "@/components/shared/SubjectMultiSelect";
@@ -110,11 +118,32 @@ export function TuitionRequestForm({
     setFieldErrors({});
 
     if (!locationId) {
-      setError("Select your province, district, municipality, and ward.");
+      const msg = "Select your province, district, municipality, and ward.";
+      setError(msg);
+      setFieldErrors({ locationId: msg });
       return;
     }
-    if (students.some((s) => s.subjectIds.length === 0)) {
-      setError("Add at least one subject for each student.");
+    const missingGradeIndex = students.findIndex((s) => !s.gradeId);
+    if (missingGradeIndex !== -1) {
+      setError("Select a grade for each student.");
+      setFieldErrors({ [`students.${missingGradeIndex}.gradeId`]: "Select a grade." });
+      return;
+    }
+    const missingSubjectIndex = students.findIndex((s) => s.subjectIds.length === 0);
+    if (missingSubjectIndex !== -1) {
+      const msg = "Add at least one subject for each student.";
+      setError(msg);
+      setFieldErrors({ [`students.${missingSubjectIndex}.subjectIds`]: msg });
+      return;
+    }
+    if (slots.length === 0) {
+      setError("Add at least one preferred availability slot.");
+      setFieldErrors({ slots: "Add at least one preferred time slot." });
+      return;
+    }
+    if (hasInvalidSlotTimes(slots)) {
+      setError("Each availability slot's end time must be after its start time.");
+      setFieldErrors({ slots: "End time must be after start time." });
       return;
     }
 
@@ -273,6 +302,8 @@ export function TuitionRequestForm({
                   className={inputClass}
                   value={student.gradeId}
                   onChange={(e) => updateStudent(index, { gradeId: e.target.value })}
+                  aria-invalid={Boolean(fieldErrors[`students.${index}.gradeId`])}
+                  aria-describedby={fieldErrors[`students.${index}.gradeId`] ? `gradeId-${index}-error` : undefined}
                   required
                 >
                   <option value="" disabled>Select grade</option>
@@ -280,6 +311,11 @@ export function TuitionRequestForm({
                     <option key={g.id} value={g.id}>{g.label}</option>
                   ))}
                 </select>
+                {fieldErrors[`students.${index}.gradeId`] && (
+                  <p id={`gradeId-${index}-error`} role="alert" className={errorTextClass}>
+                    {fieldErrors[`students.${index}.gradeId`]}
+                  </p>
+                )}
               </div>
               <div className={fieldWrapClass}>
                 <label className={labelClass} htmlFor={`schoolName-${index}`}>School (optional)</label>
@@ -386,7 +422,7 @@ export function TuitionRequestForm({
           {fieldErrors.tutorVisibleLocality && <p className={errorTextClass}>{fieldErrors.tutorVisibleLocality}</p>}
         </div>
         <div className={fieldWrapClass}>
-          <label className={labelClass} htmlFor="exactAddress">Exact address (private)</label>
+          <label className={labelClass} htmlFor="exactAddress">Exact address</label>
           <textarea
             id="exactAddress"
             className={inputClass}
@@ -401,7 +437,11 @@ export function TuitionRequestForm({
 
       <div className={sectionClass}>
         <h2 className="font-headline-md text-headline-md text-on-surface">Availability</h2>
-        <DayRangeAvailabilityPicker slots={slots} onChange={setSlots} />
+        <DayRangeAvailabilityPicker
+          slots={slots}
+          onChange={setSlots}
+          error={extractSlotFieldError(fieldErrors)}
+        />
       </div>
 
       <div className={sectionClass}>
@@ -409,7 +449,7 @@ export function TuitionRequestForm({
         <textarea className={inputClass} rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Anything else we should know?" />
       </div>
 
-      {error && <p className={errorTextClass}>{error}</p>}
+      {error && <p role="alert" className={errorTextClass}>{error}</p>}
 
       <button
         type="submit"

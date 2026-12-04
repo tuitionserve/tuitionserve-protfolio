@@ -24,7 +24,7 @@ const CORE_PAGES = [
   { label: "Blog & Study Guides", href: "/blog", description: "Parent guides, study tips, and exam prep articles" },
   { label: "Request a Tutor", href: "/request-tutor", description: "Submit a home tuition requirement (no login needed)" },
   { label: "For Schools", href: "/for-schools", description: "Teacher recruitment partnerships for schools" },
-  { label: "Home Tuition Rate List", href: "/price", description: "Estimated monthly tuition rates across Nepal (NPR)" },
+  { label: "Home Tuition Rate List", href: "/rates", description: "Estimated monthly tuition rates across Nepal (NPR)" },
   { label: "Courses", href: "/courses", description: "Academic levels, school boards, and core subjects covered" },
   { label: "About Us", href: "/about", description: "How Tuition Serve verifies tutors and matches requests" },
   { label: "Contact Us", href: "/contact", description: "Questions, support, and WhatsApp contact" },

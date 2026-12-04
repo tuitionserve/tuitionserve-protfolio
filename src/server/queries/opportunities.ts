@@ -4,6 +4,7 @@ import {
   fetchDocsByIds,
   parentsCollection,
   studentsCollection,
+  tuitionAssignmentsCollection,
   tuitionRequestsCollection,
   tutorApplicationsCollection,
 } from "@/server/domain/collections";
@@ -266,10 +267,15 @@ export async function getOpportunityForTutor(
     .map((s) => s.data())
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
 
-  const firstStudent = studentsList[0];
+  const programs = Array.from(
+    new Set(studentsList.map((s) => s.currentProgram).filter((v): v is string => Boolean(v))),
+  );
+  const years = Array.from(
+    new Set(studentsList.map((s) => s.currentYearOrSemester).filter((v): v is string => Boolean(v))),
+  );
   const currentStudyingPatch = {
-    currentProgram: firstStudent?.currentProgram ?? null,
-    currentYearOrSemester: firstStudent?.currentYearOrSemester ?? null,
+    currentProgram: programs.length > 0 ? programs.join(", ") : null,
+    currentYearOrSemester: years.length > 0 ? years.join(", ") : null,
   };
 
   if (data.status === "OPEN") {
@@ -287,35 +293,52 @@ export async function getOpportunityForTutor(
   if (applicationSnap.empty) return null;
 
   const [view] = await attachBranchCities([data], [toTutorView(data)]);
-  // A tuition reopened after withdrawal can yield multiple applications from
-  // the same tutor across rounds — prefer an active SELECTED application.
   const applications = applicationSnap.docs.map((d) => d.data());
-  const application =
-    applications.find((a) => a.status === "SELECTED") ??
-    applications.find((a) => a.status === "APPLIED") ??
-    applications[0]!;
 
-  if (data.status === "ASSIGNED" && application.status === "SELECTED") {
-    const parentSnap = await parentsCollection().doc(data.parentId).get();
-    const parent = parentSnap.data();
-    return {
-      ...view!,
-      ...currentStudyingPatch,
-      parentName: parent?.fullName ?? null,
-      parentPhone: parent?.phone ?? null,
-      parentEmail: parent?.email ?? null,
-      studentName: studentsList.map((s) => s.fullName).join(", ") || null,
-      schoolName: studentsList.map((s) => s.schoolName).filter(Boolean).join(", ") || null,
-      students: studentsList.map((s) => ({
-        id: s.id,
-        fullName: s.fullName,
-        gradeId: s.gradeId,
-        schoolName: s.schoolName,
-        currentProgram: s.currentProgram,
-        currentYearOrSemester: s.currentYearOrSemester,
-      })),
-      exactAddress: data.exactAddress,
-    };
+  // Release parent/student/exactAddress ONLY to the tutor whose application
+  // holds the active assignment on this tuition — never to a tutor whose
+  // earlier assignment was released/reopened before another tutor took over.
+  const activeSelectedApp =
+    data.status === "ASSIGNED" && data.assignedApplicationId
+      ? applications.find(
+          (a) => a.id === data.assignedApplicationId && a.status === "SELECTED",
+        )
+      : undefined;
+
+  if (activeSelectedApp) {
+    const assignmentSnap = await tuitionAssignmentsCollection()
+      .where("applicationId", "==", activeSelectedApp.id)
+      .limit(1)
+      .get();
+    const assignment = assignmentSnap.empty ? null : assignmentSnap.docs[0]!.data();
+
+    if (
+      assignment &&
+      assignment.tuitionId === id &&
+      assignment.tutorId === tutorId &&
+      assignment.status === "ACTIVE"
+    ) {
+      const parentSnap = await parentsCollection().doc(data.parentId).get();
+      const parent = parentSnap.data();
+      return {
+        ...view!,
+        ...currentStudyingPatch,
+        parentName: parent?.fullName ?? null,
+        parentPhone: parent?.phone ?? null,
+        parentEmail: parent?.email ?? null,
+        studentName: studentsList.map((s) => s.fullName).join(", ") || null,
+        schoolName: studentsList.map((s) => s.schoolName).filter(Boolean).join(", ") || null,
+        students: studentsList.map((s) => ({
+          id: s.id,
+          fullName: s.fullName,
+          gradeId: s.gradeId,
+          schoolName: s.schoolName,
+          currentProgram: s.currentProgram,
+          currentYearOrSemester: s.currentYearOrSemester,
+        })),
+        exactAddress: data.exactAddress,
+      };
+    }
   }
 
   return { ...view!, ...currentStudyingPatch };

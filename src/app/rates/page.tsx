@@ -5,7 +5,7 @@ import { WhatsAppButton } from "@/components/public/WhatsAppButton";
 export const metadata: Metadata = {
   title: "Home Tuition Rate List (NPR)",
   description: "Estimated monthly home tuition rates across Nepal (NPR) by grade and schedule.",
-  alternates: { canonical: "/price" },
+  alternates: { canonical: "/rates" },
 };
 
 function RateTable({
@@ -40,7 +40,7 @@ function RateTable({
 export default function HomeTuitionRateListPage() {
   return (
     <StaticPageLayout
-      active="Price"
+      active="Rates"
       title="Home Tuition – Rate List"
       subtitle="Estimated Monthly Tuition Rates (NPR) · Baseline reference: Kathmandu Valley"
     >

@@ -5,7 +5,15 @@ import Link from "next/link";
 import { DAYS_OF_WEEK, GRADES, SUBJECTS } from "@/lib/catalog";
 import { submitSchoolVacancyAsAdmin } from "@/server/actions/school-vacancy";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
-import { errorTextClass, fieldWrapClass, inputClass, labelClass, sectionClass } from "@/components/public/tuition-request/formStyles";
+import {
+  errorTextClass,
+  extractSlotFieldError,
+  fieldWrapClass,
+  hasInvalidSlotTimes,
+  inputClass,
+  labelClass,
+  sectionClass,
+} from "@/components/public/tuition-request/formStyles";
 import { LocationCascadeSelect, type LocationNodeLite } from "@/components/shared/LocationCascadeSelect";
 import { CopyLinkButton } from "@/components/shared/CopyLinkButton";
 
@@ -45,7 +53,19 @@ export function SchoolVacancyForm({ provinces }: { provinces: LocationNodeLite[]
     setFieldErrors({});
 
     if (!locationId) {
-      setError("Select the school's province, district, municipality, and ward.");
+      const msg = "Select the school's province, district, municipality, and ward.";
+      setError(msg);
+      setFieldErrors({ locationId: msg });
+      return;
+    }
+    if (slots.length === 0) {
+      setError("Add at least one availability slot.");
+      setFieldErrors({ slots: "Add at least one availability slot." });
+      return;
+    }
+    if (hasInvalidSlotTimes(slots)) {
+      setError("Each availability slot's end time must be after its start time.");
+      setFieldErrors({ slots: "End time must be after start time." });
       return;
     }
 
@@ -206,6 +226,11 @@ export function SchoolVacancyForm({ provinces }: { provinces: LocationNodeLite[]
         >
           <MaterialIcon name="add" /> Add slot
         </button>
+        {extractSlotFieldError(fieldErrors) && (
+          <p role="alert" className={errorTextClass}>
+            {extractSlotFieldError(fieldErrors)}
+          </p>
+        )}
       </div>
 
       <div className={sectionClass}>
@@ -213,7 +238,7 @@ export function SchoolVacancyForm({ provinces }: { provinces: LocationNodeLite[]
         <textarea className={inputClass} rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Anything tutors should know?" />
       </div>
 
-      {error && <p className={errorTextClass}>{error}</p>}
+      {error && <p role="alert" className={errorTextClass}>{error}</p>}
 
       <button
         type="submit"

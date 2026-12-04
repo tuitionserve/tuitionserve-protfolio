@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import type { LocationNode } from "@/server/queries/location-hierarchy";
+import { locationLabel } from "@/lib/location";
 import type { BranchCoverage } from "@/server/domain/types";
 import { fetchLocalGovernmentsForDistrict } from "@/server/actions/location-cascade";
 
@@ -139,7 +140,7 @@ export function BranchCoveragePicker({ districts, value, onChange }: BranchCover
           <option value="">Select a district to cover...</option>
           {availableDistricts.map((d) => (
             <option key={d.id} value={d.id}>
-              {d.nameEnglish ? `${d.nameEnglish} (${d.name})` : d.name}
+              {locationLabel(d)}
             </option>
           ))}
         </select>
@@ -164,7 +165,7 @@ export function BranchCoveragePicker({ districts, value, onChange }: BranchCover
         <div className="flex flex-col gap-3">
           {value.map((cov) => {
             const dist = districts.find((d) => d.id === cov.districtId);
-            const distLabel = dist ? (dist.nameEnglish ? `${dist.nameEnglish} (${dist.name})` : dist.name) : cov.districtName ?? cov.districtId;
+            const distLabel = dist ? locationLabel(dist) : cov.districtName ?? cov.districtId;
             const isSpecific =
               Boolean(specificMode[cov.districtId]) ||
               (cov.localGovernmentIds && cov.localGovernmentIds.length > 0) ||
@@ -255,7 +256,7 @@ export function BranchCoveragePicker({ districts, value, onChange }: BranchCover
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-56 overflow-y-auto pr-1">
                           {lgs.map((lg) => {
                             const isChecked = cov.localGovernmentIds?.includes(lg.id) ?? false;
-                            const lgLabel = lg.nameEnglish ? `${lg.nameEnglish} (${lg.name})` : lg.name;
+                            const lgLabel = locationLabel(lg);
                             return (
                               <label
                                 key={lg.id}

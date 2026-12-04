@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { requireActiveTutor } from "@/server/auth/guards";
 import { getMyApplications, getMyApplicationStatusCounts } from "@/server/queries/my-applications";
-import { catalogLabel, GRADES, SUBJECTS } from "@/lib/catalog";
+import { catalogLabel, formatGradeLabels, SUBJECTS } from "@/lib/catalog";
 import { WithdrawApplicationButton } from "@/components/tutor/opportunities/WithdrawApplicationButton";
 import { RequestWithdrawalButton } from "@/components/tutor/opportunities/RequestWithdrawalButton";
 import type { TutorApplicationStatus } from "@/server/domain/types";
@@ -21,6 +21,13 @@ const STATUS_COLOR: Record<TutorApplicationStatus, string> = {
   SELECTED: "bg-primary-container/20 text-primary-container",
   REJECTED: "bg-surface-container text-on-surface-variant",
 };
+
+function getApplicationBadge(status: TutorApplicationStatus, assignmentStatus?: "ACTIVE" | "RELEASED") {
+  if (status === "SELECTED" && assignmentStatus === "RELEASED") {
+    return { label: "Released", colorClass: "bg-surface-container text-on-surface-variant" };
+  }
+  return { label: STATUS_LABEL[status], colorClass: STATUS_COLOR[status] };
+}
 
 const FILTER_TABS: { id: TutorApplicationStatus | "ALL"; label: string }[] = [
   { id: "ALL", label: "All" },
@@ -96,7 +103,9 @@ export default async function MyApplicationsPage({
         </div>
       ) : (
         <div className="flex flex-col gap-3">
-          {rows.map(({ application, tuition, assignment }) => (
+          {rows.map(({ application, tuition, assignment }) => {
+            const badge = getApplicationBadge(application.status, assignment?.status);
+            return (
             <div
               key={application.id}
               className="bg-surface-container-lowest border border-surface-variant rounded-xl p-lg flex items-center justify-between gap-4"
@@ -104,16 +113,16 @@ export default async function MyApplicationsPage({
               {tuition ? (
                 <Link href={`/tutor/opportunities/${tuition.id}`} className="flex-1 min-w-0 hover:opacity-80 transition-opacity">
                   <p className="font-label-md text-label-md text-on-surface">
-                    {catalogLabel(GRADES, tuition.gradeId)}{" "}
+                    {formatGradeLabels(tuition.gradeId, tuition.gradeIds)}{" "}
                     {tuition.subjectIds.map((s) => catalogLabel(SUBJECTS, s)).join(", ")}
                   </p>
                   <p className="font-body-sm text-body-sm text-on-surface-variant">
                     {tuition.tuitionUid} · {tuition.tutorVisibleLocality}
                   </p>
                   <span
-                    className={`inline-block mt-2 font-label-md text-label-md px-3 py-1 rounded-full ${STATUS_COLOR[application.status]}`}
+                    className={`inline-block mt-2 font-label-md text-label-md px-3 py-1 rounded-full ${badge.colorClass}`}
                   >
-                    {STATUS_LABEL[application.status]}
+                    {badge.label}
                   </span>
                   {application.status === "SELECTED" && assignment?.status === "ACTIVE" && assignment.hasPendingWithdrawal && (
                     <p className="font-body-sm text-body-sm text-on-surface-variant mt-2 max-w-[24rem]">
@@ -135,9 +144,9 @@ export default async function MyApplicationsPage({
                 <div className="flex-1 min-w-0">
                   <p className="font-label-md text-label-md text-on-surface">Tuition no longer available</p>
                   <span
-                    className={`inline-block mt-2 font-label-md text-label-md px-3 py-1 rounded-full ${STATUS_COLOR[application.status]}`}
+                    className={`inline-block mt-2 font-label-md text-label-md px-3 py-1 rounded-full ${badge.colorClass}`}
                   >
-                    {STATUS_LABEL[application.status]}
+                    {badge.label}
                   </span>
                 </div>
               )}
@@ -146,7 +155,8 @@ export default async function MyApplicationsPage({
                 <RequestWithdrawalButton assignmentId={assignment.id} />
               )}
             </div>
-          ))}
+            );
+          })}
         </div>
       )}
 

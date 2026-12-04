@@ -23,6 +23,7 @@ export interface MyApplicationTuitionView {
   tuitionUid: string;
   subjectIds: string[];
   gradeId: string;
+  gradeIds?: string[];
   tutorVisibleLocality: string;
 }
 
@@ -32,6 +33,7 @@ function toTutorTuitionView(r: TuitionRequest): MyApplicationTuitionView {
     tuitionUid: r.tuitionUid,
     subjectIds: r.subjectIds,
     gradeId: r.gradeId,
+    gradeIds: r.gradeIds,
     tutorVisibleLocality: r.tutorVisibleLocality,
   };
 }

@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { FieldValue } from "firebase-admin/firestore";
 import { adminFirestore } from "@/lib/firebase/admin";
@@ -11,6 +12,19 @@ import { createNotification, notifyAdminsForBranch } from "@/server/domain/notif
 export type ActionResult = { ok: true } | { ok: false; error: string };
 
 const reasonSchema = z.string().trim().min(1, "A reason is required.").max(1000, "Keep the reason under 1000 characters.");
+const reviewNoteSchema = z.string().trim().max(500, "Keep the review note under 500 characters.").optional();
+
+function revalidateWithdrawalRoutes(tuitionId: string, slug?: string | null, extraPaths: string[] = []) {
+  revalidatePath("/tutor/applications");
+  revalidatePath("/tutor/opportunities");
+  revalidatePath(`/tutor/opportunities/${tuitionId}`);
+  revalidatePath("/admin/tuition-requests/assigned");
+  revalidatePath(`/admin/tuition-requests/${tuitionId}`);
+  if (slug) revalidatePath(`/vacancies/${slug}`);
+  for (const path of extraPaths) {
+    revalidatePath(path);
+  }
+}
 
 /**
  * Tutor requests withdrawal from a post-assignment tuition (PRD section
@@ -76,6 +90,8 @@ export async function requestAssignmentWithdrawal(assignmentId: string, reason: 
     relatedEntityId: assignmentId,
   });
 
+  revalidateWithdrawalRoutes(result.tuitionId, tuition?.slug ?? null);
+
   return { ok: true };
 }
 
@@ -128,6 +144,12 @@ export async function reviewAssignmentWithdrawal(
     return { ok: false, error: "Invalid decision." };
   }
 
+  const parsedNote = reviewNoteSchema.safeParse(reviewNote);
+  if (!parsedNote.success) {
+    return { ok: false, error: parsedNote.error.issues[0]?.message ?? "Invalid review note." };
+  }
+  const normalizedNote = parsedNote.data || undefined;
+
   const loaded = await loadAssignmentForAdminReview(assignmentId);
   if (!loaded.ok) return loaded;
   const { session, tuition } = loaded;
@@ -173,7 +195,7 @@ export async function reviewAssignmentWithdrawal(
     actorRole: session.role,
     targetType: "TuitionAssignment",
     targetId: assignmentId,
-    metadata: reviewNote ? { reviewNote } : {},
+    metadata: normalizedNote ? { reviewNote: normalizedNote } : {},
   });
 
   const tuitionUid = tuition.tuitionUid;
@@ -208,6 +230,8 @@ export async function reviewAssignmentWithdrawal(
     });
   }
 
+  revalidateWithdrawalRoutes(tuition.id, tuition.slug ?? null, ["/admin/applications"]);
+
   return { ok: true };
 }
 
@@ -237,7 +261,17 @@ export async function reviewAssignmentWithdrawal(
  * platform-wide; the reopened tuition simply becomes visible again to
  * anyone browsing OPEN opportunities.
  */
-export async function reopenTuition(tuitionId: string): Promise<ActionResult> {
+async function transitionReleasedTuition(opts: {
+  tuitionId: string;
+  notAssignedError: string;
+  noReleasedError: string;
+  txNotAssignedError: string;
+  buildTuitionUpdate: (now: FieldValue) => Record<string, unknown>;
+  auditAction: "TUITION_REOPENED" | "TUITION_CANCELLED";
+  auditMetadata: (previousAssignmentId: string) => Record<string, unknown>;
+  extraRevalidatePaths: string[];
+}): Promise<ActionResult> {
+  const { tuitionId, notAssignedError, noReleasedError, txNotAssignedError } = opts;
   const session = await requireRole(["SUPER_ADMIN", "BRANCH_ADMIN"]);
 
   const tuitionRef = tuitionRequestsCollection().doc(tuitionId);
@@ -252,47 +286,69 @@ export async function reopenTuition(tuitionId: string): Promise<ActionResult> {
   }
 
   if (tuition.status !== "ASSIGNED") {
-    return { ok: false, error: "Only an assigned tuition can be reopened." };
-  }
-
-  const latestAssignmentSnap = await tuitionAssignmentsCollection()
-    .where("tuitionId", "==", tuitionId)
-    .orderBy("assignedAt", "desc")
-    .limit(1)
-    .get();
-  const latestAssignment = latestAssignmentSnap.docs[0]?.data();
-  if (!latestAssignment || latestAssignment.status !== "RELEASED") {
-    return { ok: false, error: "This tuition has no released assignment to reopen from." };
+    return { ok: false, error: notAssignedError };
   }
 
   const now = FieldValue.serverTimestamp();
+  const latestAssignmentQuery = tuitionAssignmentsCollection()
+    .where("tuitionId", "==", tuitionId)
+    .orderBy("assignedAt", "desc")
+    .limit(1);
 
   const result = await adminFirestore.runTransaction(async (tx) => {
-    const snap = await tx.get(tuitionRef);
+    const [snap, latestAssignmentSnap] = await Promise.all([
+      tx.get(tuitionRef),
+      tx.get(latestAssignmentQuery),
+    ]);
     const current = snap.data();
     if (!current || current.status !== "ASSIGNED") {
-      return { ok: false as const, error: "This tuition can no longer be reopened." };
+      return { ok: false as const, error: txNotAssignedError };
     }
-    tx.update(tuitionRef, {
-      status: "OPEN",
-      assignedApplicationId: null,
-      updatedAt: now,
-    });
-    return { ok: true as const };
+    const latestDoc = latestAssignmentSnap.docs[0];
+    const latestAssignment = latestDoc?.data();
+    if (!latestAssignment || latestAssignment.status !== "RELEASED") {
+      return { ok: false as const, error: noReleasedError };
+    }
+
+    tx.update(tuitionRef, opts.buildTuitionUpdate(now));
+    return {
+      ok: true as const,
+      previousAssignmentId: latestDoc.id,
+      slug: current.slug ?? null,
+    };
   });
 
   if (!result.ok) return result;
 
   await writeAuditEvent({
-    action: "TUITION_REOPENED",
+    action: opts.auditAction,
     actorUserId: session.uid,
     actorRole: session.role,
     targetType: "TuitionRequest",
     targetId: tuitionId,
-    metadata: { previousAssignmentId: latestAssignment.id },
+    metadata: opts.auditMetadata(result.previousAssignmentId),
   });
 
+  revalidateWithdrawalRoutes(tuitionId, result.slug, opts.extraRevalidatePaths);
+
   return { ok: true };
+}
+
+export async function reopenTuition(tuitionId: string): Promise<ActionResult> {
+  return transitionReleasedTuition({
+    tuitionId,
+    notAssignedError: "Only an assigned tuition can be reopened.",
+    noReleasedError: "This tuition has no released assignment to reopen from.",
+    txNotAssignedError: "This tuition can no longer be reopened.",
+    buildTuitionUpdate: (now) => ({
+      status: "OPEN",
+      assignedApplicationId: null,
+      updatedAt: now,
+    }),
+    auditAction: "TUITION_REOPENED",
+    auditMetadata: (previousAssignmentId) => ({ previousAssignmentId }),
+    extraRevalidatePaths: ["/vacancies", "/admin/tuition-requests/open"],
+  });
 }
 
 /**
@@ -313,59 +369,21 @@ export async function cancelTuition(tuitionId: string, reason: string): Promise<
     return { ok: false, error: parsed.error.issues[0]?.message ?? "A reason is required." };
   }
 
-  const session = await requireRole(["SUPER_ADMIN", "BRANCH_ADMIN"]);
-
-  const tuitionRef = tuitionRequestsCollection().doc(tuitionId);
-  const tuitionSnap = await tuitionRef.get();
-  if (!tuitionSnap.exists) return { ok: false, error: "Tuition not found." };
-  const tuition = tuitionSnap.data()!;
-
-  try {
-    assertBranchScope(session, tuition.branchId);
-  } catch {
-    return { ok: false, error: "You are not authorized to act on this tuition." };
-  }
-
-  if (tuition.status !== "ASSIGNED") {
-    return { ok: false, error: "Only an assigned tuition can be cancelled this way." };
-  }
-
-  const latestAssignmentSnap = await tuitionAssignmentsCollection()
-    .where("tuitionId", "==", tuitionId)
-    .orderBy("assignedAt", "desc")
-    .limit(1)
-    .get();
-  const latestAssignment = latestAssignmentSnap.docs[0]?.data();
-  if (!latestAssignment || latestAssignment.status !== "RELEASED") {
-    return { ok: false, error: "This tuition has no released assignment to cancel from." };
-  }
-
-  const now = FieldValue.serverTimestamp();
-
-  const result = await adminFirestore.runTransaction(async (tx) => {
-    const snap = await tx.get(tuitionRef);
-    const current = snap.data();
-    if (!current || current.status !== "ASSIGNED") {
-      return { ok: false as const, error: "This tuition can no longer be cancelled." };
-    }
-    tx.update(tuitionRef, {
+  return transitionReleasedTuition({
+    tuitionId,
+    notAssignedError: "Only an assigned tuition can be cancelled this way.",
+    noReleasedError: "This tuition has no released assignment to cancel from.",
+    txNotAssignedError: "This tuition can no longer be cancelled.",
+    buildTuitionUpdate: (now) => ({
       status: "CANCELLED",
       rejectionReason: parsed.data,
       updatedAt: now,
-    });
-    return { ok: true as const };
+    }),
+    auditAction: "TUITION_CANCELLED",
+    auditMetadata: (previousAssignmentId) => ({
+      previousAssignmentId,
+      reason: parsed.data,
+    }),
+    extraRevalidatePaths: ["/admin/tuition-requests/cancelled", "/admin/applications"],
   });
-
-  if (!result.ok) return result;
-
-  await writeAuditEvent({
-    action: "TUITION_CANCELLED",
-    actorUserId: session.uid,
-    actorRole: session.role,
-    targetType: "TuitionRequest",
-    targetId: tuitionId,
-    metadata: { previousAssignmentId: latestAssignment.id, reason: parsed.data },
-  });
-
-  return { ok: true };
 }

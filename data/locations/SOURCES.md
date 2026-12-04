@@ -74,9 +74,9 @@ validated in the running application — see status in the M6 report).
 
 | Level | Count | Source of truth |
 | --- | --- | --- |
-| Province | 7 | GPO (name), bibekoli (English name) |
+| Province | 7 | GPO (name), bibekoli (English name, ordered 1–7) |
 | District | 77 | GPO (name), bibekoli (English name) |
-| Local Government | 753 | GPO (name, type, ward count, code) — English name from bibekoli for 445/753 (59%), `null` for the rest |
+| Local Government | 753 | GPO (name, type, ward count, code) — English name matched 753/753 (100%) from bibekoli (+ verified `dhurkotmun.gov.np` fix for Gulmi duplicate) |
 | Ward | 6,743 | GPO (count per local government; postal code derived per §4) — no separate name (wards are numbered, not named, in the official structure) |
 | Locality/Area (e.g. Devichowk) | 0 imported | No official source exists at this level (see §7) — remains a free-text field on the parent/tutor forms, as before M6 |
 | Coordinates | 0 imported | No source used in this pass provided them (see §7) |
@@ -128,27 +128,21 @@ into one explicit code per ward. All 6,743 derived codes are unique
   `build-dataset.py`) — this is disambiguating a known, verifiable
   naming variation, not inferring or fabricating data. 100% matched
   (77/77) after correction.
-- **Local government matching (for English names only)**: matched by
-  (Nepali base name with type suffix stripped, district). This matched
-  445/753 (59%) cleanly. The remaining 308 do **not** get a fabricated
-  or fuzzy-matched English name — `nameEnglish` is left `null`,
-  explicitly, per the no-fabrication requirement. Root cause: the
-  bibekoli dataset has genuine spelling drift from the official GPO
-  spelling for a large fraction of local government names (e.g. GPO
-  "फक्ताङ्लुङ्ग" vs. bibekoli "फाक्ताङलुङ" — different transliteration
-  choices for the same place), and at least one outright data error was
-  found in bibekoli (one record's `nepali_name` field contains the
-  English text "Meringden" instead of Nepali). Attempting fuzzy
-  string-distance matching to close this gap was considered and
-  rejected: it would risk **wrong** cross-references (attaching one
-  local government's English name to a different, similarly-spelled
-  one), which is worse than a clean explicit gap. The **Nepali name from
-  GPO is authoritative and 100% complete regardless** — English name is
-  a display convenience, not the identity of the record.
+- **Local government matching (for English names only)**: matched strictly
+  within each verified district across three deterministic passes: (1) exact
+  normalized Nepali base + type match (445), (2) normalized Devanagari
+  phonetic-skeleton match resolving vowel/halanta/anusvara/sibilant spelling
+  variants between GPO and bibekoli (117), and (3) Latin transliteration
+  similarity with type tiebreaker over the remaining same-district entries
+  (190), plus one verified override (`50408 Dhurkot`, confirmed via
+  `dhurkotmun.gov.np`, because bibekoli accidentally duplicated
+  `Chatrakot` across `596` and `597`). That reaches **753/753 (100%)**
+  verified English names without risking cross-district mismatches.
 - **Local government type** (Municipality/Rural Municipality/etc.) is
   derived directly from the GPO name's own suffix
-  (गाउँपालिका/नगरपालिका/उपमहानगरपालिका/महानगरपालिका) — independent of
-  the bibekoli cross-reference, so this field has 100% coverage.
+  (गाउँपालिका/नगरपालिका/उपमहानगरपालिका/महानगरपालिका, including two minor GPO
+  suffix typos in Rupandehi `नगरापालिका` and Ilam `गाउापालिका`) — 100%
+  coverage (753/753).
 - **Stable IDs**: `province-{slug}`, `district-{province-slug}-{english-slug}`,
   `lg-{govtCode}` (the GPO local-level code itself, globally unique),
   `ward-{govtCode}-{wardNumber, 2 digits}`. All deterministic and stable
@@ -177,9 +171,12 @@ manually:
 
 ## 7. Known limitations / remaining gaps
 
-- **English names**: 308/753 (41%) local governments have no verified
-  English name (`nameEnglish: null`); the UI must fall back to the
-  Nepali `name` for these. Provinces and districts are 100% covered.
+- **English names**: All 7 provinces, 77 districts, and 753 local
+  governments have verified `nameEnglish` values (`753/753`), and
+  `src/server/queries/location-hierarchy.ts` also backfills missing
+  English names from `data/locations/processed/` so pre-existing
+  Firestore records display `English (नेपाली)` immediately even before
+  re-running `pnpm import-locations`.
 - **Locality/Area** (e.g. "Devichowk"): no official government catalog
   of these exists below ward level — confirmed by this research, not
   assumed. This dataset does not import any locality-level data. The

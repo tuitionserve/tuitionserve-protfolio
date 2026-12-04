@@ -206,8 +206,8 @@ export async function getPublicVacancyBySlugOrId(slugOrId: string): Promise<Publ
   }
 
   if (!request) {
-    // Fallback: slugs always end with "-ts-req-000123" — try matching by trailing UID if missing persisted slug.
-    const uidMatch = slugOrId.match(/(ts-req-[a-z0-9-]+)$/i);
+    // Fallback: slugs always end with "-ts-tu-000123" — try matching by trailing UID if missing persisted slug.
+    const uidMatch = slugOrId.match(/(ts-(?:tu|req)-[a-z0-9-]+)$/i);
     if (uidMatch) {
       const upperUid = uidMatch[1]!.toUpperCase();
       const byUidSnap = await tuitionRequestsCollection().where("tuitionUid", "==", upperUid).limit(1).get();

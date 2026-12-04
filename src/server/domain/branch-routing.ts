@@ -128,3 +128,34 @@ export async function resolveBranchIdForLocation(locationId: string): Promise<st
 
   return null;
 }
+
+export async function validateWardLocationScope(
+  locationId: string,
+  branchAdminScope?: { role: "BRANCH_ADMIN"; branchId: string | null },
+): Promise<
+  | { ok: true; branchId: string | null }
+  | { ok: false; error: string; fieldErrors: Record<string, string> }
+> {
+  const trimmedLocationId = locationId.trim();
+  if (!trimmedLocationId) {
+    const message = "Select your full location down to ward.";
+    return { ok: false, error: message, fieldErrors: { locationId: message } };
+  }
+
+  const locationSnap = await geographicLocationsCollection().doc(trimmedLocationId).get();
+  if (!locationSnap.exists || locationSnap.data()?.level !== "WARD") {
+    const message = "Select your full location down to ward.";
+    return { ok: false, error: message, fieldErrors: { locationId: message } };
+  }
+
+  const branchId = await resolveBranchIdForLocation(trimmedLocationId);
+  if (
+    branchAdminScope?.role === "BRANCH_ADMIN" &&
+    (!branchAdminScope.branchId || branchId !== branchAdminScope.branchId)
+  ) {
+    const message = "This location falls outside your branch.";
+    return { ok: false, error: message, fieldErrors: { locationId: message } };
+  }
+
+  return { ok: true, branchId };
+}

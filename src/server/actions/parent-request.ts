@@ -3,14 +3,13 @@
 import { revalidatePath } from "next/cache";
 import { FieldValue } from "firebase-admin/firestore";
 import {
-  geographicLocationsCollection,
   parentsCollection,
   studentsCollection,
   tuitionRequestsCollection,
 } from "@/server/domain/collections";
 import { generateSequentialUid } from "@/server/domain/ids";
 import { buildTuitionSlug } from "@/server/domain/slug";
-import { resolveBranchIdForLocation } from "@/server/domain/branch-routing";
+import { validateWardLocationScope } from "@/server/domain/branch-routing";
 import { notifyAdminsForBranch } from "@/server/domain/notifications";
 import { writeAuditEvent } from "@/server/domain/audit";
 import { tuitionRequestSchema } from "@/server/domain/parent-request-schema";
@@ -23,7 +22,11 @@ export type ActionResult =
   | { ok: true; tuitionUids: string[]; primarySlug?: string }
   | { ok: false; error: string; fieldErrors?: Record<string, string> };
 
-type Actor = { userId: string | null; role: "SYSTEM" | "SUPER_ADMIN" | "BRANCH_ADMIN" };
+type Actor = {
+  userId: string | null;
+  role: "SYSTEM" | "SUPER_ADMIN" | "BRANCH_ADMIN";
+  branchId?: string | null;
+};
 
 /**
  * Finds-or-creates the contact record behind a posting, by phone (the
@@ -89,17 +92,18 @@ export type PostingRecordResult =
 
 /** Writes one TuitionRequest doc + audit event + admin notification — shared by both posting types below. */
 async function createPostingRecord(input: PostingRecordInput): Promise<PostingRecordResult> {
-  const locationSnap = await geographicLocationsCollection().doc(input.locationId).get();
-  if (!locationSnap.exists || locationSnap.data()?.level !== "WARD") {
-    return {
-      ok: false,
-      error: "Select your full location down to ward.",
-      fieldErrors: { locationId: "Select your full location down to ward." },
-    };
+  const locationCheck = await validateWardLocationScope(
+    input.locationId,
+    input.actor.role === "BRANCH_ADMIN"
+      ? { role: "BRANCH_ADMIN", branchId: input.actor.branchId ?? null }
+      : undefined,
+  );
+  if (!locationCheck.ok) {
+    return locationCheck;
   }
 
   const now = FieldValue.serverTimestamp();
-  const branchId = await resolveBranchIdForLocation(input.locationId);
+  const branchId = locationCheck.branchId;
 
   // Denormalize district/local-government ancestors so the opportunity
   // browser can filter "Janakpur-wide" without an ancestry walk per
@@ -194,6 +198,18 @@ export async function createTuitionRequestFromParsedData(
   actor: Actor,
   options?: { initialStatus?: "NEW" | "OPEN"; reviewedBy?: string | null },
 ): Promise<ActionResult> {
+  // Validate the ward and branch scope BEFORE creating Parent/Student docs so
+  // an invalid locationId cannot leave orphaned contact records behind.
+  const locationCheck = await validateWardLocationScope(
+    data.locationId,
+    actor.role === "BRANCH_ADMIN"
+      ? { role: "BRANCH_ADMIN", branchId: actor.branchId ?? null }
+      : undefined,
+  );
+  if (!locationCheck.ok) {
+    return locationCheck;
+  }
+
   const now = FieldValue.serverTimestamp();
   // Never reuse/mutate an existing Parent record on unauthenticated public submissions.
   const allowReuseByPhone = actor.role === "SUPER_ADMIN" || actor.role === "BRANCH_ADMIN";

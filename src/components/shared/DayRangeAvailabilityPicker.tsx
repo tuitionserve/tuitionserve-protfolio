@@ -29,24 +29,33 @@ const inputClass =
 export function DayRangeAvailabilityPicker({
   slots,
   onChange,
+  error,
 }: {
   slots: AvailabilitySlotState[];
   onChange: (slots: AvailabilitySlotState[]) => void;
+  error?: string | null;
 }) {
   const baseId = useId();
   const [fromDay, setFromDay] = useState("SUN");
   const [toDay, setToDay] = useState("SUN");
   const [startTime, setStartTime] = useState("17:00");
   const [endTime, setEndTime] = useState("19:00");
+  const [rangeError, setRangeError] = useState<string | null>(null);
 
   function handleAddRange() {
+    if (!startTime || !endTime || endTime <= startTime) {
+      setRangeError("End time must be after start time.");
+      return;
+    }
     const fromIndex = DAY_ORDER.indexOf(fromDay);
     const toIndex = DAY_ORDER.indexOf(toDay);
+    if (fromIndex === -1 || toIndex === -1) return;
     const rangeLength = ((toIndex - fromIndex + DAY_ORDER.length) % DAY_ORDER.length) + 1;
     const daysInRange = Array.from(
       { length: rangeLength },
       (_, i) => DAY_ORDER[(fromIndex + i) % DAY_ORDER.length]!,
     );
+    setRangeError(null);
     onChange([...slots, ...daysInRange.map((dayOfWeek) => ({ dayOfWeek, startTime, endTime }))]);
   }
 
@@ -80,11 +89,31 @@ export function DayRangeAvailabilityPicker({
         </div>
         <div className="flex flex-col gap-1">
           <label className="font-label-md text-label-md text-on-surface-variant" htmlFor={`${baseId}-start`}>Start time</label>
-          <input id={`${baseId}-start`} type="time" className={`${inputClass} w-auto`} value={startTime} onChange={(e) => setStartTime(e.target.value)} />
+          <input
+            id={`${baseId}-start`}
+            type="time"
+            className={`${inputClass} w-auto`}
+            value={startTime}
+            aria-invalid={Boolean(rangeError || error)}
+            onChange={(e) => {
+              setStartTime(e.target.value);
+              setRangeError(null);
+            }}
+          />
         </div>
         <div className="flex flex-col gap-1">
           <label className="font-label-md text-label-md text-on-surface-variant" htmlFor={`${baseId}-end`}>End time</label>
-          <input id={`${baseId}-end`} type="time" className={`${inputClass} w-auto`} value={endTime} onChange={(e) => setEndTime(e.target.value)} />
+          <input
+            id={`${baseId}-end`}
+            type="time"
+            className={`${inputClass} w-auto`}
+            value={endTime}
+            aria-invalid={Boolean(rangeError || error)}
+            onChange={(e) => {
+              setEndTime(e.target.value);
+              setRangeError(null);
+            }}
+          />
         </div>
         <button
           type="button"
@@ -94,6 +123,12 @@ export function DayRangeAvailabilityPicker({
           <MaterialIcon name="add" /> Add
         </button>
       </div>
+
+      {(rangeError || error) && (
+        <p role="alert" className="font-body-sm text-body-sm text-error">
+          {rangeError ?? error}
+        </p>
+      )}
 
       {slots.length > 0 && (
         <div className="flex flex-col gap-2">

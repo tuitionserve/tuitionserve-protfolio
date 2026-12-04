@@ -2,8 +2,7 @@
 
 import { FieldValue } from "firebase-admin/firestore";
 import { requireRole } from "@/server/auth/guards";
-import { geographicLocationsCollection } from "@/server/domain/collections";
-import { resolveBranchIdForLocation } from "@/server/domain/branch-routing";
+import { validateWardLocationScope } from "@/server/domain/branch-routing";
 import { schoolVacancySchema } from "@/server/domain/school-vacancy-schema";
 import { fieldErrorsFrom } from "@/server/actions/action-utils";
 import { createPostingRecord, findOrCreateContact, type PostingRecordResult } from "@/server/actions/parent-request";
@@ -48,18 +47,13 @@ export async function submitSchoolVacancyAsAdmin(formData: FormData): Promise<Ac
   }
   const data = parsed.data;
 
-  if (session.role === "BRANCH_ADMIN") {
-    const locationSnap = await geographicLocationsCollection().doc(data.locationId).get();
-    if (locationSnap.exists) {
-      const branchId = await resolveBranchIdForLocation(data.locationId);
-      if (branchId !== session.branchId) {
-        return {
-          ok: false,
-          error: "This location falls outside your branch.",
-          fieldErrors: { locationId: "This location falls outside your branch." },
-        };
-      }
-    }
+  // Validate ward + branch scope before creating or updating the contact record.
+  const locationCheck = await validateWardLocationScope(
+    data.locationId,
+    session.role === "BRANCH_ADMIN" ? { role: "BRANCH_ADMIN", branchId: session.branchId } : undefined,
+  );
+  if (!locationCheck.ok) {
+    return locationCheck;
   }
 
   const now = FieldValue.serverTimestamp();
@@ -85,7 +79,11 @@ export async function submitSchoolVacancyAsAdmin(formData: FormData): Promise<Ac
     notes: data.notes || null,
     notifyTitle: "New school vacancy published",
     notifyBody: `${data.institutionName}'s ${data.subjectId} vacancy in ${data.tutorVisibleLocality} is now open for applications.`,
-    actor: { userId: session.uid, role: session.role as "SUPER_ADMIN" | "BRANCH_ADMIN" },
+    actor: {
+      userId: session.uid,
+      role: session.role as "SUPER_ADMIN" | "BRANCH_ADMIN",
+      branchId: session.branchId,
+    },
     initialStatus: "OPEN",
     reviewedBy: session.uid,
   });

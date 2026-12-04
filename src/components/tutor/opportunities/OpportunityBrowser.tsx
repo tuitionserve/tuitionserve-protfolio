@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import Link from "next/link";
-import { DAYS_OF_WEEK, GRADES, SUBJECTS, catalogLabel } from "@/lib/catalog";
+import { DAYS_OF_WEEK, GRADES, SUBJECTS, catalogLabel, formatGradeLabels } from "@/lib/catalog";
 import { LocationCascadeSelect, type LocationNodeLite } from "@/components/shared/LocationCascadeSelect";
 import { searchOpportunities } from "@/server/actions/opportunities";
 import type { PageResult } from "@/server/domain/pagination";
@@ -177,7 +177,7 @@ export function OpportunityBrowser({
                     {op.postingType === "SCHOOL" ? "School" : "Home Tuition"}
                   </span>
                   <p className="font-label-md text-label-md text-on-surface">
-                    {catalogLabel(GRADES, op.gradeId)}{" "}
+                    {formatGradeLabels(op.gradeId, op.gradeIds)}{" "}
                     {op.subjectIds.map((s) => catalogLabel(SUBJECTS, s)).join(", ")}
                   </p>
                 </div>

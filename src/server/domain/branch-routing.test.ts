@@ -1,5 +1,9 @@
 import { describe, expect, it, vi, beforeEach } from "vitest";
-import { findOverlappingBranchCoverage, resolveBranchIdForLocation } from "./branch-routing";
+import {
+  findOverlappingBranchCoverage,
+  resolveBranchIdForLocation,
+  validateWardLocationScope,
+} from "./branch-routing";
 import type { GeographicLocation, Branch } from "./types";
 
 vi.mock("./collections", () => ({
@@ -193,5 +197,78 @@ describe("findOverlappingBranchCoverage", () => {
       "branch-2",
     );
     expect(overlap).toBeNull();
+  });
+});
+
+describe("validateWardLocationScope", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it("rejects empty, missing, or non-ward locations", async () => {
+    const emptyRes = await validateWardLocationScope("   ");
+    expect(emptyRes.ok).toBe(false);
+    if (!emptyRes.ok) {
+      expect(emptyRes.fieldErrors.locationId).toBeTruthy();
+    }
+
+    mockedLocationsCollection.mockReturnValue({
+      doc: vi.fn().mockReturnValue({
+        get: vi.fn().mockResolvedValue({ exists: false, data: () => undefined }),
+      }),
+    } as unknown as ReturnType<typeof geographicLocationsCollection>);
+    const missingRes = await validateWardLocationScope("missing-id");
+    expect(missingRes.ok).toBe(false);
+
+    mockLocation({ id: "district-ktm", level: "DISTRICT" });
+    const districtRes = await validateWardLocationScope("district-ktm");
+    expect(districtRes.ok).toBe(false);
+  });
+
+  it("rejects BRANCH_ADMIN with unassigned branchId even on a valid ward", async () => {
+    mockLocation({ id: "ward-ktm-1", level: "WARD" });
+    mockedGetLocationAncestry.mockResolvedValue([
+      { id: "ward-ktm-1", level: "WARD" } as GeographicLocation,
+      { id: "district-ktm", level: "DISTRICT" } as GeographicLocation,
+    ]);
+    mockBranches([]);
+
+    const res = await validateWardLocationScope("ward-ktm-1", {
+      role: "BRANCH_ADMIN",
+      branchId: null,
+    });
+    expect(res).toEqual({
+      ok: false,
+      error: "This location falls outside your branch.",
+      fieldErrors: { locationId: "This location falls outside your branch." },
+    });
+  });
+
+  it("enforces matching branchId for BRANCH_ADMIN and permits matching ward", async () => {
+    mockLocation({ id: "ward-janakpur-1", level: "WARD" });
+    mockedGetLocationAncestry.mockResolvedValue([
+      { id: "ward-janakpur-1", level: "WARD" } as GeographicLocation,
+      { id: "lg-janakpurdham", level: "LOCAL_GOVERNMENT" } as GeographicLocation,
+      { id: "district-dhanusha", level: "DISTRICT" } as GeographicLocation,
+    ]);
+    mockBranches([
+      {
+        id: "branch-janakpur",
+        status: "ACTIVE",
+        coverage: [{ districtId: "district-dhanusha", localGovernmentIds: ["lg-janakpurdham"] }],
+      },
+    ]);
+
+    const denied = await validateWardLocationScope("ward-janakpur-1", {
+      role: "BRANCH_ADMIN",
+      branchId: "branch-kathmandu",
+    });
+    expect(denied.ok).toBe(false);
+
+    const allowed = await validateWardLocationScope("ward-janakpur-1", {
+      role: "BRANCH_ADMIN",
+      branchId: "branch-janakpur",
+    });
+    expect(allowed).toEqual({ ok: true, branchId: "branch-janakpur" });
   });
 });

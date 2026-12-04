@@ -68,3 +68,8 @@ export const DAYS_OF_WEEK = [
 export function catalogLabel(list: readonly { id: string; label: string }[], id: string): string {
   return list.find((item) => item.id === id)?.label ?? id;
 }
+
+export function formatGradeLabels(gradeId: string, gradeIds?: string[]): string {
+  const list = gradeIds && gradeIds.length > 0 ? gradeIds : [gradeId];
+  return list.map((id) => catalogLabel(GRADES, id)).join(", ");
+}

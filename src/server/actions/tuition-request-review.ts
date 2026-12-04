@@ -28,6 +28,19 @@ async function loadRequestForAdminReview(requestId: string) {
   return { session, ref };
 }
 
+function revalidateReviewRoutes(requestId: string, slug?: string | null, extraPaths: string[] = []) {
+  revalidatePath("/vacancies");
+  if (slug) revalidatePath(`/vacancies/${slug}`);
+  revalidatePath("/tutor/opportunities");
+  revalidatePath(`/tutor/opportunities/${requestId}`);
+  revalidatePath("/admin/tuition-requests/new");
+  revalidatePath("/admin/tuition-requests/open");
+  revalidatePath(`/admin/tuition-requests/${requestId}`);
+  for (const path of extraPaths) {
+    revalidatePath(path);
+  }
+}
+
 /**
  * Confirms a NEW request, transitioning it directly to OPEN — a
  * confirmed request *is* the open opportunity (implementation plan
@@ -63,7 +76,7 @@ export async function confirmTuitionRequest(requestId: string): Promise<ActionRe
       rejectionReason: null,
       updatedAt: FieldValue.serverTimestamp(),
     });
-    return { ok: true as const };
+    return { ok: true as const, slug };
   });
 
   if (!result.ok) {
@@ -79,14 +92,7 @@ export async function confirmTuitionRequest(requestId: string): Promise<ActionRe
     metadata: {},
   });
 
-  revalidatePath("/vacancies");
-  revalidatePath("/tutor/opportunities");
-  revalidatePath("/admin/tuition-requests/open");
-  revalidatePath("/admin/tuition-requests/new");
-
-  revalidatePath("/vacancies");
-  revalidatePath("/tutor/opportunities");
-  revalidatePath("/admin/tuition-requests/open");
+  revalidateReviewRoutes(requestId, result.slug);
 
   return { ok: true };
 }
@@ -126,9 +132,7 @@ export async function rejectTuitionRequest(requestId: string, reason: string): P
     metadata: { reason: parsed.data.reason },
   });
 
-  revalidatePath("/vacancies");
-  revalidatePath("/tutor/opportunities");
-  revalidatePath("/admin/tuition-requests/open");
+  revalidateReviewRoutes(requestId, null, ["/admin/tuition-requests/rejected"]);
 
   return { ok: true };
 }
@@ -173,7 +177,12 @@ export async function cancelOpenTuition(requestId: string, reason: string): Prom
       affectedTutorIds.push(doc.data().tutorId);
     }
 
-    return { ok: true as const, tuitionUid: request.tuitionUid, affectedTutorIds };
+    return {
+      ok: true as const,
+      tuitionUid: request.tuitionUid,
+      slug: request.slug ?? null,
+      affectedTutorIds,
+    };
   });
 
   if (!result.ok) {
@@ -202,9 +211,11 @@ export async function cancelOpenTuition(requestId: string, reason: string): Prom
     ),
   );
 
-  revalidatePath("/vacancies");
-  revalidatePath("/tutor/opportunities");
-  revalidatePath("/admin/tuition-requests/open");
+  revalidateReviewRoutes(requestId, result.slug, [
+    "/admin/tuition-requests/cancelled",
+    "/tutor/applications",
+    "/admin/applications",
+  ]);
 
   return { ok: true };
 }

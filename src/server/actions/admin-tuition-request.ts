@@ -1,8 +1,7 @@
 "use server";
 
 import { requireRole } from "@/server/auth/guards";
-import { geographicLocationsCollection } from "@/server/domain/collections";
-import { resolveBranchIdForLocation } from "@/server/domain/branch-routing";
+import { validateWardLocationScope } from "@/server/domain/branch-routing";
 import { tuitionRequestSchema } from "@/server/domain/parent-request-schema";
 import { createTuitionRequestFromParsedData, type ActionResult } from "@/server/actions/parent-request";
 import { fieldErrorsFrom } from "@/server/actions/action-utils";
@@ -43,18 +42,12 @@ export async function submitTuitionRequestAsAdmin(formData: FormData): Promise<A
     return { ok: false, error: "Please fix the highlighted fields.", fieldErrors: fieldErrorsFrom(parsed.error) };
   }
 
-  if (session.role === "BRANCH_ADMIN") {
-    const locationSnap = await geographicLocationsCollection().doc(parsed.data.locationId).get();
-    if (locationSnap.exists) {
-      const branchId = await resolveBranchIdForLocation(parsed.data.locationId);
-      if (branchId !== session.branchId) {
-        return {
-          ok: false,
-          error: "This location falls outside your branch.",
-          fieldErrors: { locationId: "This location falls outside your branch." },
-        };
-      }
-    }
+  const locationCheck = await validateWardLocationScope(
+    parsed.data.locationId,
+    session.role === "BRANCH_ADMIN" ? { role: "BRANCH_ADMIN", branchId: session.branchId } : undefined,
+  );
+  if (!locationCheck.ok) {
+    return locationCheck;
   }
 
   return createTuitionRequestFromParsedData(
@@ -62,6 +55,7 @@ export async function submitTuitionRequestAsAdmin(formData: FormData): Promise<A
     {
       userId: session.uid,
       role: session.role as "SUPER_ADMIN" | "BRANCH_ADMIN",
+      branchId: session.branchId,
     },
     { initialStatus: "OPEN", reviewedBy: session.uid },
   );
