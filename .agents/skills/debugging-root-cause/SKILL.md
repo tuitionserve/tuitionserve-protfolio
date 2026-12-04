@@ -1,3 +1,8 @@
+---
+name: debugging-root-cause
+description: "Resolve Tuition Serve defects by identifying the true root cause across frontend, API, authorization, data, storage, notifications, or infrastructure."
+---
+
 # Debugging Root Cause Skill
 
 ## Purpose

@@ -1,3 +1,8 @@
+---
+name: notification-engineering
+description: "Design and verify domain-event notification pipelines and multi-channel delivery without duplicates or provider lock-in."
+---
+
 # Notification Engineering Skill
 
 ## Purpose

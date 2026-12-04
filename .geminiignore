@@ -1,0 +1,21 @@
+# Dependencies & package caches
+node_modules/
+.pnpm-store/
+pnpm-lock.yaml
+
+# Build & typecheck caches
+.next/
+out/
+build/
+coverage/
+tsconfig.tsbuildinfo
+next-env.d.ts
+
+# Logs & local runtime artifacts
+*.log
+.firebase/
+.vercel/
+.playwright-mcp/
+
+# Large binary/reference exports
+docs/*.docx

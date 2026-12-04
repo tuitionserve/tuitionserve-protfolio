@@ -1,3 +1,8 @@
+---
+name: role-authorization
+description: "Enforce Tuition Serve's four access contexts (Public, Tutor, Branch Admin, Super Admin) with strict route and data boundaries."
+---
+
 # Role Authorization Skill
 
 ## Purpose

@@ -22,8 +22,8 @@ function ChangePasswordForm() {
     e.preventDefault();
     setError(null);
     setDone(false);
-    if (newPassword.length < 6) {
-      setError("New password must be at least 6 characters.");
+    if (newPassword.length < 8) {
+      setError("New password must be at least 8 characters.");
       return;
     }
     if (newPassword !== confirmPassword) {
@@ -63,6 +63,7 @@ function ChangePasswordForm() {
         <PasswordInput
           id="newPassword"
           required
+          minLength={8}
           autoComplete="new-password"
           value={newPassword}
           onChange={setNewPassword}
@@ -74,6 +75,7 @@ function ChangePasswordForm() {
         <PasswordInput
           id="confirmPassword"
           required
+          minLength={8}
           autoComplete="new-password"
           value={confirmPassword}
           onChange={setConfirmPassword}

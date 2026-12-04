@@ -1,3 +1,8 @@
+---
+name: domain-data-integrity
+description: "Protect logical consistency and immutable identifiers (Tutor UID, Tuition UID, application, assignment, and notification IDs) in Tuition Serve."
+---
+
 # Domain Data Integrity Skill
 
 ## Purpose

@@ -1,3 +1,8 @@
+---
+name: uiux-visual-qa
+description: "Validate Tuition Serve UI fidelity against the supplied HTML visual baseline, Inter typography, light system, and wireframe specs."
+---
+
 # UI/UX Visual QA Skill
 
 ## Purpose

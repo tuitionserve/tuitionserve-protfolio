@@ -1,3 +1,8 @@
+---
+name: e2e-release-validation
+description: "Validate end-to-end Tuition Serve user journeys across the public website, parent requests, tutor workflows, and admin portals."
+---
+
 # End-to-End Release Validation Skill
 
 ## Purpose

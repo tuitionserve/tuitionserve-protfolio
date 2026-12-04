@@ -13,6 +13,48 @@ const MAX_BUCKETS = 5000;
  * extra Firestore reads per request. Bounded map size prevents memory
  * growth on long-lived Node servers.
  */
+/**
+ * Extract the best-available client IP without trusting the client-spoofable
+ * leftmost entry of `X-Forwarded-For`. Prefers platform-verified proxy headers
+ * (`cf-connecting-ip`, `x-vercel-forwarded-for`, `x-real-ip`), falling back to
+ * the rightmost proxy hop of `x-forwarded-for`.
+ */
+export function extractClientIp(hdrs: Pick<Headers, "get">): string {
+  const cfIp = hdrs.get("cf-connecting-ip")?.trim();
+  if (cfIp) return cfIp;
+
+  const vercelForwarded = hdrs.get("x-vercel-forwarded-for");
+  if (vercelForwarded) {
+    const verified = vercelForwarded.split(",")[0]?.trim();
+    if (verified) return verified;
+  }
+
+  const realIp = hdrs.get("x-real-ip")?.trim();
+  if (realIp) return realIp;
+
+  const forwarded = hdrs.get("x-forwarded-for");
+  if (forwarded) {
+    const hops = forwarded
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const rightmostHop = hops.at(-1);
+    if (rightmostHop) return rightmostHop;
+  }
+
+  return "unknown";
+}
+
+export async function checkRequestRateLimit(
+  hdrs: Pick<Headers, "get">,
+  namespace: string,
+  maxRequests = 8,
+  windowMs = 10 * 60 * 1000,
+): Promise<{ allowed: boolean }> {
+  const clientIp = extractClientIp(hdrs);
+  return checkRateLimitKey(`${namespace}:${clientIp}`, maxRequests, windowMs);
+}
+
 export async function checkPublicRateLimit(
   namespace: string,
   maxRequests = 8,
@@ -21,9 +63,7 @@ export async function checkPublicRateLimit(
   let clientIp = "unknown";
   try {
     const hdrs = await headers();
-    const forwarded = hdrs.get("x-forwarded-for");
-    const realIp = hdrs.get("x-real-ip");
-    clientIp = (forwarded?.split(",")[0] ?? realIp ?? "unknown").trim() || "unknown";
+    clientIp = extractClientIp(hdrs);
   } catch {
     // Outside a request context (e.g. unit tests) — fall back to a shared key.
   }

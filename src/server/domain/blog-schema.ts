@@ -34,8 +34,8 @@ export const blogPostSchema = z.object({
     .trim()
     .max(500)
     .refine(
-      (v) => !v || v.startsWith("https://") || v.startsWith("/"),
-      "Cover image URL must start with https:// or /.",
+      (v) => !v || v.startsWith("https://") || (v.startsWith("/") && !v.startsWith("//")),
+      "Cover image URL must start with https:// or a single leading /.",
     )
     .nullable(),
   status: z.enum(["DRAFT", "PUBLISHED"]),

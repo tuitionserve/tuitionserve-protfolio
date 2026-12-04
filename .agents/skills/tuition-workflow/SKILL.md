@@ -1,3 +1,8 @@
+---
+name: tuition-workflow
+description: "Enforce the parent tuition request, admin confirmation, tutor application, selection, assignment, withdrawal, and completion lifecycle."
+---
+
 # Tuition Workflow Skill
 
 ## Purpose

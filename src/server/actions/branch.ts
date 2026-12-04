@@ -2,27 +2,14 @@
 
 import { revalidatePath } from "next/cache";
 import { FieldValue } from "firebase-admin/firestore";
-import { z } from "zod";
 import { requireRole } from "@/server/auth/guards";
 import { branchesCollection } from "@/server/domain/collections";
 import { findOverlappingBranchCoverage } from "@/server/domain/branch-routing";
 import { writeAuditEvent } from "@/server/domain/audit";
+import { setBranchStatusSchema, updateBranchCoverageSchema } from "@/server/domain/branch-schema";
 import type { BranchCoverage } from "@/server/domain/types";
 
 export type ActionResult = { ok: true } | { ok: false; error: string; fieldErrors?: Record<string, string> };
-
-const branchCoverageItemSchema = z.object({
-  districtId: z.string().trim().min(1, "District ID is required."),
-  districtName: z.string().trim().optional(),
-  localGovernmentIds: z.array(z.string().trim()).optional(),
-});
-
-const updateBranchCoverageSchema = z.object({
-  branchId: z.string().trim().min(1, "Branch ID is required."),
-  name: z.string().trim().min(2, "Enter a branch name.").max(120),
-  city: z.string().trim().min(2, "Enter a branch city / headquarters.").max(120),
-  coverage: z.array(branchCoverageItemSchema),
-});
 
 export async function updateBranchCoverage(formData: FormData): Promise<ActionResult> {
   const session = await requireRole(["SUPER_ADMIN"]);
@@ -107,28 +94,35 @@ export async function updateBranchCoverage(formData: FormData): Promise<ActionRe
 export async function setBranchStatus(branchId: string, status: "ACTIVE" | "INACTIVE"): Promise<ActionResult> {
   const session = await requireRole(["SUPER_ADMIN"]);
 
-  const branchRef = branchesCollection().doc(branchId);
+  const parsedInput = setBranchStatusSchema.safeParse({ branchId, status });
+  if (!parsedInput.success) {
+    return { ok: false, error: "Invalid branch status request." };
+  }
+  const validBranchId = parsedInput.data.branchId;
+  const validStatus = parsedInput.data.status;
+
+  const branchRef = branchesCollection().doc(validBranchId);
   const branchSnap = await branchRef.get();
   if (!branchSnap.exists) {
     return { ok: false, error: "Branch not found." };
   }
 
   await branchRef.update({
-    status,
+    status: validStatus,
     updatedAt: FieldValue.serverTimestamp(),
   });
 
   await writeAuditEvent({
-    action: status === "ACTIVE" ? "BRANCH_ACTIVATED" : "BRANCH_DEACTIVATED",
+    action: validStatus === "ACTIVE" ? "BRANCH_ACTIVATED" : "BRANCH_DEACTIVATED",
     actorUserId: session.uid,
     actorRole: session.role,
     targetType: "Branch",
-    targetId: branchId,
-    metadata: { status },
+    targetId: validBranchId,
+    metadata: { status: validStatus },
   });
 
   revalidatePath("/admin/branches");
-  revalidatePath(`/admin/branches/${branchId}`);
+  revalidatePath(`/admin/branches/${validBranchId}`);
 
   return { ok: true };
 }

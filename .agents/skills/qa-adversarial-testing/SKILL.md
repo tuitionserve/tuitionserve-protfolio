@@ -1,3 +1,8 @@
+---
+name: qa-adversarial-testing
+description: "Adversarially test Tuition Serve state transitions, authorization boundaries, duplicate submits, race conditions, and privacy edge cases."
+---
+
 # QA Adversarial Testing Skill
 
 ## Purpose

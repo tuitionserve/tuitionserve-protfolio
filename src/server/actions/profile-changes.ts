@@ -266,17 +266,28 @@ export async function submitProfileChangeRequest(formData: FormData): Promise<Ac
 }
 
 /** Admin decides a pending profile change request — approving merges the proposed fields into the live TutorProfile. */
+const reviewChangeRequestSchema = z.object({
+  requestId: z.string().trim().min(1, "Invalid request ID.").max(128),
+  decision: z.enum(["APPROVE", "REJECT"]),
+  reason: z.string().trim().max(500, "Reason must be 500 characters or fewer.").optional(),
+});
+
 export async function reviewProfileChangeRequest(
   requestId: string,
   decision: "APPROVE" | "REJECT",
   reason?: string,
 ): Promise<ActionResult> {
-  if (decision !== "APPROVE" && decision !== "REJECT") {
-    return { ok: false, error: "Invalid decision." };
-  }
   const session = await requireRole(["SUPER_ADMIN", "BRANCH_ADMIN"]);
 
-  const requestRef = tutorProfileChangeRequestsCollection().doc(requestId);
+  const parsedInput = reviewChangeRequestSchema.safeParse({ requestId, decision, reason });
+  if (!parsedInput.success) {
+    return { ok: false, error: parsedInput.error.issues[0]?.message ?? "Invalid review request." };
+  }
+  const validRequestId = parsedInput.data.requestId;
+  const validDecision = parsedInput.data.decision;
+  const validReason = parsedInput.data.reason || undefined;
+
+  const requestRef = tutorProfileChangeRequestsCollection().doc(validRequestId);
   const requestSnap = await requestRef.get();
   if (!requestSnap.exists) return { ok: false, error: "Change request not found." };
   const request = requestSnap.data()!;
@@ -298,13 +309,13 @@ export async function reviewProfileChangeRequest(
     }
 
     tx.update(requestRef, {
-      status: decision === "APPROVE" ? "APPROVED" : "REJECTED",
-      rejectionReason: decision === "REJECT" ? (reason ?? null) : null,
+      status: validDecision === "APPROVE" ? "APPROVED" : "REJECTED",
+      rejectionReason: validDecision === "REJECT" ? (validReason ?? null) : null,
       reviewedAt: now,
       reviewedBy: session.uid,
     });
 
-    if (decision === "APPROVE") {
+    if (validDecision === "APPROVE") {
       const profileRef = tutorProfilesCollection().doc(fresh.tutorId);
       tx.set(profileRef, { ...fresh.proposedChanges, updatedAt: now } as never, { merge: true });
     }
@@ -314,22 +325,22 @@ export async function reviewProfileChangeRequest(
   if (!result.ok) return result;
 
   await writeAuditEvent({
-    action: decision === "APPROVE" ? "PROFILE_CHANGE_APPROVED" : "PROFILE_CHANGE_REJECTED",
+    action: validDecision === "APPROVE" ? "PROFILE_CHANGE_APPROVED" : "PROFILE_CHANGE_REJECTED",
     actorUserId: session.uid,
     actorRole: session.role,
     targetType: "Tutor",
     targetId: request.tutorId,
-    metadata: { changeRequestId: requestId, changeUid: request.changeUid },
+    metadata: { changeRequestId: validRequestId, changeUid: request.changeUid },
   });
 
   await createNotification({
     recipientUserId: request.tutorId,
-    type: decision === "APPROVE" ? "PROFILE_CHANGE_APPROVED" : "PROFILE_CHANGE_REJECTED",
-    title: decision === "APPROVE" ? "Your profile change was approved" : "Your profile change was declined",
+    type: validDecision === "APPROVE" ? "PROFILE_CHANGE_APPROVED" : "PROFILE_CHANGE_REJECTED",
+    title: validDecision === "APPROVE" ? "Your profile change was approved" : "Your profile change was declined",
     body:
-      decision === "APPROVE"
+      validDecision === "APPROVE"
         ? `Your requested changes (${request.changeUid}) are now live on your profile.`
-        : `Your requested changes (${request.changeUid}) were declined.${reason ? ` Reason: ${reason}` : ""}`,
+        : `Your requested changes (${request.changeUid}) were declined.${validReason ? ` Reason: ${validReason}` : ""}`,
     relatedEntityType: "Tutor",
     relatedEntityId: request.tutorId,
   });

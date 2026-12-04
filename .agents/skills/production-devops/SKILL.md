@@ -1,3 +1,8 @@
+---
+name: production-devops
+description: "Enforce environment separation, secret safety, migrations, storage, logging, and deployment hygiene for Tuition Serve."
+---
+
 # Production DevOps Skill
 
 ## Purpose

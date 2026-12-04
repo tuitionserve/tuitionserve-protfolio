@@ -4,6 +4,7 @@ import { getCurrentSession } from "@/server/auth/session";
 import { loadConversationForParticipant } from "@/server/actions/messaging";
 import { messagesCollection } from "@/server/domain/collections";
 import { toMessageView } from "@/server/domain/messaging-views";
+import { parseSafeTimestampMillis } from "@/server/domain/timestamp";
 
 export const dynamic = "force-dynamic";
 
@@ -32,7 +33,15 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     return new Response("Not found", { status: 404 });
   }
 
-  const sinceMillis = Number(request.nextUrl.searchParams.get("since") ?? "0") || 0;
+  const sinceParam = request.nextUrl.searchParams.get("since");
+  let sinceMillis = 0;
+  if (sinceParam !== null && sinceParam !== "") {
+    const parsedSince = parseSafeTimestampMillis(sinceParam);
+    if (parsedSince === null || parsedSince < 0) {
+      return Response.json({ error: "INVALID_SINCE" }, { status: 400 });
+    }
+    sinceMillis = parsedSince;
+  }
   const encoder = new TextEncoder();
 
   const query = messagesCollection()

@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { FieldValue } from "firebase-admin/firestore";
+import { z } from "zod";
 import { requireRole } from "@/server/auth/guards";
 import type { AuthSession } from "@/server/auth/session";
 import { blogPostsCollection } from "@/server/domain/collections";
@@ -264,13 +265,25 @@ export async function updateBlogPost(postId: string, formData: FormData): Promis
   return { ok: true, id: postId, slug, blogUid: existing.blogUid };
 }
 
+const toggleBlogStatusSchema = z.object({
+  postId: z.string().trim().min(1, "Invalid blog post ID.").max(128),
+  nextStatus: z.enum(["DRAFT", "PUBLISHED"]),
+});
+
 export async function toggleBlogPostStatus(
   postId: string,
   nextStatus: BlogPostStatus,
 ): Promise<BlogSimpleResult> {
   const session = await requireRole(["SUPER_ADMIN", "BRANCH_ADMIN"]);
 
-  const ref = blogPostsCollection().doc(postId);
+  const parsedInput = toggleBlogStatusSchema.safeParse({ postId, nextStatus });
+  if (!parsedInput.success) {
+    return { ok: false, error: "Invalid status update request." };
+  }
+  const validPostId = parsedInput.data.postId;
+  const validStatus = parsedInput.data.nextStatus;
+
+  const ref = blogPostsCollection().doc(validPostId);
   const snap = await ref.get();
   if (!snap.exists) {
     return { ok: false, error: "Blog post not found." };
@@ -282,8 +295,8 @@ export async function toggleBlogPostStatus(
 
   const now = FieldValue.serverTimestamp();
   await ref.update({
-    status: nextStatus,
-    publishedAt: nextStatus === "PUBLISHED" ? (existing.publishedAt ?? now) : null,
+    status: validStatus,
+    publishedAt: validStatus === "PUBLISHED" ? (existing.publishedAt ?? now) : null,
     updatedAt: now,
   });
 
@@ -292,14 +305,14 @@ export async function toggleBlogPostStatus(
     actorUserId: session.uid,
     actorRole: session.role,
     targetType: "BlogPost",
-    targetId: postId,
-    metadata: { blogUid: existing.blogUid, status: nextStatus },
+    targetId: validPostId,
+    metadata: { blogUid: existing.blogUid, status: validStatus },
   });
 
   revalidatePath("/blog");
   revalidatePath(`/blog/${existing.slug}`);
   revalidatePath("/admin/blogs");
-  revalidatePath(`/admin/blogs/${postId}`);
+  revalidatePath(`/admin/blogs/${validPostId}`);
 
   return { ok: true };
 }

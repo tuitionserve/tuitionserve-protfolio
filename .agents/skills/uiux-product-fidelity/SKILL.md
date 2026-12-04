@@ -1,3 +1,8 @@
+---
+name: uiux-product-fidelity
+description: "Preserve Tuition Serve's clear, trustworthy, education-focused product character and avoid generic AI dashboard styling."
+---
+
 # UI/UX Product Fidelity Skill
 
 ## Purpose

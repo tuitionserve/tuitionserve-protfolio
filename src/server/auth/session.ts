@@ -11,14 +11,43 @@ const requestCache: <T extends (...args: never[]) => unknown>(fn: T) => T =
 export const SESSION_COOKIE_NAME = process.env.SESSION_COOKIE_NAME || "ts_session";
 const SESSION_MAX_AGE_MS = 14 * 24 * 60 * 60 * 1000; // Firebase session cookie max: 14 days.
 
-/** Verifies a client ID token and mints an httpOnly session cookie value. */
-export async function createSessionCookieFromIdToken(idToken: string): Promise<{
+const MAX_AUTH_TOKEN_AGE_SECONDS = 300;
+
+export class StaleAuthTokenError extends Error {
+  constructor() {
+    super("ID token auth_time is too old.");
+    this.name = "StaleAuthTokenError";
+  }
+}
+
+/**
+ * Verifies a Firebase ID token (including revocation check) and ensures the
+ * underlying authentication event occurred within the last 5 minutes.
+ */
+export async function verifyFreshIdToken(idToken: string) {
+  const decoded = await adminAuth.verifyIdToken(idToken, true);
+  const nowSec = Math.floor(Date.now() / 1000);
+  if (
+    typeof decoded.auth_time !== "number" ||
+    nowSec - decoded.auth_time >= MAX_AUTH_TOKEN_AGE_SECONDS ||
+    decoded.auth_time > nowSec + 60
+  ) {
+    throw new StaleAuthTokenError();
+  }
+  return decoded;
+}
+
+/** Mints an httpOnly session cookie value after ensuring token freshness unless already verified. */
+export async function createSessionCookieFromIdToken(
+  idToken: string,
+  options?: { alreadyVerified?: boolean },
+): Promise<{
   cookieValue: string;
   maxAgeMs: number;
 }> {
-  // Require a freshly-issued token so a stolen/expired token cannot be used
-  // to mint a long-lived session cookie.
-  await adminAuth.verifyIdToken(idToken, true);
+  if (!options?.alreadyVerified) {
+    await verifyFreshIdToken(idToken);
+  }
   const cookieValue = await adminAuth.createSessionCookie(idToken, {
     expiresIn: SESSION_MAX_AGE_MS,
   });

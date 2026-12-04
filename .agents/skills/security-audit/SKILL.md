@@ -1,3 +1,8 @@
+---
+name: security-audit
+description: "Protect Tuition Serve accounts, credentials, tutor CVs, parent contacts, messages, and admin operations."
+---
+
 # Security Audit Skill
 
 ## Purpose

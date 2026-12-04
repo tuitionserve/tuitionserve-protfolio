@@ -1,5 +1,6 @@
 import { Timestamp } from "firebase-admin/firestore";
 import { DEFAULT_PAGE_SIZE } from "@/lib/pagination";
+import { parseSafeTimestampMillis } from "@/server/domain/timestamp";
 
 /**
  * Cursor-based pagination shared by every admin/tutor list page
@@ -36,10 +37,10 @@ function encodeCursor(sortValue: FirebaseFirestore.Timestamp, docId: string): st
   return `${sortValue.toMillis()}_${docId}`;
 }
 
-function decodeCursor(token: string): { millis: number; docId: string } | null {
+export function decodeCursor(token: string): { millis: number; docId: string } | null {
   const [millisRaw, docId] = token.split("_");
-  const millis = Number(millisRaw);
-  if (!docId || !Number.isFinite(millis)) return null;
+  const millis = parseSafeTimestampMillis(millisRaw);
+  if (!docId || millis === null) return null;
   return { millis, docId };
 }
 

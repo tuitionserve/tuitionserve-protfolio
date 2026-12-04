@@ -1,3 +1,8 @@
+---
+name: performance-engineering
+description: "Keep Tuition Serve public pages, queries, and datasets fast and responsive as data grows."
+---
+
 # Performance Engineering Skill
 
 ## Purpose

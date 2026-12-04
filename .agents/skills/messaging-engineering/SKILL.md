@@ -1,3 +1,8 @@
+---
+name: messaging-engineering
+description: "Implement reliable Admin-to-Tutor web messaging without overbuilding unnecessary chat features."
+---
+
 # Messaging Engineering Skill
 
 ## Purpose

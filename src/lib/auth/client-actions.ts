@@ -90,6 +90,23 @@ async function reauthenticateCurrentUser(currentPassword: string) {
   return user;
 }
 
+export async function reauthenticateForForcedPasswordChange(
+  currentPassword: string,
+  fallbackEmail?: string | null,
+): Promise<string> {
+  const user = firebaseAuth.currentUser;
+  if (user && user.email) {
+    const credential = EmailAuthProvider.credential(user.email, currentPassword);
+    const reauthenticated = await reauthenticateWithCredential(user, credential);
+    return reauthenticated.user.getIdToken(true);
+  }
+  if (fallbackEmail) {
+    const credential = await signInWithEmailAndPassword(firebaseAuth, fallbackEmail, currentPassword);
+    return credential.user.getIdToken(true);
+  }
+  throw new AuthActionError("NO_USER", "You must be signed in to do this.");
+}
+
 // Changing a password revokes the account's existing refresh tokens on
 // Firebase's side — our own session cookie is verified with
 // checkRevoked: true (server/auth/session.ts), so without re-minting it
@@ -126,7 +143,7 @@ export function describeFirebaseAuthError(error: unknown): string {
     case "auth/user-not-found":
       return "Incorrect email or password.";
     case "auth/weak-password":
-      return "Password must be at least 6 characters.";
+      return "Password must be at least 8 characters.";
     case "auth/invalid-email":
       return "Enter a valid email address.";
     case "auth/popup-closed-by-user":

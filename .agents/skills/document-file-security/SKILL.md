@@ -1,3 +1,8 @@
+---
+name: document-file-security
+description: "Secure tutor CVs and private uploaded documents with protected storage and application snapshot preservation."
+---
+
 # Document and File Security Skill
 
 ## Purpose

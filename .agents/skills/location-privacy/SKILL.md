@@ -1,3 +1,8 @@
+---
+name: location-privacy
+description: "Prevent disclosure of exact parent home addresses while exposing safe tutor-visible area locations."
+---
+
 # Location Privacy Skill
 
 ## Purpose

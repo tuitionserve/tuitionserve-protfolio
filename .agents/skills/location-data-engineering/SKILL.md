@@ -1,3 +1,8 @@
+---
+name: location-data-engineering
+description: "Build and validate the structured Nepal administrative location subsystem for parent addresses, tutor preferences, and area filtering."
+---
+
 # Location Data Engineering Skill
 
 ## Purpose

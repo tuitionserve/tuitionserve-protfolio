@@ -1,9 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { adminAuth } from "@/lib/firebase/admin";
 import { tutorsCollection, userAccountsCollection } from "@/server/domain/collections";
-import { createSessionCookieFromIdToken, SESSION_COOKIE_NAME } from "@/server/auth/session";
+import {
+  createSessionCookieFromIdToken,
+  SESSION_COOKIE_NAME,
+  StaleAuthTokenError,
+  verifyFreshIdToken,
+} from "@/server/auth/session";
 import { ensureTutorAccount } from "@/server/auth/provisioning";
+import { isSameOriginRequest } from "@/server/auth/request-security";
+import { checkRequestRateLimit } from "@/server/domain/rate-limit";
 
 const bodySchema = z.object({ idToken: z.string().min(1), fullName: z.string().trim().min(1).optional() });
 
@@ -20,6 +26,20 @@ const bodySchema = z.object({ idToken: z.string().min(1), fullName: z.string().t
  * TUTOR account.
  */
 export async function POST(request: NextRequest) {
+  if (!isSameOriginRequest(request)) {
+    return NextResponse.json({ error: "FORBIDDEN_ORIGIN" }, { status: 403 });
+  }
+
+  const contentType = request.headers.get("content-type")?.split(";")[0]?.trim().toLowerCase();
+  if (contentType !== "application/json") {
+    return NextResponse.json({ error: "UNSUPPORTED_MEDIA_TYPE" }, { status: 415 });
+  }
+
+  const rateLimit = await checkRequestRateLimit(request.headers, "auth_session", 20, 10 * 60 * 1000);
+  if (!rateLimit.allowed) {
+    return NextResponse.json({ error: "RATE_LIMITED" }, { status: 429 });
+  }
+
   const parsed = bodySchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) {
     return NextResponse.json({ error: "INVALID_REQUEST" }, { status: 400 });
@@ -28,8 +48,11 @@ export async function POST(request: NextRequest) {
 
   let decoded;
   try {
-    decoded = await adminAuth.verifyIdToken(idToken, true);
-  } catch {
+    decoded = await verifyFreshIdToken(idToken);
+  } catch (err) {
+    if (err instanceof StaleAuthTokenError) {
+      return NextResponse.json({ error: "STALE_AUTH_TOKEN" }, { status: 401 });
+    }
     return NextResponse.json({ error: "INVALID_TOKEN" }, { status: 401 });
   }
 
@@ -65,7 +88,7 @@ export async function POST(request: NextRequest) {
     verificationStatus = session.tutor?.verificationStatus ?? null;
   }
 
-  const { cookieValue, maxAgeMs } = await createSessionCookieFromIdToken(idToken);
+  const { cookieValue, maxAgeMs } = await createSessionCookieFromIdToken(idToken, { alreadyVerified: true });
   const response = NextResponse.json({ role, branchId, tutorUid, verificationStatus });
   response.cookies.set(SESSION_COOKIE_NAME, cookieValue, {
     httpOnly: true,

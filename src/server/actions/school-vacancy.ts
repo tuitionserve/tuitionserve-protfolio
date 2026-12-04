@@ -63,7 +63,9 @@ export async function submitSchoolVacancyAsAdmin(formData: FormData): Promise<Ac
   }
 
   const now = FieldValue.serverTimestamp();
-  const parentId = await findOrCreateContact(data.contactPersonName, data.contactPhone, data.contactEmail || null, now);
+  const parentId = await findOrCreateContact(data.contactPersonName, data.contactPhone, data.contactEmail || null, now, {
+    allowReuseByPhone: true,
+  });
 
   return createPostingRecord({
     postingType: "SCHOOL",

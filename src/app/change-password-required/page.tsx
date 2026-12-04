@@ -28,7 +28,7 @@ export default async function ChangePasswordRequiredPage() {
           <p className="font-body-sm text-body-sm text-on-surface-variant mb-6">
             Your account was created with a temporary password. For security, set your own before continuing.
           </p>
-          <ForcedPasswordChangeForm redirectTo="/admin/dashboard" />
+          <ForcedPasswordChangeForm redirectTo="/admin/dashboard" email={session.email} />
         </div>
       </main>
     </div>

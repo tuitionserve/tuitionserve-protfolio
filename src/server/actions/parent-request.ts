@@ -37,12 +37,15 @@ async function findOrCreateContact(
   phone: string,
   email: string | null,
   now: FirebaseFirestore.FieldValue,
+  options?: { allowReuseByPhone?: boolean },
 ): Promise<string> {
-  const existingSnap = await parentsCollection().where("phone", "==", phone).limit(1).get();
-  if (!existingSnap.empty) {
-    const parentId = existingSnap.docs[0]!.id;
-    await parentsCollection().doc(parentId).update({ fullName, email, updatedAt: now });
-    return parentId;
+  if (options?.allowReuseByPhone) {
+    const existingSnap = await parentsCollection().where("phone", "==", phone).limit(1).get();
+    if (!existingSnap.empty) {
+      const parentId = existingSnap.docs[0]!.id;
+      await parentsCollection().doc(parentId).update({ fullName, email, updatedAt: now });
+      return parentId;
+    }
   }
   const parentRef = parentsCollection().doc();
   const parentUid = await generateSequentialUid("parent");
@@ -192,7 +195,11 @@ export async function createTuitionRequestFromParsedData(
   options?: { initialStatus?: "NEW" | "OPEN"; reviewedBy?: string | null },
 ): Promise<ActionResult> {
   const now = FieldValue.serverTimestamp();
-  const parentId = await findOrCreateContact(data.parentFullName, data.parentPhone, data.parentEmail || null, now);
+  // Never reuse/mutate an existing Parent record on unauthenticated public submissions.
+  const allowReuseByPhone = actor.role === "SUPER_ADMIN" || actor.role === "BRANCH_ADMIN";
+  const parentId = await findOrCreateContact(data.parentFullName, data.parentPhone, data.parentEmail || null, now, {
+    allowReuseByPhone,
+  });
 
   const studentIds: string[] = [];
   const studentNames: string[] = [];

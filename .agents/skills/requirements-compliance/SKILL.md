@@ -1,3 +1,8 @@
+---
+name: requirements-compliance
+description: "Keep Tuition Serve implementation aligned with the authoritative PRD, role matrix, UX flows, wireframes, and domain schema."
+---
+
 # Requirements Compliance Skill
 
 ## Purpose

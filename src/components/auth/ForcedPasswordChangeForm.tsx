@@ -2,8 +2,13 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { changeMyPassword, describeFirebaseAuthError } from "@/lib/auth/client-actions";
-import { clearMustChangePasswordFlag } from "@/server/actions/admin-users";
+import {
+  describeFirebaseAuthError,
+  reauthenticateForForcedPasswordChange,
+  signInWithEmail,
+} from "@/lib/auth/client-actions";
+import { completeForcedPasswordChange } from "@/server/actions/admin-users";
+import { firebaseAuth } from "@/lib/firebase/client";
 import { PasswordInput } from "@/components/auth/PasswordInput";
 
 const inputClass =
@@ -11,7 +16,13 @@ const inputClass =
 const labelClass = "font-label-md text-label-md text-on-surface-variant";
 
 /** The forced first-login flow: an admin created with a system-generated temp password must set their own before doing anything else. */
-export function ForcedPasswordChangeForm({ redirectTo }: { redirectTo: string }) {
+export function ForcedPasswordChangeForm({
+  redirectTo,
+  email,
+}: {
+  redirectTo: string;
+  email?: string | null;
+}) {
   const router = useRouter();
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
@@ -22,8 +33,8 @@ export function ForcedPasswordChangeForm({ redirectTo }: { redirectTo: string })
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     setError(null);
-    if (newPassword.length < 6) {
-      setError("New password must be at least 6 characters.");
+    if (newPassword.length < 8) {
+      setError("New password must be at least 8 characters.");
       return;
     }
     if (newPassword !== confirmPassword) {
@@ -32,9 +43,19 @@ export function ForcedPasswordChangeForm({ redirectTo }: { redirectTo: string })
     }
     setSubmitting(true);
     try {
-      await changeMyPassword(currentPassword, newPassword);
-      await clearMustChangePasswordFlag();
-      router.push(redirectTo);
+      const accountEmail = firebaseAuth.currentUser?.email ?? email ?? null;
+      const idToken = await reauthenticateForForcedPasswordChange(currentPassword, accountEmail);
+      const result = await completeForcedPasswordChange({ idToken, newPassword });
+      if (!result.ok) {
+        setError(result.error);
+        return;
+      }
+      if (accountEmail) {
+        await signInWithEmail(accountEmail, newPassword);
+        router.push(redirectTo);
+      } else {
+        router.push("/login");
+      }
       router.refresh();
     } catch (err) {
       setError(describeFirebaseAuthError(err));
@@ -61,6 +82,7 @@ export function ForcedPasswordChangeForm({ redirectTo }: { redirectTo: string })
         <PasswordInput
           id="newPassword"
           required
+          minLength={8}
           autoComplete="new-password"
           value={newPassword}
           onChange={setNewPassword}
@@ -72,6 +94,7 @@ export function ForcedPasswordChangeForm({ redirectTo }: { redirectTo: string })
         <PasswordInput
           id="confirmPassword"
           required
+          minLength={8}
           autoComplete="new-password"
           value={confirmPassword}
           onChange={setConfirmPassword}

@@ -1,3 +1,8 @@
+---
+name: tutor-lifecycle
+description: "Enforce the tutor account, profile, verification, suspension, reapplication, and CV lifecycle rules."
+---
+
 # Tutor Lifecycle Skill
 
 ## Purpose
