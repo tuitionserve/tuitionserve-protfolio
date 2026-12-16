@@ -5,7 +5,7 @@ import { PUBLIC_NAV_LINKS, isNavLinkActive } from "./nav-links";
 
 export function PublicHeader({ active = "" }: { active?: string }) {
   return (
-    <header className="bg-surface-container-lowest shadow-sm sticky top-0 z-50 transition-colors duration-200 relative">
+    <header className="bg-surface-container-lowest shadow-sm sticky top-0 z-50 transition-colors duration-200">
       <div className="flex justify-between items-center gap-4 w-full px-margin-mobile md:px-margin-desktop py-4 max-w-max-width mx-auto">
         <Link href="/" className="flex items-center shrink-0">
           <Image

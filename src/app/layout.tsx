@@ -70,7 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const adsenseClientId = getAdSenseClientId();
 
   return (
-    <html lang="en" className={`${inter.variable} h-full antialiased`}>
+    <html lang="en" className={`${inter.variable} h-full antialiased overscroll-y-none`}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
@@ -88,7 +88,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           />
         )}
       </head>
-      <body className="min-h-full flex flex-col bg-surface text-on-surface font-body-md">
+      <body className="min-h-full flex flex-col bg-surface text-on-surface font-body-md overscroll-y-none">
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>

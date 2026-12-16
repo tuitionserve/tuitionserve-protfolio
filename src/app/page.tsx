@@ -49,7 +49,7 @@ export default async function HomePage() {
       <JsonLd data={websiteJsonLd()} />
       <JsonLd data={faqJsonLd(HOME_FAQS)} />
       <PublicHeader active="Home" />
-      <main>
+      <main className="flex-1">
         <Hero />
         <FadeIn>
           <TrustStrip />
