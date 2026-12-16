@@ -78,20 +78,3 @@ const slotSchema = z
 export const availabilityStepSchema = z.object({
   slots: z.array(slotSchema).min(1, "Add at least one availability slot."),
 });
-
-export const ONBOARDING_STEP_SCHEMAS = {
-  personal: personalStepSchema,
-  education: educationStepSchema,
-  teaching: teachingStepSchema,
-  location: locationStepSchema,
-  availability: availabilityStepSchema,
-} as const;
-
-export type OnboardingStep = keyof typeof ONBOARDING_STEP_SCHEMAS;
-export const ONBOARDING_STEPS: OnboardingStep[] = [
-  "personal",
-  "education",
-  "teaching",
-  "location",
-  "availability",
-];

@@ -104,9 +104,6 @@ export async function getCancelledTuitionsQueue(
 }
 
 /** Cheap count-only versions for dashboard tiles — never fetch full documents just to read `.length`. */
-export async function countTuitionRequestQueue(session: AuthSession): Promise<number> {
-  return (await statusQuery(session, "NEW").count().get()).data().count;
-}
 export async function countOpenTuitionsQueue(session: AuthSession): Promise<number> {
   return (await statusQuery(session, "OPEN").count().get()).data().count;
 }

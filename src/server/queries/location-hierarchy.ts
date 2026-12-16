@@ -82,13 +82,6 @@ export function buildWardOptions(localGovernmentId: string, wardCount: number): 
   }));
 }
 
-export async function getWardById(wardId: string): Promise<GeographicLocation | null> {
-  const snap = await geographicLocationsCollection().doc(wardId).get();
-  if (!snap.exists) return null;
-  const data = snap.data()!;
-  return { ...data, nameEnglish: resolveEnglishName(data.id, data.nameEnglish) };
-}
-
 /** Walks WARD -> LOCAL_GOVERNMENT -> DISTRICT -> PROVINCE, for display/branch-routing. */
 export async function getLocationAncestry(locationId: string): Promise<GeographicLocation[]> {
   const chain: GeographicLocation[] = [];
