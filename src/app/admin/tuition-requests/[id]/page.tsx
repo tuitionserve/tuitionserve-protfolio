@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import { assertBranchScope, requireRole } from "@/server/auth/guards";
 import { parentsCollection, studentsCollection, tuitionRequestsCollection } from "@/server/domain/collections";
-import { catalogLabel, DAYS_OF_WEEK, GRADES, SUBJECTS } from "@/lib/catalog";
+import { catalogLabel, GRADES, SUBJECTS } from "@/lib/catalog";
+import { formatMonthlySalaryDisplay, formatVacancySchedule } from "@/lib/rates";
 import { currentCursor, parseCursorStack, type PageResult } from "@/server/domain/pagination";
 import { TuitionRequestReviewActions } from "@/components/admin/tuition-requests/TuitionRequestReviewActions";
 import { CancelOpenTuitionButton } from "@/components/admin/tuition-requests/CancelOpenTuitionButton";
@@ -158,10 +159,19 @@ export default async function AdminTuitionRequestDetailPage({
           <Row label="Subjects" value={request.subjectIds.map((s) => catalogLabel(SUBJECTS, s)).join(", ")} />
           <Row label="Tutor preference" value={GENDER_PREFERENCE_LABEL[request.tutorGenderPreference] ?? ""} />
           <Row
-            label="Availability"
-            value={request.availability
-              .map((s) => `${catalogLabel(DAYS_OF_WEEK, s.dayOfWeek)} ${s.startTime}-${s.endTime}`)
-              .join("; ")}
+            label="Salary / Fees"
+            value={formatMonthlySalaryDisplay({
+              monthlyFeeNpr: request.monthlyFeeNpr,
+              feeNegotiable: request.feeNegotiable,
+              postingType: request.postingType,
+              gradeId: request.gradeId,
+              gradeIds: request.gradeIds,
+              subjectIds: request.subjectIds,
+            })}
+          />
+          <Row
+            label="Availability / Schedule"
+            value={formatVacancySchedule(request.scheduleText, request.availability)}
           />
           <Row label="Notes" value={request.notes ?? ""} />
         </div>

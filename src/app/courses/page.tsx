@@ -152,7 +152,7 @@ export default function CoursesPage() {
           <ul>
             <li>
               <strong>Submit requirements:</strong> Share student grade, subjects, school board, preferred tutor
-              gender, and weekly time slots with no parent account required.
+              gender, and preferred study schedule with no parent account required.
             </li>
             <li>
               <strong>Admin review &amp; matching:</strong> Our local team verifies your details while keeping your

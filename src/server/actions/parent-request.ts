@@ -14,7 +14,7 @@ import { notifyAdminsForBranch } from "@/server/domain/notifications";
 import { writeAuditEvent } from "@/server/domain/audit";
 import { tuitionRequestSchema } from "@/server/domain/parent-request-schema";
 import { getLocationAncestry } from "@/server/queries/location-hierarchy";
-import { fieldErrorsFrom } from "@/server/actions/action-utils";
+import { fieldErrorsFrom, parsePostingScheduleAndFee } from "@/server/actions/action-utils";
 import { checkPublicRateLimit, isHoneypotTriggered } from "@/server/domain/rate-limit";
 import type { AvailabilitySlot, TuitionPostingType, TutorGenderPreference } from "@/server/domain/types";
 
@@ -77,6 +77,9 @@ interface PostingRecordInput {
   tutorVisibleLocality: string;
   tutorGenderPreference: TutorGenderPreference;
   slots: AvailabilitySlot[];
+  scheduleText?: string | null;
+  monthlyFeeNpr?: number | null;
+  feeNegotiable?: boolean;
   notes: string | null;
   notifyTitle: string;
   notifyBody: string;
@@ -145,6 +148,9 @@ async function createPostingRecord(input: PostingRecordInput): Promise<PostingRe
     tutorVisibleLocality: input.tutorVisibleLocality,
     tutorGenderPreference: input.tutorGenderPreference,
     availability: input.slots,
+    scheduleText: input.scheduleText ?? null,
+    monthlyFeeNpr: input.monthlyFeeNpr ?? null,
+    feeNegotiable: Boolean(input.feeNegotiable),
     notes: input.notes,
     rejectionReason: null,
     confirmedAt: isDirectOpen ? now : null,
@@ -263,6 +269,9 @@ export async function createTuitionRequestFromParsedData(
     tutorVisibleLocality: data.tutorVisibleLocality,
     tutorGenderPreference: data.tutorGenderPreference,
     slots: data.slots,
+    scheduleText: data.scheduleText ?? null,
+    monthlyFeeNpr: data.monthlyFeeNpr ?? null,
+    feeNegotiable: Boolean(data.feeNegotiable),
     notes: data.notes || null,
     notifyTitle: "New tuition request",
     notifyBody: `${studentsSummary}'s ${subjectsSummary} request in ${data.tutorVisibleLocality} is awaiting review.`,
@@ -288,10 +297,11 @@ export async function submitTuitionRequest(formData: FormData): Promise<ActionRe
     return { ok: false, error: "Too many submissions from your network. Please wait a few minutes and try again." };
   }
 
-  let slots: unknown;
+  const common = parsePostingScheduleAndFee(formData);
+  if (!common.ok) return common;
+
   let students: unknown;
   try {
-    slots = JSON.parse(String(formData.get("slotsJson") ?? "[]"));
     students = JSON.parse(String(formData.get("studentsJson") ?? "[]"));
   } catch {
     return { ok: false, error: "Invalid form data." };
@@ -306,7 +316,10 @@ export async function submitTuitionRequest(formData: FormData): Promise<ActionRe
     locationId: formData.get("locationId"),
     tutorVisibleLocality: formData.get("tutorVisibleLocality"),
     exactAddress: formData.get("exactAddress"),
-    slots,
+    monthlyFeeNpr: common.monthlyFeeNpr,
+    feeNegotiable: common.feeNegotiable,
+    scheduleText: common.scheduleText,
+    slots: common.slots,
     notes: formData.get("notes") || null,
   });
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { StaticPageLayout } from "@/components/public/StaticPageLayout";
 import { WhatsAppButton } from "@/components/public/WhatsAppButton";
+import { NEB_GRADE_RATES, NEB_PLUS_TWO_RATES } from "@/lib/rates";
 
 export const metadata: Metadata = {
   title: "Home Tuition Rate List (NPR)",
@@ -47,33 +48,12 @@ export default function HomeTuitionRateListPage() {
       <div className="space-y-8">
         <section className="space-y-3">
           <h2>1. NEB / National Curriculum</h2>
-          <RateTable
-            headers={["Class / Level", "Monthly Salary"]}
-            rows={[
-              ["Pre-Nursery, LKG & UKG", "Rs. 5,000–6,000"],
-              ["Class 1–5", "Rs. 5,000–6,000"],
-              ["Class 6", "Rs. 6,000"],
-              ["Class 7", "Rs. 7,000–8,000"],
-              ["Class 8", "Rs. 8,000–9,000"],
-              ["Class 9", "Rs. 9,000–10,000"],
-              ["Class 10 (Full Academic Year)", "Rs. 10,000"],
-              ["Class 10 (After Kartik)", "Rs. 12,000 onwards"],
-              ["Class 10 (Experienced Teacher)", "Up to Rs. 15,000"],
-            ]}
-          />
+          <RateTable headers={["Class / Level", "Monthly Salary"]} rows={NEB_GRADE_RATES} />
         </section>
 
         <section className="space-y-3">
           <h2>2. NEB – Grade 11 &amp; 12</h2>
-          <RateTable
-            headers={["Subjects", "Monthly Salary"]}
-            rows={[
-              ["One Subject", "Rs. 12,000–15,000"],
-              ["Two Subjects", "Rs. 15,000–18,000"],
-              ["Three Subjects", "Rs. 16,000–20,000+"],
-              ["All Subjects / Complete Guidance", "Rs. 20,000+"],
-            ]}
-          />
+          <RateTable headers={["Subjects", "Monthly Salary"]} rows={NEB_PLUS_TWO_RATES} />
         </section>
 
         <section className="space-y-3">

@@ -3,19 +3,22 @@
 import { useState, useTransition, type FormEvent } from "react";
 import Link from "next/link";
 import { GRADES } from "@/lib/catalog";
+import {
+  getMinimumMonthlyFeeNpr,
+  parseNumericFeeInput,
+  validateSalaryAndScheduleInput,
+} from "@/lib/rates";
 import { submitTuitionRequest, type ActionResult } from "@/server/actions/parent-request";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import {
   errorTextClass,
-  extractSlotFieldError,
   fieldWrapClass,
-  hasInvalidSlotTimes,
   inputClass,
   labelClass,
   sectionClass,
 } from "./formStyles";
 import { LocationCascadeSelect, type LocationNodeLite } from "@/components/shared/LocationCascadeSelect";
-import { DayRangeAvailabilityPicker, type AvailabilitySlotState } from "@/components/shared/DayRangeAvailabilityPicker";
+import { SalaryAndScheduleFields } from "@/components/shared/SalaryAndScheduleFields";
 import { SubjectMultiSelect } from "@/components/shared/SubjectMultiSelect";
 import { CopyLinkButton } from "@/components/shared/CopyLinkButton";
 
@@ -47,17 +50,17 @@ function emptyStudentBlock(gradeId: string, subjectId: string): StudentBlock {
   };
 }
 
-const SCHEDULE_PRESETS: Record<string, { startTime: string; endTime: string }> = {
-  morning: { startTime: "07:00", endTime: "09:00" },
-  afternoon: { startTime: "14:00", endTime: "16:00" },
-  evening: { startTime: "17:00", endTime: "19:00" },
-};
-
 const GENDER_OPTIONS: { id: "ANY" | "MALE" | "FEMALE"; label: string }[] = [
   { id: "ANY", label: "No preference" },
   { id: "MALE", label: "Male tutor" },
   { id: "FEMALE", label: "Female tutor" },
 ];
+
+function formatInitialScheduleText(raw: string): string {
+  const trimmed = raw.trim();
+  if (!trimmed) return "";
+  return trimmed.charAt(0).toUpperCase() + trimmed.slice(1).toLowerCase();
+}
 
 export function TuitionRequestForm({
   provinces,
@@ -82,7 +85,6 @@ export function TuitionRequestForm({
   successHref?: string;
   successHrefLabel?: string;
 }) {
-  const initialPreset = SCHEDULE_PRESETS[initialSchedule.toLowerCase()] ?? { startTime: "17:00", endTime: "19:00" };
   const [parentFullName, setParentFullName] = useState("");
   const [parentPhone, setParentPhone] = useState("");
   const [parentEmail, setParentEmail] = useState("");
@@ -91,8 +93,16 @@ export function TuitionRequestForm({
   const [locationId, setLocationId] = useState<string | null>(null);
   const [tutorVisibleLocality, setTutorVisibleLocality] = useState(initialLocality);
   const [exactAddress, setExactAddress] = useState("");
-  const [slots, setSlots] = useState<AvailabilitySlotState[]>([{ dayOfWeek: "SUN", ...initialPreset }]);
+  const [monthlyFeeInput, setMonthlyFeeInput] = useState<string>(() => {
+    const initialMin = getMinimumMonthlyFeeNpr([emptyStudentBlock(initialGradeId, initialSubjectId)]);
+    return initialMin !== null ? String(initialMin) : "";
+  });
+  const [feeTouched, setFeeTouched] = useState(false);
+  const [feeNegotiable, setFeeNegotiable] = useState(false);
+  const [scheduleText, setScheduleText] = useState(() => formatInitialScheduleText(initialSchedule));
   const [notes, setNotes] = useState("");
+
+  const minRateNpr = getMinimumMonthlyFeeNpr(students);
 
   const [error, setError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
@@ -100,8 +110,28 @@ export function TuitionRequestForm({
   const [submittedUids, setSubmittedUids] = useState<string[] | null>(null);
   const [submittedSlug, setSubmittedSlug] = useState<string | null>(null);
 
+  function syncFeeWithStudents(nextStudents: StudentBlock[]) {
+    const nextMin = getMinimumMonthlyFeeNpr(nextStudents);
+    if (nextMin === null) {
+      if (!feeTouched) setMonthlyFeeInput("");
+      return;
+    }
+    if (!feeTouched) {
+      setMonthlyFeeInput(String(nextMin));
+      return;
+    }
+    const parsedCurrent = parseNumericFeeInput(monthlyFeeInput);
+    if (parsedCurrent !== null && parsedCurrent < nextMin) {
+      setMonthlyFeeInput(String(nextMin));
+    }
+  }
+
   function updateStudent(index: number, patch: Partial<StudentBlock>) {
-    setStudents((prev) => prev.map((s, i) => (i === index ? { ...s, ...patch } : s)));
+    const nextStudents = students.map((s, i) => (i === index ? { ...s, ...patch } : s));
+    setStudents(nextStudents);
+    if (patch.gradeId !== undefined || patch.subjectIds !== undefined) {
+      syncFeeWithStudents(nextStudents);
+    }
   }
 
   function addStudent() {
@@ -109,7 +139,9 @@ export function TuitionRequestForm({
   }
 
   function removeStudent(index: number) {
-    setStudents((prev) => prev.filter((_, i) => i !== index));
+    const nextStudents = students.filter((_, i) => i !== index);
+    setStudents(nextStudents);
+    syncFeeWithStudents(nextStudents);
   }
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -136,14 +168,15 @@ export function TuitionRequestForm({
       setFieldErrors({ [`students.${missingSubjectIndex}.subjectIds`]: msg });
       return;
     }
-    if (slots.length === 0) {
-      setError("Add at least one preferred availability slot.");
-      setFieldErrors({ slots: "Add at least one preferred time slot." });
-      return;
-    }
-    if (hasInvalidSlotTimes(slots)) {
-      setError("Each availability slot's end time must be after its start time.");
-      setFieldErrors({ slots: "End time must be after start time." });
+    const feeScheduleCheck = validateSalaryAndScheduleInput({
+      monthlyFeeInput,
+      feeNegotiable,
+      scheduleText,
+      minRateNpr,
+    });
+    if (!feeScheduleCheck.ok) {
+      setError(feeScheduleCheck.error);
+      setFieldErrors(feeScheduleCheck.fieldErrors);
       return;
     }
 
@@ -170,7 +203,10 @@ export function TuitionRequestForm({
     formData.set("locationId", locationId);
     formData.set("tutorVisibleLocality", tutorVisibleLocality);
     formData.set("exactAddress", exactAddress);
-    formData.set("slotsJson", JSON.stringify(slots));
+    formData.set("monthlyFeeNpr", monthlyFeeInput.trim());
+    formData.set("feeNegotiable", String(feeNegotiable));
+    formData.set("scheduleText", scheduleText.trim());
+    formData.set("slotsJson", "[]");
     formData.set("notes", notes);
 
     startTransition(async () => {
@@ -435,14 +471,45 @@ export function TuitionRequestForm({
         </div>
       </div>
 
-      <div className={sectionClass}>
-        <h2 className="font-headline-md text-headline-md text-on-surface">Availability</h2>
-        <DayRangeAvailabilityPicker
-          slots={slots}
-          onChange={setSlots}
-          error={extractSlotFieldError(fieldErrors)}
-        />
-      </div>
+      <SalaryAndScheduleFields
+        minRateNpr={minRateNpr}
+        monthlyFeeInput={monthlyFeeInput}
+        onMonthlyFeeChange={(value) => {
+          setFeeTouched(true);
+          setMonthlyFeeInput(value);
+          setError(null);
+          setFieldErrors((prev) => {
+            if (!prev.monthlyFeeNpr) return prev;
+            const next = { ...prev };
+            delete next.monthlyFeeNpr;
+            return next;
+          });
+        }}
+        feeNegotiable={feeNegotiable}
+        onFeeNegotiableChange={(checked) => {
+          setFeeNegotiable(checked);
+          setError(null);
+          setFieldErrors((prev) => {
+            if (!prev.monthlyFeeNpr) return prev;
+            const next = { ...prev };
+            delete next.monthlyFeeNpr;
+            return next;
+          });
+        }}
+        scheduleText={scheduleText}
+        onScheduleTextChange={(value) => {
+          setScheduleText(value);
+          setError(null);
+          setFieldErrors((prev) => {
+            if (!prev.scheduleText) return prev;
+            const next = { ...prev };
+            delete next.scheduleText;
+            return next;
+          });
+        }}
+        feeError={fieldErrors.monthlyFeeNpr}
+        scheduleError={fieldErrors.scheduleText}
+      />
 
       <div className={sectionClass}>
         <h2 className="font-headline-md text-headline-md text-on-surface">Notes (optional)</h2>

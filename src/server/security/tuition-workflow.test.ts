@@ -9,6 +9,7 @@ const {
   writeAuditEventMock,
   validateWardLocationScopeMock,
   tuitionDocGetMock,
+  tuitionDocSetMock,
   tuitionWhereMock,
   applicationWhereMock,
   assignmentWhereMock,
@@ -25,6 +26,7 @@ const {
   writeAuditEventMock: vi.fn(),
   validateWardLocationScopeMock: vi.fn(),
   tuitionDocGetMock: vi.fn(),
+  tuitionDocSetMock: vi.fn(),
   tuitionWhereMock: vi.fn(),
   applicationWhereMock: vi.fn(),
   assignmentWhereMock: vi.fn(),
@@ -76,17 +78,18 @@ vi.mock("@/server/queries/location-hierarchy", () => ({
 }));
 
 vi.mock("@/server/domain/rate-limit", () => ({
-  checkPublicRateLimit: vi.fn(async () => true),
+  checkPublicRateLimit: vi.fn(async () => ({ allowed: true })),
   isHoneypotTriggered: vi.fn(() => false),
 }));
 
 vi.mock("@/server/domain/collections", () => ({
   fetchDocsByIds: vi.fn(async () => new Map()),
   tuitionRequestsCollection: () => ({
-    doc: (id: string) => ({
+    doc: (id?: string) => ({
       __kind: "tuitionDoc",
-      id,
+      id: id ?? "tuition-new",
       get: () => tuitionDocGetMock(id),
+      set: tuitionDocSetMock,
     }),
     where: tuitionWhereMock,
   }),
@@ -126,7 +129,7 @@ vi.mock("@/server/domain/collections", () => ({
 
 import { getOpportunityForTutor } from "@/server/queries/opportunities";
 import { getPublicVacancyBySlugOrId } from "@/server/queries/public-vacancies";
-import { createTuitionRequestFromParsedData } from "@/server/actions/parent-request";
+import { createTuitionRequestFromParsedData, submitTuitionRequest } from "@/server/actions/parent-request";
 import { cancelTuition, reopenTuition } from "@/server/actions/withdrawal";
 
 function buildBaseTuition(overrides: Record<string, unknown> = {}) {
@@ -438,6 +441,107 @@ describe("tuition workflow privacy, routing, and state integrity", () => {
       expect(revalidatePathMock).toHaveBeenCalledWith("/admin/tuition-requests/cancelled");
       expect(revalidatePathMock).toHaveBeenCalledWith("/admin/tuition-requests/assigned");
       expect(revalidatePathMock).toHaveBeenCalledWith("/tutor/applications");
+    });
+  });
+
+  describe("submitTuitionRequest fee/schedule parsing and public/tutor projections", () => {
+    it("persists parsed comma-formatted monthlyFeeNpr, feeNegotiable, and scheduleText and rejects malformed fees", async () => {
+      validateWardLocationScopeMock.mockResolvedValue({ ok: true, branchId: "branch-ktm" });
+
+      const badForm = new FormData();
+      badForm.set("parentFullName", "Hari Thapa");
+      badForm.set("parentPhone", "9811111111");
+      badForm.set(
+        "studentsJson",
+        JSON.stringify([
+          {
+            studentFullName: "Bikash",
+            gradeId: "grade-8",
+            schoolName: null,
+            subjectIds: ["mathematics"],
+            currentProgram: null,
+            currentYearOrSemester: null,
+          },
+        ]),
+      );
+      badForm.set("tutorGenderPreference", "ANY");
+      badForm.set("locationId", "ward-10");
+      badForm.set("tutorVisibleLocality", "New Baneshwor");
+      badForm.set("exactAddress", "Near Chowk");
+      badForm.set("monthlyFeeNpr", "12abc");
+      badForm.set("feeNegotiable", "false");
+      badForm.set("scheduleText", "Sun–Fri, 5:00 PM – 7:00 PM");
+
+      const badRes = await submitTuitionRequest(badForm);
+      expect(badRes.ok).toBe(false);
+      if (!badRes.ok) {
+        expect(badRes.fieldErrors?.monthlyFeeNpr).toBeDefined();
+      }
+      expect(tuitionDocSetMock).not.toHaveBeenCalled();
+
+      const goodForm = new FormData();
+      goodForm.set("parentFullName", "Hari Thapa");
+      goodForm.set("parentPhone", "9811111111");
+      goodForm.set(
+        "studentsJson",
+        JSON.stringify([
+          {
+            studentFullName: "Bikash",
+            gradeId: "grade-8",
+            schoolName: null,
+            subjectIds: ["mathematics"],
+            currentProgram: null,
+            currentYearOrSemester: null,
+          },
+        ]),
+      );
+      goodForm.set("tutorGenderPreference", "ANY");
+      goodForm.set("locationId", "ward-10");
+      goodForm.set("tutorVisibleLocality", "New Baneshwor");
+      goodForm.set("exactAddress", "Near Chowk");
+      goodForm.set("monthlyFeeNpr", "10,000");
+      goodForm.set("feeNegotiable", "true");
+      goodForm.set("scheduleText", "Sun–Fri, 5:00 PM – 7:00 PM");
+
+      const goodRes = await submitTuitionRequest(goodForm);
+      expect(goodRes.ok).toBe(true);
+      expect(tuitionDocSetMock).toHaveBeenCalledWith(
+        expect.objectContaining({
+          monthlyFeeNpr: 10000,
+          feeNegotiable: true,
+          scheduleText: "Sun–Fri, 5:00 PM – 7:00 PM",
+          availability: [],
+        }),
+      );
+    });
+
+    it("includes monthlyFeeNpr, feeNegotiable, and scheduleText on public and tutor projections without leaking exactAddress", async () => {
+      const openDoc = buildBaseTuition({
+        status: "OPEN",
+        monthlyFeeNpr: 9500,
+        feeNegotiable: true,
+        scheduleText: "Morning 7 AM - 8:30 AM",
+        availability: [],
+      });
+
+      tuitionWhereMock.mockImplementation(() => ({
+        limit: vi.fn().mockReturnValue({
+          get: vi.fn().mockResolvedValue({ empty: false, docs: [{ id: "tuition-1", data: () => openDoc }] }),
+        }),
+      }));
+      tuitionDocGetMock.mockResolvedValue({ exists: true, data: () => openDoc });
+
+      const publicView = await getPublicVacancyBySlugOrId("mathematics-grade-10-baneshwor-ts-tu-000042");
+      expect(publicView?.monthlyFeeNpr).toBe(9500);
+      expect(publicView?.feeNegotiable).toBe(true);
+      expect(publicView?.scheduleText).toBe("Morning 7 AM - 8:30 AM");
+      expect(publicView && "exactAddress" in publicView).toBe(false);
+
+      const tutorView = await getOpportunityForTutor("tuition-1", "tutor-1", "branch-ktm");
+      expect(tutorView?.monthlyFeeNpr).toBe(9500);
+      expect(tutorView?.feeNegotiable).toBe(true);
+      expect(tutorView?.scheduleText).toBe("Morning 7 AM - 8:30 AM");
+      expect(tutorView?.exactAddress).toBeNull();
     });
   });
 });

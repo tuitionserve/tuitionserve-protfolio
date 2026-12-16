@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { StaticPageLayout } from "@/components/public/StaticPageLayout";
 
 export const metadata: Metadata = {
@@ -7,7 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/terms-of-service" },
 };
 
-const EFFECTIVE_DATE = "November 26, 2026";
+const EFFECTIVE_DATE = "December 16, 2026";
 
 // Drafted to reflect this app's actual behavior (admin-mediated
 // matching; no payments processed; verification, suspension, and
@@ -30,13 +31,14 @@ export default function TermsOfServicePage() {
 
       <h2>1. The Service</h2>
       <p>
-        Tuition Serve is an admin-mediated home tuition matching service. Parents and guardians
-        (&ldquo;<strong>Parents</strong>&rdquo;) submit tuition requirements through our website;
-        our administrative team (&ldquo;<strong>Administrators</strong>&rdquo;) reviews and
-        confirms those requirements; verified tutors (&ldquo;<strong>Tutors</strong>&rdquo;)
-        apply to confirmed opportunities; and an Administrator selects and assigns a Tutor. The
-        Service is not a self-service marketplace: Parents do not directly browse, contact, or
-        select Tutors, and no match is finalized without Administrator review.
+        Tuition Serve is an admin-mediated home tuition and school teaching placement service.
+        Parents, guardians (&ldquo;<strong>Parents</strong>&rdquo;), and partner schools submit
+        teaching requirements through our website or coordination team; our administrative team
+        (&ldquo;<strong>Administrators</strong>&rdquo;) reviews and confirms those
+        requirements; verified tutors (&ldquo;<strong>Tutors</strong>&rdquo;) apply to confirmed
+        opportunities; and an Administrator selects and assigns a Tutor. The Service is not a
+        self-service marketplace: Parents do not directly browse, contact, or select Tutors, and
+        no match is finalized without Administrator review.
       </p>
 
       <h2>2. Eligibility and Accounts</h2>
@@ -57,9 +59,14 @@ export default function TermsOfServicePage() {
         of the Service, including for suspected misrepresentation, misconduct, or breach of these
         Terms. A suspended account cannot apply to, continue, or be assigned to any tuition until
         reinstated by an Administrator.</p>
-      <p>3.3 Suspension or removal from the Service does not, by itself, entitle a Tutor to any
-        compensation from Tuition Serve, as Tuition Serve does not process tutoring fees (see
-        Section 6).</p>
+      <p>3.3 Suspension or removal from the Service does not, by itself, entitle a Tutor to
+        ongoing tuition earnings or compensation from Tuition Serve, as monthly tuition fees are
+        arranged directly between Parents and Tutors (see Section 6). Any placement service
+        commission or refund eligibility is governed by our{" "}
+        <Link href="/charges-refund" className="text-primary-container font-medium underline">
+          Charges &amp; Refund Policy
+        </Link>
+        .</p>
 
       <h2>4. Parent Submissions</h2>
       <p>
@@ -80,14 +87,21 @@ export default function TermsOfServicePage() {
         applications.
       </p>
 
-      <h2>6. No Payment Processing; Independent Arrangement</h2>
+      <h2>6. Placement Commission &amp; Direct Tuition Fee Arrangement</h2>
       <p>
-        Tuition Serve does not process, hold, escrow, or guarantee any payment, and does not set,
-        collect, or enforce tutoring fees. Any fee for tutoring services is a matter agreed
-        directly between the Parent and the Tutor, entirely outside the Service. Tuition Serve is
-        not a party to, and bears no responsibility or liability for, any payment dispute,
-        non-payment, refund request, or other financial matter arising between a Parent and a
-        Tutor.
+        Tuition Serve does not provide online payment checkout or process ongoing tuition salary
+        transfers within the web application. Monthly tutoring fees are agreed upon and exchanged
+        directly between the Parent (or school) and the Tutor outside the website.
+      </p>
+      <p>
+        For confirmed placements, Tuition Serve charges Tutors a one-time offline placement
+        commission (separate from the monthly tuition salary paid by Parents), governed by our{" "}
+        <Link href="/charges-refund" className="text-primary-container font-medium underline">
+          Charges &amp; Refund Policy
+        </Link>
+        , including demo-class terms and refund eligibility within seven (7) days of joining as
+        set out in that policy. Tuition Serve is not a party to, and bears no liability for, any
+        ongoing monthly salary dispute between a Parent and a Tutor.
       </p>
 
       <h2>7. Acceptable Use</h2>
@@ -130,8 +144,9 @@ export default function TermsOfServicePage() {
         your access to or use of, or inability to access or use, the Service, or any tutoring
         arrangement facilitated through it, even if we have been advised of the possibility of
         such damages. To the fullest extent permitted by applicable law, our aggregate liability
-        for any claim arising out of or relating to the Service shall not exceed the equivalent of
-        NPR 5,000, as we do not charge users a platform fee.
+        for any claim arising out of or relating to the Service shall not exceed the one-time
+        placement service commission actually paid to Tuition Serve for the relevant placement
+        (or NPR 5,000 where no service fee was paid).
       </p>
 
       <h2>11. Indemnification</h2>
@@ -172,14 +187,21 @@ export default function TermsOfServicePage() {
         continue in full force and effect. Our failure to enforce any provision is not a waiver
         of that provision. You may not assign or transfer these Terms without our prior written
         consent; we may assign these Terms without restriction. These Terms, together with our{" "}
-        <a href="/privacy-policy" className="text-primary-container font-medium">Privacy Policy</a>,
+        <Link href="/privacy-policy" className="text-primary-container font-medium underline">Privacy Policy</Link>{" "}
+        and{" "}
+        <Link href="/charges-refund" className="text-primary-container font-medium underline">Charges &amp; Refund Policy</Link>,
         constitute the entire agreement between you and Tuition Serve regarding the Service.
       </p>
 
       <h2>16. Contact</h2>
       <p>
         Questions about these Terms may be directed to us via our{" "}
-        <a href="/contact" className="text-primary-container font-medium">Contact page</a>.
+        <Link href="/contact" className="text-primary-container font-medium underline">Contact page</Link>{" "}
+        or by email at{" "}
+        <a href="mailto:tuitionserve@gmail.com" className="text-primary-container font-medium underline">
+          tuitionserve@gmail.com
+        </a>
+        .
       </p>
     </StaticPageLayout>
   );

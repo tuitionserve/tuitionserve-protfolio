@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { catalogLabel, DAYS_OF_WEEK, GRADES, SUBJECTS } from "@/lib/catalog";
+import { catalogLabel, GRADES, SUBJECTS } from "@/lib/catalog";
+import { formatMonthlySalaryDisplay, formatVacancySchedule } from "@/lib/rates";
 import { currentCursor, parseCursorStack, DEFAULT_PAGE_SIZE } from "@/server/domain/pagination";
 import {
   getPublicOpenVacancies,
@@ -45,7 +46,6 @@ export default async function PublicVacanciesPage({
     type?: string;
     subject?: string;
     grade?: string;
-    day?: string;
     branch?: string;
     cursors?: string;
   }>;
@@ -55,13 +55,12 @@ export default async function PublicVacanciesPage({
     params.type === "HOME_TUITION" || params.type === "SCHOOL" ? params.type : undefined;
   const subjectId = params.subject || undefined;
   const gradeId = params.grade || undefined;
-  const dayOfWeek = params.day || undefined;
   const branchId = params.branch || undefined;
   const cursorStack = parseCursorStack(params.cursors);
 
   const [page, branches] = await Promise.all([
     getPublicOpenVacancies(
-      { postingType, subjectId, gradeId, dayOfWeek, branchId },
+      { postingType, subjectId, gradeId, branchId },
       currentCursor(cursorStack),
     ),
     getPublicVacancyBranches(),
@@ -71,7 +70,6 @@ export default async function PublicVacanciesPage({
   if (postingType) extraParams.type = postingType;
   if (subjectId) extraParams.subject = subjectId;
   if (gradeId) extraParams.grade = gradeId;
-  if (dayOfWeek) extraParams.day = dayOfWeek;
   if (branchId) extraParams.branch = branchId;
 
   return (
@@ -122,7 +120,6 @@ export default async function PublicVacanciesPage({
             selectedType={postingType ?? ""}
             selectedSubject={subjectId ?? ""}
             selectedGrade={gradeId ?? ""}
-            selectedDay={dayOfWeek ?? ""}
             selectedBranch={branchId ?? ""}
           />
 
@@ -154,6 +151,18 @@ export default async function PublicVacanciesPage({
                 const locationText = vacancy.branchCity
                   ? `${vacancy.tutorVisibleLocality}, ${vacancy.branchCity}`
                   : vacancy.tutorVisibleLocality;
+                const salaryText = formatMonthlySalaryDisplay({
+                  monthlyFeeNpr: vacancy.monthlyFeeNpr,
+                  feeNegotiable: vacancy.feeNegotiable,
+                  postingType: vacancy.postingType,
+                  gradeId: vacancy.gradeId,
+                  gradeIds: vacancy.gradeIds,
+                  subjectIds: vacancy.subjectIds,
+                });
+                const scheduleSummary = formatVacancySchedule(vacancy.scheduleText, vacancy.availability, {
+                  maxSlots: 3,
+                  emptyFallback: "",
+                });
 
                 return (
                   <Link
@@ -197,16 +206,18 @@ export default async function PublicVacanciesPage({
                         </span>
                       </div>
 
-                      {vacancy.availability.length > 0 && (
+                      <div className="rounded-xl bg-surface-container px-3 py-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                        <span className="inline-flex items-center gap-1.5 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">
+                          <MaterialIcon name="payments" className="text-[16px] text-primary shrink-0" />
+                          Salary / Fees
+                        </span>
+                        <span className="font-label-md text-label-md text-on-surface text-right">{salaryText}</span>
+                      </div>
+
+                      {scheduleSummary && (
                         <p className="font-body-sm text-body-sm text-on-surface-variant flex items-start gap-1.5">
                           <MaterialIcon name="schedule" className="text-[16px] text-primary shrink-0 mt-0.5" />
-                          <span>
-                            {vacancy.availability
-                              .slice(0, 3)
-                              .map((s) => `${catalogLabel(DAYS_OF_WEEK, s.dayOfWeek)} ${s.startTime}-${s.endTime}`)
-                              .join(" · ")}
-                            {vacancy.availability.length > 3 && ` +${vacancy.availability.length - 3} more`}
-                          </span>
+                          <span>{scheduleSummary}</span>
                         </p>
                       )}
                     </div>

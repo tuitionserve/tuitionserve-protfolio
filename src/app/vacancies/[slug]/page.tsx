@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { catalogLabel, DAYS_OF_WEEK, GRADES, SUBJECTS } from "@/lib/catalog";
+import { catalogLabel, GRADES, SUBJECTS } from "@/lib/catalog";
+import { formatMonthlySalaryDisplay, formatVacancySchedule } from "@/lib/rates";
 import { getCurrentSession } from "@/server/auth/session";
 import { getPublicVacancyBySlugOrId } from "@/server/queries/public-vacancies";
 import { PublicHeader } from "@/components/public/PublicHeader";
@@ -216,14 +217,19 @@ export default async function PublicVacancyDetailPage({
                   value={GENDER_PREFERENCE_LABEL[vacancy.tutorGenderPreference] ?? "Any tutor"}
                 />
                 <DetailRow
+                  label="Salary / Fees"
+                  value={formatMonthlySalaryDisplay({
+                    monthlyFeeNpr: vacancy.monthlyFeeNpr,
+                    feeNegotiable: vacancy.feeNegotiable,
+                    postingType: vacancy.postingType,
+                    gradeId: vacancy.gradeId,
+                    gradeIds: vacancy.gradeIds,
+                    subjectIds: vacancy.subjectIds,
+                  })}
+                />
+                <DetailRow
                   label="Preferred Schedule"
-                  value={
-                    vacancy.availability.length > 0
-                      ? vacancy.availability
-                          .map((s) => `${catalogLabel(DAYS_OF_WEEK, s.dayOfWeek)} ${s.startTime}-${s.endTime}`)
-                          .join("; ")
-                      : "Flexible — discuss upon selection"
-                  }
+                  value={formatVacancySchedule(vacancy.scheduleText, vacancy.availability)}
                 />
                 {vacancy.notes && <DetailRow label="Additional Notes" value={vacancy.notes} />}
               </div>

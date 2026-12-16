@@ -47,6 +47,9 @@ export interface TutorOpportunityView {
   branchCity: string | null;
   localGovernmentId: string | null;
   availability: AvailabilitySlot[];
+  scheduleText: string | null;
+  monthlyFeeNpr: number | null;
+  feeNegotiable: boolean;
   notes: string | null;
   // Populated on the detail view (both OPEN and ASSIGNED) via a Student
   // join — not on the list view, to avoid an N+1 join per row there.
@@ -81,7 +84,10 @@ function toTutorView(r: TuitionRequest): TutorOpportunityView {
     tutorGenderPreference: r.tutorGenderPreference,
     branchCity: null,
     localGovernmentId: r.localGovernmentId,
-    availability: r.availability,
+    availability: r.availability ?? [],
+    scheduleText: r.scheduleText ?? null,
+    monthlyFeeNpr: r.monthlyFeeNpr ?? null,
+    feeNegotiable: Boolean(r.feeNegotiable),
     notes: r.notes,
     currentProgram: null,
     currentYearOrSemester: null,

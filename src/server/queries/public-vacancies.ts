@@ -27,6 +27,9 @@ export interface PublicVacancyView {
   branchId: string | null;
   branchCity: string | null;
   availability: AvailabilitySlot[];
+  scheduleText: string | null;
+  monthlyFeeNpr: number | null;
+  feeNegotiable: boolean;
   notes: string | null;
   createdAtIso: string | null;
   updatedAtIso: string | null;
@@ -74,7 +77,10 @@ function toPublicView(r: TuitionRequest, branchCity: string | null): PublicVacan
     tutorGenderPreference: r.tutorGenderPreference,
     branchId: r.branchId,
     branchCity,
-    availability: r.availability,
+    availability: r.availability ?? [],
+    scheduleText: r.scheduleText ?? null,
+    monthlyFeeNpr: r.monthlyFeeNpr ?? null,
+    feeNegotiable: Boolean(r.feeNegotiable),
     notes: r.notes,
     createdAtIso: r.createdAt ? r.createdAt.toDate().toISOString() : null,
     updatedAtIso: r.updatedAt ? r.updatedAt.toDate().toISOString() : null,

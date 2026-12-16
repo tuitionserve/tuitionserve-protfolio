@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { DAYS_OF_WEEK, GRADES, SUBJECTS } from "@/lib/catalog";
+import { GRADES, SUBJECTS } from "@/lib/catalog";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 
 const selectClass =
@@ -10,17 +10,15 @@ export function PublicVacancyFilters({
   selectedType,
   selectedSubject,
   selectedGrade,
-  selectedDay,
   selectedBranch,
 }: {
   branches: { id: string; name: string; city: string }[];
   selectedType: string;
   selectedSubject: string;
   selectedGrade: string;
-  selectedDay: string;
   selectedBranch: string;
 }) {
-  const hasFilters = Boolean(selectedType || selectedSubject || selectedGrade || selectedDay || selectedBranch);
+  const hasFilters = Boolean(selectedType || selectedSubject || selectedGrade || selectedBranch);
 
   return (
     <form
@@ -40,7 +38,7 @@ export function PublicVacancyFilters({
         )}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <select name="type" defaultValue={selectedType} className={selectClass} aria-label="Vacancy type">
           <option value="">All types</option>
           <option value="HOME_TUITION">Home Tuition</option>
@@ -65,13 +63,6 @@ export function PublicVacancyFilters({
           <option value="">All cities / branches</option>
           {branches.map((b) => (
             <option key={b.id} value={b.id}>{b.city}</option>
-          ))}
-        </select>
-
-        <select name="day" defaultValue={selectedDay} className={selectClass} aria-label="Day of week">
-          <option value="">Any day</option>
-          {DAYS_OF_WEEK.map((d) => (
-            <option key={d.id} value={d.id}>{d.label}</option>
           ))}
         </select>
       </div>

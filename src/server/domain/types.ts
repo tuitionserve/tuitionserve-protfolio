@@ -302,6 +302,9 @@ export interface TuitionRequest {
   tutorVisibleLocality: string; // free-text area, e.g. "Devichowk"
   tutorGenderPreference: TutorGenderPreference;
   availability: AvailabilitySlot[];
+  scheduleText?: string | null;
+  monthlyFeeNpr?: number | null;
+  feeNegotiable?: boolean;
   notes: string | null;
   rejectionReason: string | null;
   confirmedAt: FirebaseFirestore.Timestamp | null;

@@ -2,7 +2,8 @@
 
 import { useState, useTransition } from "react";
 import Link from "next/link";
-import { DAYS_OF_WEEK, GRADES, SUBJECTS, catalogLabel, formatGradeLabels } from "@/lib/catalog";
+import { GRADES, SUBJECTS, catalogLabel, formatGradeLabels } from "@/lib/catalog";
+import { formatMonthlySalaryDisplay, formatVacancySchedule } from "@/lib/rates";
 import { LocationCascadeSelect, type LocationNodeLite } from "@/components/shared/LocationCascadeSelect";
 import { searchOpportunities } from "@/server/actions/opportunities";
 import type { PageResult } from "@/server/domain/pagination";
@@ -30,7 +31,6 @@ export function OpportunityBrowser({
 }) {
   const [subjectId, setSubjectId] = useState("");
   const [gradeId, setGradeId] = useState("");
-  const [dayOfWeek, setDayOfWeek] = useState("");
   const [localGovernmentId, setLocalGovernmentId] = useState<string | null>(initialCascade?.localGovernmentId ?? null);
   const [localGovernmentLabel, setLocalGovernmentLabel] = useState<string | null>(null);
   const [page, setPage] = useState(initialPage);
@@ -44,7 +44,6 @@ export function OpportunityBrowser({
     return {
       subjectId: subjectId || undefined,
       gradeId: gradeId || undefined,
-      dayOfWeek: dayOfWeek || undefined,
       localGovernmentId: localGovernmentId || undefined,
     };
   }
@@ -64,7 +63,6 @@ export function OpportunityBrowser({
   function clearFilters() {
     setSubjectId("");
     setGradeId("");
-    setDayOfWeek("");
     setLocalGovernmentId(null);
     setLocalGovernmentLabel(null);
     runSearch({}, []);
@@ -95,7 +93,7 @@ export function OpportunityBrowser({
           )}
         </summary>
         <div className="px-lg pb-lg flex flex-col gap-4">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <select className={inputClass} value={subjectId} onChange={(e) => setSubjectId(e.target.value)}>
               <option value="">Any subject</option>
               {SUBJECTS.map((s) => (
@@ -106,12 +104,6 @@ export function OpportunityBrowser({
               <option value="">Any grade</option>
               {GRADES.map((g) => (
                 <option key={g.id} value={g.id}>{g.label}</option>
-              ))}
-            </select>
-            <select className={inputClass} value={dayOfWeek} onChange={(e) => setDayOfWeek(e.target.value)}>
-              <option value="">Any day</option>
-              {DAYS_OF_WEEK.map((d) => (
-                <option key={d.id} value={d.id}>{d.label}</option>
               ))}
             </select>
           </div>
@@ -159,37 +151,56 @@ export function OpportunityBrowser({
         </div>
       ) : (
         <div className="flex flex-col gap-3">
-          {page.items.map((op) => (
-            <Link
-              key={op.id}
-              href={`/tutor/opportunities/${op.id}`}
-              className="bg-surface-container-lowest border border-surface-variant rounded-xl p-lg flex items-center justify-between gap-4 hover:shadow-md transition-all"
-            >
-              <div>
-                <div className="flex items-center gap-2">
-                  <span
-                    className={`font-label-md text-[11px] px-2 py-0.5 rounded-full shrink-0 ${
-                      op.postingType === "SCHOOL"
-                        ? "bg-tertiary-container/40 text-on-tertiary-container"
-                        : "bg-secondary-container/50 text-on-secondary-container"
-                    }`}
-                  >
-                    {op.postingType === "SCHOOL" ? "School" : "Home Tuition"}
-                  </span>
-                  <p className="font-label-md text-label-md text-on-surface">
-                    {formatGradeLabels(op.gradeId, op.gradeIds)}{" "}
-                    {op.subjectIds.map((s) => catalogLabel(SUBJECTS, s)).join(", ")}
+          {page.items.map((op) => {
+            const salaryText = formatMonthlySalaryDisplay({
+              monthlyFeeNpr: op.monthlyFeeNpr,
+              feeNegotiable: op.feeNegotiable,
+              postingType: op.postingType,
+              gradeId: op.gradeId,
+              gradeIds: op.gradeIds,
+              subjectIds: op.subjectIds,
+            });
+            const scheduleSummary = formatVacancySchedule(op.scheduleText, op.availability, {
+              maxSlots: 2,
+              emptyFallback: "",
+            });
+            return (
+              <Link
+                key={op.id}
+                href={`/tutor/opportunities/${op.id}`}
+                className="bg-surface-container-lowest border border-surface-variant rounded-xl p-lg flex items-center justify-between gap-4 hover:shadow-md transition-all"
+              >
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2">
+                    <span
+                      className={`font-label-md text-[11px] px-2 py-0.5 rounded-full shrink-0 ${
+                        op.postingType === "SCHOOL"
+                          ? "bg-tertiary-container/40 text-on-tertiary-container"
+                          : "bg-secondary-container/50 text-on-secondary-container"
+                      }`}
+                    >
+                      {op.postingType === "SCHOOL" ? "School" : "Home Tuition"}
+                    </span>
+                    <p className="font-label-md text-label-md text-on-surface">
+                      {formatGradeLabels(op.gradeId, op.gradeIds)}{" "}
+                      {op.subjectIds.map((s) => catalogLabel(SUBJECTS, s)).join(", ")}
+                    </p>
+                  </div>
+                  <p className="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                    {op.tuitionUid} · {op.tutorVisibleLocality}
+                    {op.branchCity ? `, ${op.branchCity}` : ""}
+                    {op.postingType === "SCHOOL" && op.institutionName ? ` · ${op.institutionName}` : ""}
+                  </p>
+                  <p className="font-body-sm text-body-sm text-on-surface mt-1">
+                    <span className="text-on-surface-variant">Salary / Fees:</span>{" "}
+                    <span className="font-medium">{salaryText}</span>
+                    {scheduleSummary ? ` · ${scheduleSummary}` : ""}
                   </p>
                 </div>
-                <p className="font-body-sm text-body-sm text-on-surface-variant mt-1">
-                  {op.tuitionUid} · {op.tutorVisibleLocality}
-                  {op.branchCity ? `, ${op.branchCity}` : ""}
-                  {op.postingType === "SCHOOL" && op.institutionName ? ` · ${op.institutionName}` : ""}
-                </p>
-              </div>
-              <span className="font-label-md text-label-md text-primary-container shrink-0">View Details</span>
-            </Link>
-          ))}
+                <span className="font-label-md text-label-md text-primary-container shrink-0">View Details</span>
+              </Link>
+            );
+          })}
         </div>
       )}
 

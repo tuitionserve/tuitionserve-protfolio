@@ -4,7 +4,7 @@ import { requireRole } from "@/server/auth/guards";
 import { validateWardLocationScope } from "@/server/domain/branch-routing";
 import { tuitionRequestSchema } from "@/server/domain/parent-request-schema";
 import { createTuitionRequestFromParsedData, type ActionResult } from "@/server/actions/parent-request";
-import { fieldErrorsFrom } from "@/server/actions/action-utils";
+import { fieldErrorsFrom, parsePostingScheduleAndFee } from "@/server/actions/action-utils";
 
 export type { ActionResult };
 
@@ -16,10 +16,11 @@ export type { ActionResult };
 export async function submitTuitionRequestAsAdmin(formData: FormData): Promise<ActionResult> {
   const session = await requireRole(["SUPER_ADMIN", "BRANCH_ADMIN"]);
 
-  let slots: unknown;
+  const common = parsePostingScheduleAndFee(formData);
+  if (!common.ok) return common;
+
   let students: unknown;
   try {
-    slots = JSON.parse(String(formData.get("slotsJson") ?? "[]"));
     students = JSON.parse(String(formData.get("studentsJson") ?? "[]"));
   } catch {
     return { ok: false, error: "Invalid form data." };
@@ -34,7 +35,10 @@ export async function submitTuitionRequestAsAdmin(formData: FormData): Promise<A
     locationId: formData.get("locationId"),
     tutorVisibleLocality: formData.get("tutorVisibleLocality"),
     exactAddress: formData.get("exactAddress"),
-    slots,
+    monthlyFeeNpr: common.monthlyFeeNpr,
+    feeNegotiable: common.feeNegotiable,
+    scheduleText: common.scheduleText,
+    slots: common.slots,
     notes: formData.get("notes") || null,
   });
 

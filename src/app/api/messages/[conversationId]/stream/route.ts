@@ -4,6 +4,7 @@ import { getCurrentSession } from "@/server/auth/session";
 import { loadConversationForParticipant } from "@/server/actions/messaging";
 import { messagesCollection } from "@/server/domain/collections";
 import { toMessageView } from "@/server/domain/messaging-views";
+import { createManagedSseResponse } from "@/server/domain/sse";
 import { parseSafeTimestampMillis } from "@/server/domain/timestamp";
 
 export const dynamic = "force-dynamic";
@@ -42,58 +43,24 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     }
     sinceMillis = parsedSince;
   }
-  const encoder = new TextEncoder();
-
   const query = messagesCollection()
     .where("conversationId", "==", conversationId)
     .where("sentAt", ">", Timestamp.fromMillis(sinceMillis))
     .orderBy("sentAt", "asc");
 
-  const stream = new ReadableStream({
-    start(controller) {
-      let closed = false;
-      const heartbeat = setInterval(() => {
-        if (closed) return;
-        try {
-          controller.enqueue(encoder.encode(": ping\n\n"));
-        } catch {
-          // Stream already closed.
+  return createManagedSseResponse(request.signal, ({ send, isClosed }) =>
+    query.onSnapshot(
+      (snapshot) => {
+        if (isClosed()) return;
+        for (const change of snapshot.docChanges()) {
+          if (change.type !== "added") continue;
+          const view = toMessageView(change.doc.data());
+          send(`data: ${JSON.stringify(view)}\n\n`);
         }
-      }, 25_000);
-
-      const unsubscribe = query.onSnapshot(
-        (snapshot) => {
-          if (closed) return;
-          for (const change of snapshot.docChanges()) {
-            if (change.type !== "added") continue;
-            const view = toMessageView(change.doc.data());
-            controller.enqueue(encoder.encode(`data: ${JSON.stringify(view)}\n\n`));
-          }
-        },
-        () => {
-          if (closed) return;
-          controller.enqueue(encoder.encode(`event: error\ndata: {}\n\n`));
-        },
-      );
-
-      request.signal.addEventListener("abort", () => {
-        closed = true;
-        clearInterval(heartbeat);
-        unsubscribe();
-        try {
-          controller.close();
-        } catch {
-          // Already closed.
-        }
-      });
-    },
-  });
-
-  return new Response(stream, {
-    headers: {
-      "Content-Type": "text/event-stream",
-      "Cache-Control": "no-cache, no-transform",
-      Connection: "keep-alive",
-    },
-  });
+      },
+      () => {
+        send("event: error\ndata: {}\n\n");
+      },
+    ),
+  );
 }

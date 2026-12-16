@@ -28,6 +28,7 @@ const CORE_PAGES = [
   { label: "Courses", href: "/courses", description: "Academic levels, school boards, and core subjects covered" },
   { label: "About Us", href: "/about", description: "How Tuition Serve verifies tutors and matches requests" },
   { label: "Contact Us", href: "/contact", description: "Questions, support, and WhatsApp contact" },
+  { label: "Charges & Refund Policy", href: "/charges-refund", description: "Placement commission, demo classes, and 7-day refund terms" },
   { label: "Privacy Policy", href: "/privacy-policy", description: "Data privacy, Firebase security, and advertising cookies" },
   { label: "Terms of Service", href: "/terms-of-service", description: "Platform terms and usage rules" },
   { label: "XML Sitemap", href: "/sitemap.xml", description: "Machine-readable XML sitemap for search engines" },

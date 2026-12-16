@@ -8,6 +8,7 @@ import {
   type ConversationListItemView,
   type ConversationView,
 } from "@/server/domain/messaging-views";
+import { createManagedSseResponse } from "@/server/domain/sse";
 import type { Conversation } from "@/server/domain/types";
 
 export const dynamic = "force-dynamic";
@@ -55,67 +56,33 @@ export async function GET(request: NextRequest) {
 
   query = query.orderBy("lastMessageAt", "desc").limit(LIST_STREAM_LIMIT);
 
-  const encoder = new TextEncoder();
+  return createManagedSseResponse(request.signal, ({ send, isClosed }) => {
+    // The SSR page already loaded initialItems — skip the initial
+    // snapshot's "added" burst so opening/reconnecting the stream
+    // doesn't re-enrich all 50 conversations on every load.
+    let isInitialSnapshot = true;
 
-  const stream = new ReadableStream({
-    start(controller) {
-      let closed = false;
-      // The SSR page already loaded initialItems — skip the initial
-      // snapshot's "added" burst so opening/reconnecting the stream
-      // doesn't re-enrich all 50 conversations on every load.
-      let isInitialSnapshot = true;
-
-      const heartbeat = setInterval(() => {
-        if (closed) return;
-        try {
-          controller.enqueue(encoder.encode(": ping\n\n"));
-        } catch {
-          // Stream already closed.
+    return query.onSnapshot(
+      async (snapshot) => {
+        if (isClosed()) return;
+        if (isInitialSnapshot) {
+          isInitialSnapshot = false;
+          return;
         }
-      }, 25_000);
-
-      const unsubscribe = query.onSnapshot(
-        async (snapshot) => {
-          if (closed) return;
-          if (isInitialSnapshot) {
-            isInitialSnapshot = false;
-            return;
-          }
-          const changed = snapshot
-            .docChanges()
-            .filter((c) => c.type === "added" || c.type === "modified")
-            .map((c) => toConversationView(c.doc.data()));
-          if (changed.length === 0) return;
-          const enriched = await enrich(changed);
-          if (closed) return;
-          for (const item of enriched) {
-            controller.enqueue(encoder.encode(`data: ${JSON.stringify(item)}\n\n`));
-          }
-        },
-        () => {
-          if (closed) return;
-          controller.enqueue(encoder.encode(`event: error\ndata: {}\n\n`));
-        },
-      );
-
-      request.signal.addEventListener("abort", () => {
-        closed = true;
-        clearInterval(heartbeat);
-        unsubscribe();
-        try {
-          controller.close();
-        } catch {
-          // Already closed.
+        const changed = snapshot
+          .docChanges()
+          .filter((c) => c.type === "added" || c.type === "modified")
+          .map((c) => toConversationView(c.doc.data()));
+        if (changed.length === 0) return;
+        const enriched = await enrich(changed);
+        if (isClosed()) return;
+        for (const item of enriched) {
+          send(`data: ${JSON.stringify(item)}\n\n`);
         }
-      });
-    },
-  });
-
-  return new Response(stream, {
-    headers: {
-      "Content-Type": "text/event-stream",
-      "Cache-Control": "no-cache, no-transform",
-      Connection: "keep-alive",
-    },
+      },
+      () => {
+        send("event: error\ndata: {}\n\n");
+      },
+    );
   });
 }

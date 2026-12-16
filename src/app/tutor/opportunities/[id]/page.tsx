@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import { requireActiveTutor } from "@/server/auth/guards";
 import { getOpportunityForTutor } from "@/server/queries/opportunities";
-import { catalogLabel, DAYS_OF_WEEK, GRADES, SUBJECTS } from "@/lib/catalog";
+import { catalogLabel, GRADES, SUBJECTS } from "@/lib/catalog";
+import { formatMonthlySalaryDisplay, formatVacancySchedule } from "@/lib/rates";
 import { ApplyButton } from "@/components/tutor/opportunities/ApplyButton";
 import { tutorApplicationsCollection } from "@/server/domain/collections";
 import { BackButton } from "@/components/shared/BackButton";
@@ -79,10 +80,19 @@ export default async function TutorOpportunityDetailPage({
         )}
         <Row label="Tutor preference" value={GENDER_PREFERENCE_LABEL[opportunity.tutorGenderPreference] ?? ""} />
         <Row
-          label="Availability"
-          value={opportunity.availability
-            .map((s) => `${catalogLabel(DAYS_OF_WEEK, s.dayOfWeek)} ${s.startTime}-${s.endTime}`)
-            .join("; ")}
+          label="Salary / Fees"
+          value={formatMonthlySalaryDisplay({
+            monthlyFeeNpr: opportunity.monthlyFeeNpr,
+            feeNegotiable: opportunity.feeNegotiable,
+            postingType: opportunity.postingType,
+            gradeId: opportunity.gradeId,
+            gradeIds: opportunity.gradeIds,
+            subjectIds: opportunity.subjectIds,
+          })}
+        />
+        <Row
+          label="Availability / Schedule"
+          value={formatVacancySchedule(opportunity.scheduleText, opportunity.availability)}
         />
         <Row label="Requirements" value={opportunity.notes ?? ""} />
       </div>

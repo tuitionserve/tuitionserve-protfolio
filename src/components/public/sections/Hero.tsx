@@ -5,13 +5,10 @@ import { FadeIn } from "@/components/ui/FadeIn";
 
 export function Hero() {
   return (
-    <section className="w-full px-margin-mobile md:px-margin-desktop py-xxl max-w-max-width mx-auto">
+    <section className="w-full px-margin-mobile md:px-margin-desktop py-xxl max-w-max-width mx-auto overflow-x-clip">
       <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
         <FadeIn className="md:col-span-6 flex flex-col gap-lg z-10" direction="left" mode="mount">
-          <h1 className="hidden md:block font-display-lg text-display-lg text-on-surface">
-            Find the Right Tutor for Your Learning Journey
-          </h1>
-          <h1 className="block md:hidden font-headline-lg-mobile text-headline-lg-mobile text-on-surface">
+          <h1 className="font-headline-lg-mobile md:font-display-lg text-headline-lg-mobile md:text-display-lg text-on-surface">
             Find the Right Tutor for Your Learning Journey
           </h1>
           <p className="font-body-lg text-body-lg text-on-surface-variant max-w-[32rem]">
@@ -35,7 +32,7 @@ export function Hero() {
           </div>
         </FadeIn>
         <FadeIn className="md:col-span-6 relative" direction="right" delay={0.15} mode="mount">
-          <div className="absolute inset-0 bg-primary-container/10 rounded-full blur-3xl -z-10 transform scale-90 translate-x-10 translate-y-10" />
+          <div className="absolute inset-0 bg-primary-container/10 rounded-full blur-3xl -z-10 transform scale-90 translate-x-4 md:translate-x-10 translate-y-6 md:translate-y-10" />
           <Image
             alt="A teacher and student engaged in a home tuition session"
             className="w-full h-auto object-cover rounded-xl shadow-md border border-surface-variant"

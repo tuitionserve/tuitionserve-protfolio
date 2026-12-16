@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "Charges & Refund Policy",
   description:
     "Tuition Serve's service charges, placement commissions, prepayment requirements, refund conditions, cancellation rules, and teacher responsibilities.",
-  alternates: { canonical: "/charges-and-refunds" },
+  alternates: { canonical: "/charges-refund" },
 };
 
 const EFFECTIVE_DATE = "December 16, 2026";
@@ -184,6 +184,14 @@ export default function ChargesAndRefundsPage() {
         If Tuition Serve cancels a confirmed placement due to an issue
         attributable to us and cannot provide a suitable replacement, the
         Tutor will receive a full refund.
+      </p>
+      <h3>4.6 Refund Requests Within 7 Days of Joining</h3>
+      <p>
+        If a confirmed placement does not work out after starting, a Tutor may
+        request a review and refund within <strong>seven (7) days</strong> of
+        joining the tuition. Eligibility is assessed under Sections 4 and 5
+        based on whether cancellation resulted from Parent requirements,
+        compatibility issues reported promptly, or Tutor-side cancellation.
       </p>
 
       <h2>5. Cancellation by Tutors and NPR 300 Deduction</h2>
@@ -631,7 +639,7 @@ export default function ChargesAndRefundsPage() {
         <li>Email: tuitionserve@gmail.com</li>
         <li>
           Website:{" "}
-          <a href="https://tuitionserve.com">tuitionserve.com</a>
+          <a href="https://www.tuitionserve.com">www.tuitionserve.com</a>
         </li>
       </ul>
       <p>

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { GRADES, DAYS_OF_WEEK } from "@/lib/catalog";
+import { formatNpr, getMinimumMonthlyFeeNpr } from "@/lib/rates";
 import type { AvailabilitySlot } from "./types";
 
 const GRADE_IDS = GRADES.map((g) => g.id) as [string, ...string[]];
@@ -9,7 +10,7 @@ const DAY_IDS = DAYS_OF_WEEK.map((d) => d.id) as [
 ];
 const TIME_PATTERN = /^([01]\d|2[0-3]):([0-5]\d)$/;
 
-const slotSchema = z
+export const slotSchema = z
   .object({
     dayOfWeek: z.enum(DAY_IDS),
     startTime: z.string().regex(TIME_PATTERN, "Invalid start time."),
@@ -19,6 +20,60 @@ const slotSchema = z
     message: "End time must be after start time.",
     path: ["endTime"],
   });
+
+export function validateScheduleTextOrSlots(
+  val: { scheduleText?: string | null; slots: unknown[] },
+  ctx: z.RefinementCtx,
+): void {
+  const trimmed = val.scheduleText?.trim() ?? "";
+  if (trimmed.length > 0 && trimmed.length < 3) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ["scheduleText"],
+      message: "Enter your preferred schedule (at least 3 characters).",
+    });
+    return;
+  }
+  if (!trimmed && val.slots.length === 0) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ["scheduleText"],
+      message: "Enter your preferred schedule.",
+    });
+  }
+}
+
+export function validateSalaryFee(
+  val: { monthlyFeeNpr?: number | null; feeNegotiable?: boolean },
+  minRate: number | null,
+  ctx: z.RefinementCtx,
+): void {
+  if (minRate !== null) {
+    if (val.monthlyFeeNpr === null || val.monthlyFeeNpr === undefined) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["monthlyFeeNpr"],
+        message: `Minimum rate for the selected class is ${formatNpr(minRate)}/month.`,
+      });
+    } else if (val.monthlyFeeNpr < minRate) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["monthlyFeeNpr"],
+        message: `Salary/fee must be at least ${formatNpr(minRate)}/month for the selected class.`,
+      });
+    }
+    return;
+  }
+
+  const hasFee = typeof val.monthlyFeeNpr === "number" && val.monthlyFeeNpr > 0;
+  if (!hasFee && !val.feeNegotiable) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ["monthlyFeeNpr"],
+      message: "Enter a monthly salary/fee or check Negotiable.",
+    });
+  }
+}
 
 /**
  * One child's tuition need within a request. A family with more than
@@ -65,10 +120,22 @@ export const tuitionRequestSchema = z.object({
   tutorVisibleLocality: z.string().trim().min(2, "Enter the area/locality.").max(120),
   exactAddress: z.string().trim().min(5, "Enter the exact address.").max(300),
 
-  // Availability
-  slots: z.array(slotSchema).min(1, "Add at least one availability slot."),
+  // Salary / Fees & Schedule
+  monthlyFeeNpr: z
+    .number()
+    .int("Enter a whole NPR amount.")
+    .positive("Enter a valid monthly salary/fee.")
+    .max(1_000_000, "Amount is too large.")
+    .nullable()
+    .optional(),
+  feeNegotiable: z.boolean().optional(),
+  scheduleText: z.string().trim().max(300, "Keep the schedule under 300 characters.").nullable().optional(),
+  slots: z.array(slotSchema).optional().default([]),
 
   notes: z.string().trim().max(1000).nullable(),
+}).superRefine((val, ctx) => {
+  validateScheduleTextOrSlots(val, ctx);
+  validateSalaryFee(val, getMinimumMonthlyFeeNpr(val.students), ctx);
 });
 
 export type TuitionRequestInput = z.infer<typeof tuitionRequestSchema>;

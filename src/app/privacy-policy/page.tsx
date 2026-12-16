@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { StaticPageLayout } from "@/components/public/StaticPageLayout";
 
 export const metadata: Metadata = {
@@ -7,7 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy-policy" },
 };
 
-const EFFECTIVE_DATE = "November 28, 2026";
+const EFFECTIVE_DATE = "December 16, 2026";
 
 // Drafted to reflect this app's actual data flows (see docs/05 Domain
 // Model and docs/06 TRD): what's collected, who can see the exact
@@ -83,7 +84,9 @@ export default function PrivacyPolicyPage() {
         >
           aboutads.info
         </a>
-        . Authenticated Tutor and Admin portals do not display third-party ads.
+        . We also use Vercel Web Analytics to measure aggregate page traffic without storing
+        personal advertising profiles. Authenticated Tutor and Admin portals do not display
+        third-party ads.
       </p>
 
       <h2>3. How We Use Information</h2>
@@ -138,10 +141,15 @@ export default function PrivacyPolicyPage() {
 
       <h2>5. Payments</h2>
       <p>
-        Tuition Serve does not process, hold, transmit, or guarantee any payment. Any fee for
-        tutoring services is agreed upon and exchanged directly between the Parent and the Tutor,
-        entirely outside the Service. We do not collect or store payment card, banking, or
-        similar financial information.
+        Tuition Serve does not provide online payment checkout or store payment card numbers on
+        the website. Monthly tuition fees are arranged and settled directly between the Parent
+        and the Tutor outside the platform. Where Tutors pay a one-time offline placement
+        commission (or submit a refund request within seven days of joining) under our{" "}
+        <Link href="/charges-refund" className="text-primary-container font-medium underline">
+          Charges &amp; Refund Policy
+        </Link>
+        , we retain only the payment verification details (such as transaction IDs or payment
+        receipts) necessary to confirm placement or review refund requests.
       </p>
 
       <h2>6. Data Retention</h2>
