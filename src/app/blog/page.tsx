@@ -56,8 +56,6 @@ export default async function PublicBlogIndexPage({
   });
 
   const isFirstUnfilteredPage = !selectedCategory && cursorStack.length === 0;
-  const featuredPost = isFirstUnfilteredPage && page.items.length > 0 ? page.items[0]! : null;
-  const gridPosts = featuredPost ? page.items.slice(1) : page.items;
 
   return (
     <>
@@ -135,108 +133,78 @@ export default async function PublicBlogIndexPage({
               )}
             </div>
           ) : (
-            <>
-              {featuredPost && (
-                <Link
-                  href={`/blog/${featuredPost.slug}`}
-                  className="group bg-surface-container-lowest border border-surface-variant rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 hover:border-primary-container hover:shadow-md transition-all"
-                >
-                  <div className="lg:col-span-6 bg-surface-container min-h-[15rem] lg:min-h-[21rem] flex items-center justify-center overflow-hidden">
-                    {featuredPost.coverImageUrl ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={featuredPost.coverImageUrl}
-                        alt={featuredPost.title}
-                        className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
-                      />
-                    ) : (
-                      <div className="w-full h-full bg-gradient-to-br from-primary-container/20 via-secondary-container/20 to-tertiary-container/20 flex items-center justify-center p-8">
-                        <MaterialIcon name="article" className="text-6xl text-primary/60" />
+            <div className="flex flex-col gap-5">
+              {page.items.map((post, index) => {
+                const isLatestPost = isFirstUnfilteredPage && index === 0;
+                const coverImageUrl = post.coverImageUrl?.trim() || null;
+
+                return (
+                  <Link
+                    key={post.id}
+                    href={`/blog/${post.slug}`}
+                    className={`group bg-surface-container-lowest border border-surface-variant rounded-2xl overflow-hidden hover:border-primary-container hover:shadow-md transition-all ${
+                      coverImageUrl ? "grid grid-cols-1 md:grid-cols-12" : "block"
+                    }`}
+                  >
+                    {coverImageUrl && (
+                      <div className="md:col-span-5 lg:col-span-4 bg-surface-container aspect-[16/10] md:aspect-auto md:min-h-[14rem] md:max-h-[19rem] overflow-hidden">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={coverImageUrl}
+                          alt={post.title}
+                          className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                        />
                       </div>
                     )}
-                  </div>
-                  <div className="lg:col-span-6 p-xl flex flex-col justify-between gap-4">
-                    <div className="flex flex-col gap-3">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-label-md text-[11px] bg-primary-container/15 text-primary px-2.5 py-0.5 rounded-full">
-                          Featured
-                        </span>
-                        <span className="font-label-md text-[11px] bg-surface-container text-on-surface-variant px-2.5 py-0.5 rounded-full">
-                          {featuredPost.category}
-                        </span>
-                      </div>
-                      <h2 className="font-headline-lg text-headline-lg text-on-surface group-hover:text-primary transition-colors">
-                        {featuredPost.title}
-                      </h2>
-                      <p className="font-body-md text-body-md text-on-surface-variant line-clamp-3">
-                        {featuredPost.excerpt}
-                      </p>
-                    </div>
-                    <div className="flex items-center justify-between gap-3 pt-4 border-t border-surface-variant">
-                      <div className="font-body-sm text-body-sm text-on-surface-variant">
-                        <span className="font-medium text-on-surface">{featuredPost.authorName}</span>
-                        {featuredPost.publishedAtIso && ` · ${formatDate(featuredPost.publishedAtIso)}`}
-                        {` · ${featuredPost.readTimeMinutes} min read`}
-                      </div>
-                      <span className="font-label-md text-label-md text-primary-container inline-flex items-center gap-1 shrink-0">
-                        Read article
-                        <MaterialIcon name="arrow_forward" className="text-[16px]" />
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-              )}
 
-              {gridPosts.length > 0 && (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {gridPosts.map((post) => (
-                    <Link
-                      key={post.id}
-                      href={`/blog/${post.slug}`}
-                      className="group bg-surface-container-lowest border border-surface-variant rounded-2xl overflow-hidden flex flex-col hover:border-primary-container hover:shadow-md transition-all"
+                    <div
+                      className={`p-lg md:p-xl flex flex-col justify-between gap-4 ${
+                        coverImageUrl ? "md:col-span-7 lg:col-span-8" : ""
+                      }`}
                     >
-                      <div className="h-48 bg-surface-container overflow-hidden flex items-center justify-center">
-                        {post.coverImageUrl ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img
-                            src={post.coverImageUrl}
-                            alt={post.title}
-                            className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
-                          />
-                        ) : (
-                          <div className="w-full h-full bg-gradient-to-br from-primary-container/15 to-secondary-container/25 flex items-center justify-center">
-                            <MaterialIcon name="auto_stories" className="text-4xl text-primary/55" />
-                          </div>
-                        )}
-                      </div>
-                      <div className="p-lg flex-1 flex flex-col justify-between gap-4">
-                        <div className="flex flex-col gap-2">
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="font-label-md text-[11px] bg-surface-container text-on-surface-variant px-2.5 py-0.5 rounded-full">
-                              {post.category}
+                      <div className="flex flex-col gap-2.5">
+                        <div className="flex flex-wrap items-center gap-2">
+                          {isLatestPost && (
+                            <span className="font-label-md text-[11px] bg-primary-container/15 text-primary px-2.5 py-0.5 rounded-full">
+                              Latest
                             </span>
-                            <span className="font-body-sm text-xs text-on-surface-variant">
-                              {post.readTimeMinutes} min read
-                            </span>
-                          </div>
-                          <h3 className="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors line-clamp-2">
-                            {post.title}
-                          </h3>
-                          <p className="font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
-                            {post.excerpt}
-                          </p>
+                          )}
+                          <span className="font-label-md text-[11px] bg-surface-container text-on-surface-variant px-2.5 py-0.5 rounded-full">
+                            {post.category}
+                          </span>
+                          <span className="font-body-sm text-xs text-on-surface-variant">
+                            {post.readTimeMinutes} min read
+                          </span>
                         </div>
+                        <h2
+                          className={`${
+                            isLatestPost
+                              ? "font-headline-md md:font-headline-lg text-headline-md md:text-headline-lg"
+                              : "font-headline-sm text-headline-sm"
+                          } text-on-surface group-hover:text-primary transition-colors`}
+                        >
+                          {post.title}
+                        </h2>
+                        <p className="font-body-md text-body-md text-on-surface-variant line-clamp-3 max-w-3xl">
+                          {post.excerpt}
+                        </p>
+                      </div>
 
-                        <div className="pt-3 border-t border-surface-variant flex items-center justify-between gap-2 text-xs text-on-surface-variant">
-                          <span>{post.authorName}</span>
-                          <span>{formatDate(post.publishedAtIso)}</span>
+                      <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-surface-variant">
+                        <div className="font-body-sm text-body-sm text-on-surface-variant">
+                          <span className="font-medium text-on-surface">{post.authorName}</span>
+                          {post.publishedAtIso && ` · ${formatDate(post.publishedAtIso)}`}
                         </div>
+                        <span className="font-label-md text-label-md text-primary-container inline-flex items-center gap-1 shrink-0">
+                          Read article
+                          <MaterialIcon name="arrow_forward" className="text-[16px]" />
+                        </span>
                       </div>
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
           )}
 
           <PaginationBar
