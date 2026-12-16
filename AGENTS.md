@@ -42,3 +42,11 @@ Before reporting any change complete, apply `/verification-before-completion` an
 - `pnpm validate-locations` (whenever `data/` or location scripts change)
 
 Report exact commands run and actual observed results; never claim a check passed without running it after the final edit.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

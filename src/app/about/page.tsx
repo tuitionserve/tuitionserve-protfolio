@@ -17,50 +17,61 @@ export default function AboutPage() {
       subtitle="Admin-reviewed home tuition and school teacher placement across Nepal"
     >
       <p>
-        Tuition Serve (powered by Next Aspire) is an education coordination service that connects
-        parents, students, and schools across Nepal with vetted, qualified teachers. Instead of
-        operating an unmoderated open directory where anyone can cold-call families, every tuition
-        requirement and every tutor profile is reviewed personally by our coordination team.
+        Tuition Serve is a Nepal-focused education coordination platform built to connect
+        families, students, and partner schools with qualified, credential-verified home
+        tutors and subject teachers. Finding trustworthy one-on-one academic support is often
+        left to informal word of mouth or unmoderated classified listings, which creates safety,
+        privacy, and quality risks for both households and educators. Tuition Serve solves that
+        by keeping trained coordinators in the loop at every stage.
       </p>
       <p>
-        From Kathmandu Valley (Kathmandu, Lalitpur, and Bhaktapur) to Pokhara, Janakpur,
-        Biratnagar, Bharatpur, Butwal, and regional municipalities nationwide, our branch-based
-        coordination model ensures local understanding of school curricula, neighborhood travel
-        distances, and fair monthly fee expectations.
+        From Kathmandu Valley (Kathmandu, Lalitpur, and Bhaktapur) to Pokhara, Biratnagar,
+        Janakpur, Bharatpur, Butwal, Dharan, Hetauda, and municipalities across all seven
+        provinces of Nepal, our branch-based network helps match students with educators who
+        understand local school expectations, exam timelines, and daily commute feasibility.
       </p>
 
-      <h2>How Our Matching Process Works</h2>
+      <h2>Why Admin-Reviewed Matching Matters</h2>
+      <p>
+        Unlike open directories where anyone can message parents directly or list unverified
+        credentials, Tuition Serve follows a structured vetting workflow before an introduction
+        ever happens:
+      </p>
       <ul>
         <li>
-          <strong>1. Parent or school submission:</strong> Families submit their child&rsquo;s
-          grade, subjects, school board, preferred study schedule, and locality through our{" "}
+          <strong>1. Requirement submission:</strong> Parents submit their student&rsquo;s class,
+          subjects, curriculum board, preferred schedule, salary budget, and location through{" "}
           <Link href="/request-tutor" className="text-primary-container font-medium underline">
             Request a Tutor
           </Link>{" "}
-          form without needing an account. Partner schools can also request staffing via{" "}
+          with no account needed. Schools seeking faculty can submit staffing needs through{" "}
           <Link href="/for-schools" className="text-primary-container font-medium underline">
             For Schools
           </Link>
           .
         </li>
         <li>
-          <strong>2. Request verification &amp; privacy protection:</strong> Our coordination team
-          confirms the request before publishing it to{" "}
+          <strong>2. Screening &amp; strict home-address privacy:</strong> Our coordination team
+          confirms details with the parent before publishing the anonymized requirement on{" "}
           <Link href="/vacancies" className="text-primary-container font-medium underline">
             Open Vacancies
           </Link>
-          . Exact home addresses and family phone numbers are kept strictly private and are only
-          shared with the single verified tutor selected for the assignment.
+          . Exact street addresses, apartment numbers, and family phone numbers are never shown
+          publicly or to browsing tutors — only the general locality/area is displayed until a
+          single tutor is officially selected.
         </li>
         <li>
-          <strong>3. Credential-checked tutors:</strong> Every tutor registers with academic
-          qualifications, subject expertise, expected monthly fee, and an up-to-date CV. Admin
-          reviewers verify documents before allowing applications.
+          <strong>3. Verified tutor profiles &amp; CVs:</strong> Educators create complete profiles
+          documenting academic degrees, teaching experience, preferred municipalities/wards, and
+          an uploaded CV. Our review team checks every tutor profile before enabling vacancy
+          applications, and changes to core verified details require admin review.
         </li>
         <li>
-          <strong>4. Demo classes &amp; transparent placement terms:</strong> Families and tutors
-          can evaluate fit during the demo period, and tutors are protected by clear placement and
-          7-day post-joining refund rules detailed in our{" "}
+          <strong>4. Matched selection, demo classes &amp; 7-day protection:</strong> Coordinators
+          shortlist and assign the strongest candidate for each family or school. Families can
+          confirm compatibility during initial demo sessions, and tutors receive transparent
+          placement terms including refund eligibility within seven (7) days of joining as
+          explained in our{" "}
           <Link href="/charges-refund" className="text-primary-container font-medium underline">
             Charges &amp; Refund Policy
           </Link>
@@ -68,38 +79,66 @@ export default function AboutPage() {
         </li>
       </ul>
 
-      <h2>Curricula, Subjects &amp; Rate Transparency</h2>
+      <h2>Curricula, Subjects &amp; Grade Levels Supported</h2>
       <p>
-        We support one-on-one home tuition from Pre-Primary (PG, Nursery, LKG, UKG) through
-        Grade 10 (SEE), +2 (Science, Management, and Humanities), and Bachelor-level coursework
-        across NEB, CBSE, IB, and Cambridge International (IGCSE / O-Level / AS &amp; A-Level)
-        syllabi. Families and tutors can review benchmark monthly rates anytime on our{" "}
+        We coordinate instruction across core school foundations, national board exams, and
+        international programs:
+      </p>
+      <ul>
+        <li>
+          <strong>Pre-Primary &amp; Primary (PG, Nursery, LKG, UKG, Grades 1–5):</strong>{" "}
+          Early literacy, numeracy, handwriting, reading confidence, and structured homework
+          routines.
+        </li>
+        <li>
+          <strong>Lower Secondary &amp; SEE Preparation (Grades 6–10):</strong> Targeted support
+          in Mathematics, Optional Mathematics, Science, English, Nepali, Computer Science, and
+          Accountancy, including board-exam pacing and past-paper revision.
+        </li>
+        <li>
+          <strong>Plus Two (+2) &amp; Undergraduate:</strong> Subject-specialist coaching in
+          Grade 11 and 12 Science (Physics, Chemistry, Biology, Mathematics), Management
+          (Accountancy, Economics, Business Studies), Humanities, and Bachelor-level coursework.
+        </li>
+        <li>
+          <strong>National &amp; International Boards:</strong> Tailored academic guidance across
+          NEB, CBSE, IB, and Cambridge International (IGCSE / O-Level / AS &amp; A-Level)
+          syllabi, plus academic study guides published in our{" "}
+          <Link href="/blog" className="text-primary-container font-medium underline">
+            Blog &amp; Learning Guides
+          </Link>
+          .
+        </li>
+      </ul>
+
+      <h2>Fair Rates &amp; Respect for Educators</h2>
+      <p>
+        Quality home tuition depends on fair, transparent expectations for both families and
+        teachers. Published benchmark fee ranges are openly visible on our{" "}
         <Link href="/rates" className="text-primary-container font-medium underline">
           Home Tuition Rate List
-        </Link>{" "}
-        or explore study strategies in our{" "}
-        <Link href="/blog" className="text-primary-container font-medium underline">
-          Blog &amp; Learning Guides
         </Link>
-        .
+        , while monthly tuition fees are settled directly between Parents and Tutors without
+        unexpected platform markups. Verified teachers manage applications, receive coordinator
+        updates, and communicate directly with our admin team inside their tutor portal.
       </p>
 
-      <h2>Get in Touch</h2>
+      <h2>Contact &amp; Support</h2>
       <p>
-        Have questions about finding a home tutor, joining as a verified educator, or partnering
-        with your school? Reach our team anytime via our{" "}
+        Have questions about requesting a tutor, registering as an educator, partnering with
+        your school, or reviewing an ongoing placement? Reach our coordination team via our{" "}
         <Link href="/contact" className="text-primary-container font-medium underline">
           Contact page
         </Link>
-        , by email at{" "}
+        , email us at{" "}
         <a href="mailto:tuitionserve@gmail.com" className="text-primary-container font-medium underline">
           tuitionserve@gmail.com
         </a>
-        , or on WhatsApp / phone at{" "}
+        , or call / message us on WhatsApp at{" "}
         <a href="tel:+9779765269150" className="text-primary-container font-medium underline">
           +977 976-526-9150
-        </a>
-        .
+        </a>{" "}
+        (Sunday to Friday, 9:00 AM – 6:00 PM NPT).
       </p>
     </StaticPageLayout>
   );

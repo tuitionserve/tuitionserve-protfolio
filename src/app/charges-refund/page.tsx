@@ -643,9 +643,7 @@ export default function ChargesAndRefundsPage() {
         </li>
       </ul>
       <p>
-        <strong>Tuition Serve – We Serve Best</strong>
-        <br />
-        Powered by Next Aspire
+        <strong>Tuition Serve &mdash; We Provide Best &middot; We Serve Best</strong>
       </p>
     </StaticPageLayout>
   );
