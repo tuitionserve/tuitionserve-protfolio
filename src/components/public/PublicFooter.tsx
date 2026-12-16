@@ -60,6 +60,7 @@ export function PublicFooter() {
           <Link href="/privacy-policy" className={linkClass}>Privacy Policy</Link>
           <Link href="/terms-of-service" className={linkClass}>Terms of Service</Link>
           <Link href="/rates" className={linkClass}>Rates</Link>
+          <Link href="/charges-refund" className={linkClass}>Charges and Refund</Link>
         </div>
       </div>
     </footer>
