@@ -52,7 +52,6 @@ const FOOTER_COLUMNS = [
       { label: "Charges & Refund Policy", href: "/charges-refund" },
       { label: "Privacy Policy", href: "/privacy-policy" },
       { label: "Terms of Service", href: "/terms-of-service" },
-      { label: "HTML Sitemap", href: "/sitemap" },
     ],
   },
 ] as const;
