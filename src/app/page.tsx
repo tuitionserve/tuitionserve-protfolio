@@ -13,10 +13,15 @@ import { Testimonials } from "@/components/public/sections/Testimonials";
 import { Faq } from "@/components/public/sections/Faq";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { getAdSenseClientId } from "@/lib/ads";
 import { faqJsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
+
+const adsenseClientId = getAdSenseClientId();
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
+  // Ownership verification meta tag only — no ads or adsbygoogle.js load on `/`.
+  other: adsenseClientId ? { "google-adsense-account": adsenseClientId } : undefined,
 };
 
 const HOME_FAQS = [

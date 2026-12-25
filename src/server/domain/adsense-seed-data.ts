@@ -233,6 +233,192 @@ When assigned to a new student, spend the first two classes calmly diagnosing cu
 
 Ready to start teaching? Create your tutor account on the [Registration page](/register) and complete onboarding for admin verification.`,
   },
+  {
+    docId: "seed-adsense-blog-07",
+    title: "BLE Grade 8 Exam Guide: Building Maths and Science Habits Before SEE",
+    category: "Exam Prep",
+    tags: ["ble", "grade-8", "mathematics", "science", "nepal"],
+    excerpt:
+      "Why Class 8 Basic Level Examination concepts decide Grade 9 and 10 confidence, and how parents can structure practical weekly revision at home.",
+    daysAgo: 2,
+    content: `Grade 8 is the quiet turning point in school mathematics and science across Nepal. Students who scrape through the Basic Level Examination (BLE) by memorizing model answers almost always struggle when Grade 9 introduces quadratic proofs, physics equations of motion, and chemical balancing.
+
+## Why Class 8 Concepts Carry Into Class 9 and 10
+
+About 70 percent of early Grade 9 Compulsory Mathematics and Science builds straight on Grade 8 chapters:
+
+- **Algebraic expressions and linear equations:** Factorizing cleanly, transposing terms across an equals sign, and reading word problems accurately without guessing formulas.
+- **Euclidean geometry foundations:** Writing proper given/to-prove/statement/reason columns on parallel lines and triangles instead of eyeballing diagrams.
+- **Matter, density, and energy transfer:** Relating SI units, calculating velocity or work, and drawing accurate ray and circuit sketches.
+
+When these skills feel mechanical in Grade 8, students enter SEE preparation calmly instead of needing rescue tuition a year later.
+
+## A Weekly Grade 8 Home Routine (Four Days Is Enough)
+
+Most Class 8 learners do not need seven-day coaching. Four focused 75-minute sessions per week alongside regular school homework cover the entire year cleanly:
+
+1. **Sunday & Tuesday (Mathematics):** Spend 20 minutes checking school exercise errors, then work through 8–10 mixed textbook problems with full step layout.
+2. **Wednesday (Science):** Draw and label one chapter diagram from memory and solve 5 numerical or equation-balancing questions without looking at the solution guide.
+3. **Thursday (English & Nepali Composition):** Write one structured paragraph, letter, or comprehension passage with explicit teacher feedback on tense consistency and vocabulary.
+
+## Keeping Budget and Expectations Clear
+
+Standard Grade 8 home tuition in Kathmandu Valley typically ranges between **Rs. 8,000 and Rs. 9,000 per month** depending on subject count and weekly frequency. Reviewing the [Home Tuition Rate List](/rates) upfront keeps parent and tutor expectations clear from day one.
+
+Need reliable one-on-one BLE coaching in your neighborhood? Submit your preferred schedule on [Request a Tutor](/request-tutor) or review [Courses & Curricula](/courses).`,
+  },
+  {
+    docId: "seed-adsense-blog-08",
+    title: "What Home Tuition Costs in Nepal: Understanding Rates Across Grades and Boards",
+    category: "Parent Guide",
+    tags: ["tuition-fees", "rates", "nepal", "kathmandu", "parents"],
+    excerpt:
+      "A clear breakdown of typical monthly home tuition salaries in Nepal by grade level, international curriculum depth, teacher experience, and seasonal timing.",
+    daysAgo: 4,
+    content: `Parents often hesitate before requesting a home tutor because informal tuition quotes vary wildly from one street to the next. Setting a realistic monthly salary early attracts stronger teachers quickly and avoids awkward renegotiations mid-term.
+
+## Baseline Monthly Brackets by Grade Level
+
+In Kathmandu Valley and major municipal cities, full-academic-year home tuition budgets generally scale with syllabus complexity and travel commitment:
+
+- **Pre-Primary & Grades 1–5:** **Rs. 5,000–6,000/month** for patient foundation guidance, handwriting, reading fluency, and daily school homework support.
+- **Grade 6 to Grade 9:** Starts around **Rs. 6,000/month** in Grade 6 and rises roughly Rs. 1,000 per grade level up to **Rs. 9,000–10,000/month** in Grade 9 as Optional Mathematics and quantitative science intensify.
+- **Grade 10 (SEE):** Starts around **Rs. 10,000/month** when hired for the full academic year, **Rs. 12,000 onwards** for urgent post-Kartik board preparation, and up to **Rs. 15,000/month** for veteran SEE specialists.
+- **Grade 11 & 12 (+2):** Ranges from **Rs. 12,000–15,000/month** for a single core paper (such as Physics, Accountancy, or Mathematics) up to **Rs. 20,000+/month** when covering full multi-subject Science or Management loads.
+
+## What Pushes Rates Higher (and Why)
+
+### 1. International School Curricula
+Boards such as **CBSE**, **Cambridge IGCSE / AS / A-Level**, and **IB (PYP, MYP, DP)** require past-paper rubric familiarity, extended coursework guidance, and English technical precision. Families typically budget **Rs. 2,000–5,000** above equivalent national-curriculum rates, or hourly rates for specialized A-Level/IB papers.
+
+### 2. Short Pre-Exam Timeframes
+Wait until Mangsir or Poush to hire for March/April exams, and the tutor must compress nine months of missed foundations into three months—requiring daily availability and intensive mock grading.
+
+### 3. Single-Gender or Niche Subject Constraints
+Specialized subject combinations (for example Grade 12 Chemistry + Organic Mechanisms plus Mathematics in remote wards) shrink the candidate pool, making fair compensation crucial.
+
+## Confirm Your Budget and Placement Protections
+
+You can check full tier tables on the [Tuition Serve Rate List](/rates), confirm transparent 7-day placement protections in our [Charges & Refund Policy](/charges-refund), and submit requirements anytime at [Find a Tutor](/request-tutor).`,
+  },
+  {
+    docId: "seed-adsense-blog-09",
+    title: "Helping Primary Students (Grades 1–5) Build Independent Homework Habits",
+    category: "Parent Guide",
+    tags: ["primary", "grade-1-to-5", "homework", "reading", "parents"],
+    excerpt:
+      "Simple 45-minute evening study routines for Grades 1 to 5 that strengthen reading, mental arithmetic, and neat writing without exhausting young children.",
+    daysAgo: 6,
+    content: `At Grades 1 to 5, the real goal of after-school tuition is not finishing an extra worksheet faster—it is helping a child focus independently, read accurately without skipping lines, and explain small maths steps out loud.
+
+## Why Overly Long Tuition Sessions Backfire for Young Kids
+
+Scheduling two full hours after an eight-hour school day leaves a seven- or nine-year-old restless and resistant to books. Research and classroom practice consistently favor **45 to 60 focused minutes** five days a week, scheduled after a snack and short rest rather than immediately off the school bus.
+
+## Three Anchors for Every Grade 1–5 Session
+
+### 1. Ten Minutes of Reading Aloud (English & Nepali)
+Ask the student to read one short paragraph aloud at a calm pace while pointing with a pencil only when needed. Pause to ask two real questions: *"What happened first?"* and *"Why did the character do that?"* Reading aloud improves spelling, sentence rhythm, and oral confidence simultaneously.
+
+### 2. Hands-On Number Sense Over Endless Copying
+Before rushing through three pages of sums, confirm core place-value, multiplication tables, and fraction pictures using everyday examples—coins, clock faces, or folded paper strips. Five carefully checked word problems teach more than thirty rushed rows of repetitive addition.
+
+### 3. Clean School-Bag Reset
+Use the final five minutes to check the next day's diary, verify every homework page is neat and dated, and pack sharpened pencils cleanly. Teaching children to own that small closing ritual builds pride and independence.
+
+## What Parents Should Observe During the First Two Weeks
+
+Watch whether your child looks calmer approaching difficult words and whether the tutor adapts explanations instead of raising their voice when a child forgets yesterday's table. Patience, warmth, and clear boundaries matter far more than strict lecturing in early schooling.
+
+Looking for an experienced primary home tutor near you? Review [Courses Supported](/courses) or share your family's schedule on [Request a Tutor](/request-tutor).`,
+  },
+  {
+    docId: "seed-adsense-blog-10",
+    title: "Cambridge IGCSE and A-Level Exam Technique: Avoiding Common Mark-Scheme Traps",
+    category: "Exam Prep",
+    tags: ["igcse", "a-level", "cambridge", "past-papers", "exam-tips"],
+    excerpt:
+      "Even top students lose easy marks on Cambridge papers by ignoring command words, rounding intermediate steps, or misreading practical error bars.",
+    daysAgo: 8,
+    content: `Strong conceptual understanding alone rarely secures an **A or A*** in **Cambridge International IGCSE, AS, or A-Level** exams. Each June and November sitting, thousands of prepared candidates drop one grade boundary strictly because their written answers miss examiner mark-scheme conventions.
+
+## 1. Treat Every Command Word Literally
+
+Cambridge syllabi assign exact scoring rules to each prompt verb:
+
+- **State / Name:** Give a short fact or value—writing a half-page explanation wastes precious exam minutes and earns zero extra points.
+- **Describe vs. Explain:** *Describe* asks *what happens* (trends from a graph or experiment); *Explain* requires *why* using underlying scientific or economic mechanisms. Answers that describe when asked to explain receive at most partial credit.
+- **Evaluate / Assess:** Always weigh both sides with concrete evidence from the stimulus data and finish with a justified final judgment.
+
+## 2. Protect Significant Figures and Units in Calculation Papers
+
+In Mathematics (9709), Physics (9702), and Chemistry (9701), premature rounding is one of the fastest ways to forfeit accuracy marks:
+
+1. Keep at least **two extra significant figures** during intermediate calculation steps and round only your final boxed value to the precision matching the least accurate input (usually 2 or 3 significant figures).
+2. Write clear units on every axis label, table column header (*quantity / unit*), and final answer line.
+3. For practical Paper 3 tables, record raw burette or micrometer readings to consistent decimal places matching instrument precision (for instance \`24.10 cm³\`, not \`24.1\`).
+
+## 3. Grade Your Own Timed Papers With Real Mark Schemes
+
+Solve one full paper strictly under exam conditions, then print the official examiner report alongside the mark scheme. Underline exact **underlined/bold key phrases** required for each mark point—this single habit trains concise precision faster than re-reading textbooks.
+
+If you need specialized guidance on Cambridge IGCSE, AS, or A-Level syllabi, reach out through [Request a Tutor](/request-tutor) or explore [Courses & Boards](/courses).`,
+  },
+  {
+    docId: "seed-adsense-blog-11",
+    title: "Setting Clear Tuition Schedules, Privacy Boundaries, and 7-Day Demo Expectations",
+    category: "Tutor Guide",
+    tags: ["tutors", "parents", "policies", "privacy", "coordination"],
+    excerpt:
+      "How parents, verified tutors, and Tuition Serve branch coordinators keep matching fair, protect home privacy, and prevent first-month misunderstandings.",
+    daysAgo: 10,
+    content: `Clear agreements before classes start prevent almost every conflict in home tutoring. Whether a family is booking their first primary tutor or an experienced educator is joining a Class 12 placement, alignment on schedule, locality privacy, and placement terms keeps both sides confident.
+
+## Agree on Fixed Weekly Timing Before Week One
+
+Last-minute text cancellations hurt learning rhythm and waste daily commute time across city traffic. Before confirming an assignment:
+
+- **Fix exact weekly days and duration** (for example Sunday, Tuesday, and Thursday from 5:30 PM to 7:00 PM) rather than leaving timings "whenever free."
+- **Clarify holiday and school-exam rules early:** Decide ahead of time whether public holidays are off or swapped to Saturday, and whether extra classes before board exams carry additional per-session fees.
+
+## Why Exact Addresses Stay Hidden Until Assignment
+
+On Tuition Serve, public listings on [Available Vacancies](/vacancies) and inside the tutor opportunity portal show only the general neighborhood or municipality (such as *New Baneshwor* or *Lakeside*), along with grade, subjects, offered fee, and schedule. Exact house numbers, landmarks, and parent phone numbers are shared strictly after an admin verifies and assigns one selected candidate—protecting family safety while giving tutors enough commute context to apply sensibly.
+
+## Transparent Placement Terms and 7-Day Protection
+
+Tuition Serve operates as an admin-coordinated intermediary rather than an anonymous directory. Tutors apply only after their profile and CV are verified, and standard coordination fee terms—including our **7-day refund policy** if a placement does not work out after joining—are documented clearly on the [Charges & Refund Policy](/charges-refund) page. Parents never pay registration fees to submit a tuition inquiry, and tutors keep clear written expectations from their first visit.
+
+Ready to join as a verified educator? Review [Open Vacancies](/vacancies) or create your account on [Become a Tutor](/register).`,
+  },
+  {
+    docId: "seed-adsense-blog-12",
+    title: "Science vs. Management After SEE: Choosing Grade 11 Subjects With Clear Eyes",
+    category: "Study Tips",
+    tags: ["after-see", "grade-11", "science", "management", "career"],
+    excerpt:
+      "Compare NEB Grade 11–12 Science, Management, and A-Level demands honestly—daily study hours, mathematics load, and university entrance requirements in Nepal.",
+    daysAgo: 14,
+    content: `Right after SEE results arrive, students face intense social pressure to pick **+2 Science** automatically—even when their genuine strengths lean toward commerce, finance, law, or computing. Choosing based on honest workload and university goals beats following peer pressure every time.
+
+## What +2 Science Actually Demands Daily
+
+Under NEB, taking **Physics, Chemistry, Mathematics**, and either **Biology** or **Computer Science** means memorizing multi-step derivations, heavy laboratory write-ups, and fast-moving calculus. Expect to spend **2.5 to 3.5 focused hours daily** outside college classes just keeping numericals current—otherwise pre-board backlogs snowball rapidly.
+
+Science remains essential if you plan to sit medical (**CEE**), engineering (**IOE**), pharmacy, forestry, or pure-science university entrances. However, joining Science solely "to keep options open" without interest in Physics and Chemistry numericals often lowers GPA needed for competitive scholarships later.
+
+## Where +2 Management Shines (Including Maths & Computer Options)
+
+Modern NEB **Management** paired with **Business Mathematics / Computer Science** alongside **Accountancy** and **Economics** opens direct pathways into **BBA, BBS, Chartered Accountancy (CA), ACCA, BIM, and even BCA/IT programs** across Nepali universities. Strong Accountancy students treat ledgers and ratio adjustments just as analytically as physics problems—with better margin for internships, skill courses, or language preparation.
+
+## Quick Three-Question Decision Checklist
+
+Before enrolling in Grade 11 or Cambridge A-Levels:
+
+1. **Check your Grade 9–10 consistency:** Were Physics numericals and Optional Maths enjoyable problem puzzles or weekly dread?
+2. **Verify your actual target Bachelor's degree rules:** Several IT degrees in Nepal (**BCA**, **BIM**) accept Management with Maths/Computer, while **B.E.** and **MBBS** strictly require Science combinations.
+3. **Plan academic support early:** Whatever stream you select, catching early conceptual gaps in the first 60 days saves stress all year—compare subject-wise support options on [Courses & Boards](/courses) or [request a tutor](/request-tutor).`,
+  },
 ];
 
 export const SEED_VACANCY_TEMPLATES: readonly SeedVacancySpec[] = [

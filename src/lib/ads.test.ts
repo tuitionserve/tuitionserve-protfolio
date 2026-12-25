@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { buildAdsTxtContent, getAdSenseClientId, isAdUnitEnabled } from "./ads";
+import { buildAdsTxtContent, getAdSenseClientId, isAdSenseEnabledPath, isAdUnitEnabled } from "./ads";
 
 describe("AdSense helpers", () => {
   afterEach(() => {
@@ -29,5 +29,49 @@ describe("AdSense helpers", () => {
 
     vi.stubEnv("NEXT_PUBLIC_ADSENSE_CLIENT_ID", "");
     expect(isAdUnitEnabled("9876543210")).toBe(false);
+  });
+
+  it("permits AdSense script strictly on vacancies and blog routes and excludes all other pages", () => {
+    for (const allowed of [
+      "/vacancies",
+      "/vacancies/",
+      "/vacancies/home-tuition-grade-10-baneshwor-ts-tu-000001",
+      "/blog",
+      "/blog/",
+      "/blog/see-preparation-guide/",
+    ]) {
+      expect(isAdSenseEnabledPath(allowed)).toBe(true);
+    }
+
+    for (const blocked of [
+      null,
+      undefined,
+      "",
+      "/",
+      "/request-tutor",
+      "/for-schools",
+      "/courses",
+      "/rates",
+      "/about",
+      "/contact",
+      "/charges-refund",
+      "/privacy-policy",
+      "/terms-of-service",
+      "/login",
+      "/register",
+      "/suspended",
+      "/access-denied",
+      "/change-password-required",
+      "/tutor/dashboard",
+      "/tutor/opportunities",
+      "/admin/dashboard",
+      "/admin/blogs",
+      "/api/health",
+      "/vacancies-other",
+      "/blog-other",
+      "/unknown-not-found-route",
+    ]) {
+      expect(isAdSenseEnabledPath(blocked)).toBe(false);
+    }
   });
 });

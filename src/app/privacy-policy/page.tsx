@@ -58,15 +58,14 @@ export default function PrivacyPolicyPage() {
         <li>A curriculum vitae (CV) and, optionally, a profile photograph;</li>
         <li>Authentication data associated with your account (e.g., email address used to sign in).</li>
       </ul>
-      <p>2.3 &mdash; <strong>Cookies, analytics, and third-party advertising.</strong> We use a
+      <p>2.3 &mdash; <strong>Cookies, telemetry, and third-party advertising.</strong> We use a
         single, strictly necessary HTTP-only session cookie to keep signed-in Tutors and
-        Administrators authenticated. On public content pages (such as our Blog and Public
-        Vacancies directory), we may display advertisements served by{" "}
-        <strong>Google AdSense</strong>. Third-party vendors, including Google, use cookies to
-        serve ads based on a visitor&rsquo;s prior visits to this website or other websites on the
-        internet. Google&rsquo;s use of advertising cookies enables it and its partners to serve
-        relevant ads to visitors. You may opt out of personalized advertising at any time by
-        visiting{" "}
+        Administrators authenticated. Exclusively on our public Blog and Open Vacancies pages, we
+        may display advertisements served by <strong>Google AdSense</strong>. Third-party vendors,
+        including Google, use cookies to serve ads based on a visitor&rsquo;s prior visits to
+        this website or other websites on the internet. Google&rsquo;s use of advertising cookies
+        enables it and its partners to serve relevant ads to visitors. You may opt out of
+        personalized advertising at any time by visiting{" "}
         <a
           href="https://www.google.com/settings/ads"
           target="_blank"
@@ -84,9 +83,10 @@ export default function PrivacyPolicyPage() {
         >
           aboutads.info
         </a>
-        . We also use Vercel Web Analytics to measure aggregate page traffic without storing
-        personal advertising profiles. Authenticated Tutor and Admin portals do not display
-        third-party ads.
+        . Our hosting platform may also record aggregate request telemetry without storing
+        personal advertising profiles. Homepage, informational, legal/policy, Contact, authentication,
+        download, and Tutor/Admin portal pages do not display third-party ads or load AdSense ad
+        scripts.
       </p>
 
       <h2>3. How We Use Information</h2>
@@ -207,7 +207,7 @@ export default function PrivacyPolicyPage() {
       <p>
         Questions, requests, or complaints regarding this Policy or our handling of your
         information may be directed to us via our{" "}
-        <a href="/contact" className="text-primary-container font-medium">Contact page</a>.
+        <Link href="/contact" className="text-primary-container font-medium underline">Contact page</Link>.
       </p>
     </StaticPageLayout>
   );

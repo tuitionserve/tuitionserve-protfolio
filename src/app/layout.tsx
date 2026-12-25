@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { AdSenseHeadScript } from "@/components/ads/AdSenseHeadScript";
 import { MotionProvider } from "@/components/ui/MotionProvider";
 import { getAdSenseClientId } from "@/lib/ads";
 import { getSiteUrl } from "@/lib/seo";
@@ -80,13 +81,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
           rel="stylesheet"
         />
-        {adsenseClientId && (
-          <script
-            async
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClientId}`}
-            crossOrigin="anonymous"
-          />
-        )}
+        {adsenseClientId && <AdSenseHeadScript clientId={adsenseClientId} />}
       </head>
       <body className="min-h-full flex flex-col bg-surface text-on-surface font-body-md overscroll-y-none">
         <MotionProvider>{children}</MotionProvider>
