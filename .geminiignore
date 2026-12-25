@@ -11,8 +11,10 @@ coverage/
 tsconfig.tsbuildinfo
 next-env.d.ts
 
-# Logs & local runtime artifacts
+# Logs, credentials & local runtime artifacts
 *.log
+.env*
+*-firebase-adminsdk-*.json
 .firebase/
 .vercel/
 .playwright-mcp/
