@@ -5,6 +5,7 @@
  * Usage (with .env.local or Firebase Admin env vars configured):
  *   pnpm seed-adsense-content
  *   pnpm seed-adsense-content -- --blogs-only
+ *   pnpm seed-adsense-content -- --refresh-vacancies
  *   pnpm seed-adsense-content -- --cleanup-vacancies
  *   pnpm seed-adsense-content -- --cleanup-all
  */
@@ -158,7 +159,7 @@ async function seedBlogs(actor: { uid: string; name: string }) {
   console.log(`Seeded ${created} new published blog posts.`);
 }
 
-async function seedVacancies(actor: { uid: string; name: string }) {
+async function seedVacancies(actor: { uid: string; name: string }, refreshExisting: boolean) {
   const lgSnap = await geographicLocationsCollection().where("level", "==", "LOCAL_GOVERNMENT").get();
   const localGovs = lgSnap.docs.map((d) => d.data());
 
@@ -185,11 +186,30 @@ async function seedVacancies(actor: { uid: string; name: string }) {
   }
 
   let created = 0;
+  let updated = 0;
   for (const spec of SEED_VACANCY_TEMPLATES) {
     const reqRef = tuitionRequestsCollection().doc(spec.docId);
     const existing = await reqRef.get();
     if (existing.exists) {
-      console.log(`Skipped existing sample vacancy ${spec.docId}`);
+      if (!refreshExisting) {
+        console.log(`Skipped existing sample vacancy ${spec.docId}`);
+        continue;
+      }
+      await reqRef.update({
+        subjectIds: spec.subjectIds,
+        gradeId: spec.gradeId,
+        gradeIds: [spec.gradeId],
+        tutorGenderPreference: spec.tutorGenderPreference,
+        availability: spec.slots,
+        scheduleText: spec.scheduleText,
+        monthlyFeeNpr: spec.monthlyFeeNpr,
+        feeNegotiable: spec.feeNegotiable,
+        notes: spec.notes,
+        status: "OPEN",
+        updatedAt: Timestamp.now(),
+      });
+      updated++;
+      console.log(`Updated sample vacancy ${spec.docId} with rate-sheet fee and schedule`);
       continue;
     }
 
@@ -243,6 +263,9 @@ async function seedVacancies(actor: { uid: string; name: string }) {
       tutorVisibleLocality: wardCtx.displayArea,
       tutorGenderPreference: spec.tutorGenderPreference,
       availability: spec.slots,
+      scheduleText: spec.scheduleText,
+      monthlyFeeNpr: spec.monthlyFeeNpr,
+      feeNegotiable: spec.feeNegotiable,
       notes: spec.notes,
       rejectionReason: null,
       confirmedAt: studentTs,
@@ -255,13 +278,15 @@ async function seedVacancies(actor: { uid: string; name: string }) {
     created++;
     console.log(`Opened sample vacancy ${tuitionUid}: /vacancies/${slug}`);
   }
-  console.log(`Seeded ${created} new open sample vacancies.`);
+  console.log(`Seeded ${created} new open sample vacancies (updated ${updated} existing).`);
 }
 
 async function main() {
   const { values } = parseArgs({
+    args: process.argv.slice(2).filter((arg) => arg !== "--"),
     options: {
       "blogs-only": { type: "boolean", default: false },
+      "refresh-vacancies": { type: "boolean", default: false },
       "cleanup-vacancies": { type: "boolean", default: false },
       "cleanup-all": { type: "boolean", default: false },
     },
@@ -282,7 +307,7 @@ async function main() {
   await seedBlogs(actor);
 
   if (!values["blogs-only"]) {
-    await seedVacancies(actor);
+    await seedVacancies(actor, values["refresh-vacancies"]);
   }
 }
 

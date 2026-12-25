@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DAYS_OF_WEEK, GRADES, SUBJECTS } from "@/lib/catalog";
+import { getMinimumMonthlyFeeNpr } from "@/lib/rates";
 import { blogPostSchema } from "@/server/domain/blog-schema";
 import { SEED_BLOG_POSTS, SEED_VACANCY_TEMPLATES } from "@/server/domain/adsense-seed-data";
 
@@ -45,6 +46,17 @@ describe("AdSense seed data integrity", () => {
       for (const s of vac.subjectIds) {
         expect(validSubjects.has(s)).toBe(true);
       }
+      expect(vac.scheduleText.trim().length).toBeGreaterThanOrEqual(3);
+      expect(vac.scheduleText.trim().length).toBeLessThanOrEqual(300);
+
+      const minRate = getMinimumMonthlyFeeNpr([{ gradeId: vac.gradeId, subjectIds: vac.subjectIds }]);
+      if (minRate !== null) {
+        expect(vac.monthlyFeeNpr).not.toBeNull();
+        expect(vac.monthlyFeeNpr!).toBeGreaterThanOrEqual(minRate);
+      } else {
+        expect(vac.monthlyFeeNpr !== null || vac.feeNegotiable).toBe(true);
+      }
+
       expect(vac.slots.length).toBeGreaterThanOrEqual(1);
       for (const slot of vac.slots) {
         expect(validDays.has(slot.dayOfWeek)).toBe(true);

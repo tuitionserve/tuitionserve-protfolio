@@ -128,17 +128,36 @@ export default async function PublicVacanciesPage({
           {page.items.length === 0 ? (
             <div className="bg-surface-container-lowest border border-surface-variant rounded-2xl p-xl text-center flex flex-col items-center gap-3">
               <MaterialIcon name="search_off" className="text-4xl text-on-surface-variant" />
-              <h2 className="font-headline-sm text-headline-sm text-on-surface">No matching open vacancies</h2>
-              <p className="font-body-sm text-body-sm text-on-surface-variant max-w-[30rem]">
-                Try clearing some filters or check back soon — new home tuition and school requirements are added
-                daily.
+              <h2 className="font-headline-sm text-headline-sm text-on-surface">
+                No matching open vacancies right now
+              </h2>
+              <p className="font-body-sm text-body-sm text-on-surface-variant max-w-[34rem]">
+                Try adjusting or clearing your branch, class, subject, or type filters — or check back shortly.
+                New home tuition requirements from families and faculty openings from partner schools across Nepal
+                are published here as soon as our branch coordinators confirm them.
               </p>
-              <Link
-                href="/register"
-                className="mt-2 font-label-md text-label-md bg-primary-container text-on-primary px-4 py-2.5 rounded-lg"
-              >
-                Register as a Tutor to Get Notified
-              </Link>
+              <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
+                <Link
+                  href="/register"
+                  className="font-label-md text-label-md bg-primary-container text-on-primary px-4 py-2.5 rounded-lg hover:opacity-95 transition-opacity"
+                >
+                  Register as a Tutor
+                </Link>
+                <Link
+                  href="/request-tutor"
+                  className="font-label-md text-label-md border border-outline-variant bg-surface-container-low text-on-surface px-4 py-2.5 rounded-lg hover:bg-surface-container transition-colors"
+                >
+                  Request a Home Tutor
+                </Link>
+                {Object.keys(extraParams).length > 0 && (
+                  <Link
+                    href="/vacancies"
+                    className="font-label-md text-label-md text-primary-container px-3 py-2.5 hover:underline underline-offset-2"
+                  >
+                    Clear all filters
+                  </Link>
+                )}
+              </div>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -248,6 +267,77 @@ export default async function PublicVacanciesPage({
             pageSize={DEFAULT_PAGE_SIZE}
             extraParams={Object.keys(extraParams).length > 0 ? extraParams : undefined}
           />
+
+          <section
+            aria-labelledby="vacancies-guide-heading"
+            className="mt-4 bg-surface-container-lowest border border-surface-variant rounded-2xl p-lg md:p-xl flex flex-col gap-5"
+          >
+            <div className="flex flex-col gap-2">
+              <h2 id="vacancies-guide-heading" className="font-headline-sm text-headline-sm text-on-surface">
+                How Tuition Serve Vacancies &amp; Tutor Matching Work
+              </h2>
+              <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                Tuition Serve reviews every parent home tuition inquiry and school faculty request before it is
+                listed publicly across Kathmandu Valley (Kathmandu, Lalitpur, Bhaktapur), Pokhara, Biratnagar,
+                Bharatpur, Janakpur, Butwal, and partner municipalities across Nepal. Each verified vacancy shows the
+                class or academic level, required subjects, general neighborhood area, offered monthly salary range,
+                and preferred schedule.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+              <div className="bg-surface-container-low rounded-xl p-md flex flex-col gap-2">
+                <h3 className="font-label-md text-label-md font-semibold text-on-surface">
+                  Verified Requests &amp; Privacy
+                </h3>
+                <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                  Unconfirmed leads and rejected submissions are never published. Exact home street addresses and
+                  guardian phone numbers remain strictly private and are shared only after an educator is selected
+                  and assigned.
+                </p>
+              </div>
+
+              <div className="bg-surface-container-low rounded-xl p-md flex flex-col gap-2">
+                <h3 className="font-label-md text-label-md font-semibold text-on-surface">
+                  Salary &amp; Rate Benchmarks
+                </h3>
+                <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                  Offered salaries follow our published{" "}
+                  <Link href="/rates" className="text-primary-container font-medium hover:underline">
+                    Home Tuition Rate List
+                  </Link>
+                  , starting from Rs. 5,000–6,000/month in primary grades up to Rs. 10,000–15,000/month for Class
+                  10 (SEE) and Rs. 12,000–20,000+/month for Grade 11–12, A-Level, and IB guidance.
+                </p>
+              </div>
+
+              <div className="bg-surface-container-low rounded-xl p-md flex flex-col gap-2">
+                <h3 className="font-label-md text-label-md font-semibold text-on-surface">
+                  Applying &amp; Placement Terms
+                </h3>
+                <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                  Tutors with approved profiles and uploaded CVs can apply directly from their dashboard. Clear
+                  placement terms — including our 7-day refund policy — are outlined in our{" "}
+                  <Link href="/charges-refund" className="text-primary-container font-medium hover:underline">
+                    Charges &amp; Refund Policy
+                  </Link>
+                  .
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-4 pt-2 border-t border-surface-variant font-label-md text-label-md">
+              <Link href="/rates" className="text-primary-container hover:underline">
+                View Monthly Rate Sheet →
+              </Link>
+              <Link href="/for-schools" className="text-primary-container hover:underline">
+                Hiring for a School? →
+              </Link>
+              <Link href="/blog" className="text-primary-container hover:underline">
+                Read Teaching &amp; Parent Guides →
+              </Link>
+            </div>
+          </section>
         </section>
       </main>
       <PublicFooter />

@@ -20,6 +20,9 @@ export interface SeedVacancySpec {
   gradeId: string;
   subjectIds: string[];
   tutorGenderPreference: TutorGenderPreference;
+  monthlyFeeNpr: number | null;
+  feeNegotiable: boolean;
+  scheduleText: string;
   slots: AvailabilitySlot[];
   notes: string;
   daysAgo: number;
@@ -242,6 +245,9 @@ export const SEED_VACANCY_TEMPLATES: readonly SeedVacancySpec[] = [
     gradeId: "grade-10",
     subjectIds: ["mathematics", "science"],
     tutorGenderPreference: "ANY",
+    monthlyFeeNpr: 10000,
+    feeNegotiable: true,
+    scheduleText: "Sun, Tue & Thu · 5:30 PM – 7:00 PM",
     slots: [
       { dayOfWeek: "SUN", startTime: "17:30", endTime: "19:00" },
       { dayOfWeek: "TUE", startTime: "17:30", endTime: "19:00" },
@@ -260,6 +266,9 @@ export const SEED_VACANCY_TEMPLATES: readonly SeedVacancySpec[] = [
     gradeId: "grade-12",
     subjectIds: ["accountancy", "economics"],
     tutorGenderPreference: "ANY",
+    monthlyFeeNpr: 15000,
+    feeNegotiable: true,
+    scheduleText: "Mon, Wed & Fri · 7:00 AM – 8:30 AM (Before college)",
     slots: [
       { dayOfWeek: "MON", startTime: "07:00", endTime: "08:30" },
       { dayOfWeek: "WED", startTime: "07:00", endTime: "08:30" },
@@ -278,6 +287,9 @@ export const SEED_VACANCY_TEMPLATES: readonly SeedVacancySpec[] = [
     gradeId: "grade-7",
     subjectIds: ["all-subjects"],
     tutorGenderPreference: "FEMALE",
+    monthlyFeeNpr: 7500,
+    feeNegotiable: false,
+    scheduleText: "Sun, Mon, Wed & Thu · 4:30 PM – 6:00 PM",
     slots: [
       { dayOfWeek: "SUN", startTime: "16:30", endTime: "18:00" },
       { dayOfWeek: "MON", startTime: "16:30", endTime: "18:00" },
@@ -297,6 +309,9 @@ export const SEED_VACANCY_TEMPLATES: readonly SeedVacancySpec[] = [
     gradeId: "grade-11",
     subjectIds: ["physics", "chemistry"],
     tutorGenderPreference: "MALE",
+    monthlyFeeNpr: 16000,
+    feeNegotiable: true,
+    scheduleText: "Sun, Tue & Fri · 6:00 PM – 7:30 PM",
     slots: [
       { dayOfWeek: "SUN", startTime: "18:00", endTime: "19:30" },
       { dayOfWeek: "TUE", startTime: "18:00", endTime: "19:30" },
@@ -315,6 +330,9 @@ export const SEED_VACANCY_TEMPLATES: readonly SeedVacancySpec[] = [
     gradeId: "grade-8",
     subjectIds: ["mathematics", "science", "english"],
     tutorGenderPreference: "FEMALE",
+    monthlyFeeNpr: 8500,
+    feeNegotiable: true,
+    scheduleText: "Sun, Tue & Thu · 4:30 PM – 6:00 PM",
     slots: [
       { dayOfWeek: "SUN", startTime: "16:30", endTime: "18:00" },
       { dayOfWeek: "TUE", startTime: "16:30", endTime: "18:00" },
@@ -333,6 +351,9 @@ export const SEED_VACANCY_TEMPLATES: readonly SeedVacancySpec[] = [
     gradeId: "grade-5",
     subjectIds: ["all-subjects"],
     tutorGenderPreference: "ANY",
+    monthlyFeeNpr: 5500,
+    feeNegotiable: false,
+    scheduleText: "Sun–Thu · 4:00 PM – 5:30 PM (Weekday homework support)",
     slots: [
       { dayOfWeek: "SUN", startTime: "16:00", endTime: "17:30" },
       { dayOfWeek: "MON", startTime: "16:00", endTime: "17:30" },
@@ -353,6 +374,9 @@ export const SEED_VACANCY_TEMPLATES: readonly SeedVacancySpec[] = [
     gradeId: "grade-9",
     subjectIds: ["mathematics", "computer-science"],
     tutorGenderPreference: "ANY",
+    monthlyFeeNpr: 9500,
+    feeNegotiable: true,
+    scheduleText: "Mon, Wed & Fri · 5:00 PM – 6:30 PM",
     slots: [
       { dayOfWeek: "MON", startTime: "17:00", endTime: "18:30" },
       { dayOfWeek: "WED", startTime: "17:00", endTime: "18:30" },
@@ -371,6 +395,9 @@ export const SEED_VACANCY_TEMPLATES: readonly SeedVacancySpec[] = [
     gradeId: "grade-10",
     subjectIds: ["english", "science"],
     tutorGenderPreference: "FEMALE",
+    monthlyFeeNpr: 12000,
+    feeNegotiable: true,
+    scheduleText: "Sun, Tue & Thu · 6:30 AM – 8:00 AM (Morning SEE prep)",
     slots: [
       { dayOfWeek: "SUN", startTime: "06:30", endTime: "08:00" },
       { dayOfWeek: "TUE", startTime: "06:30", endTime: "08:00" },
@@ -389,6 +416,9 @@ export const SEED_VACANCY_TEMPLATES: readonly SeedVacancySpec[] = [
     gradeId: "grade-12",
     subjectIds: ["biology", "chemistry"],
     tutorGenderPreference: "ANY",
+    monthlyFeeNpr: 17000,
+    feeNegotiable: false,
+    scheduleText: "Sun, Wed & Fri · 5:30 PM – 7:00 PM",
     slots: [
       { dayOfWeek: "SUN", startTime: "17:30", endTime: "19:00" },
       { dayOfWeek: "WED", startTime: "17:30", endTime: "19:00" },
@@ -407,6 +437,9 @@ export const SEED_VACANCY_TEMPLATES: readonly SeedVacancySpec[] = [
     gradeId: "bachelor-level",
     subjectIds: ["accountancy", "mathematics"],
     tutorGenderPreference: "MALE",
+    monthlyFeeNpr: 14000,
+    feeNegotiable: true,
+    scheduleText: "Mon & Thu · 6:00 PM – 7:30 PM, Sat · 9:00 AM – 10:30 AM",
     slots: [
       { dayOfWeek: "MON", startTime: "18:00", endTime: "19:30" },
       { dayOfWeek: "THU", startTime: "18:00", endTime: "19:30" },
